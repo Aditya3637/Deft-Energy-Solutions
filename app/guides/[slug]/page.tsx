@@ -14,7 +14,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = getGuide((await params).slug);
-  return g ? { title: g.title, description: g.summary } : {};
+  return g
+    ? {
+        title: g.title,
+        description: g.summary,
+        alternates: { canonical: `/guides/${g.slug}/` },
+        openGraph: { title: g.title, description: g.summary, type: "article", url: `/guides/${g.slug}/` },
+      }
+    : {};
 }
 
 function formatChecked(iso: string) {
@@ -68,6 +75,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   return (
     <PublicShell>
+      <script
+        type="application/ld+json"
+        // Article structured data so search engines can show the guide's date and publisher.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: g.title,
+            description: g.summary,
+            dateModified: g.checked,
+            mainEntityOfPage: `https://deftpowersolutions.com/guides/${g.slug}/`,
+            publisher: { "@type": "Organization", name: "Deft Power Solutions", url: "https://deftpowersolutions.com" },
+            citation: g.sources.map((src) => src.url),
+          }),
+        }}
+      />
       <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
         <Link href="/guides" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> All guides

@@ -7,6 +7,8 @@ import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://deftpowersolutions.com"),
+  openGraph: { siteName: "Deft Power Solutions", locale: "en_IN", type: "website" },
   title: {
     default: "Deft Power Solutions · Your independent electricity manager",
     template: "%s · Deft Power Solutions",
