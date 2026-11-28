@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
-import { OfferCards } from "@/components/marketing/offer-cards";
+import { ENGAGEMENT, PILLARS } from "@/lib/offers";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Pricing",
-  description: "The audit is free. Every service is paid from the savings on your actual bills.",
+  title: "How we charge",
+  description: "The audit is free. Every engagement is scoped to your site and paid from the savings on your actual bills.",
 };
 
 // How "savings" is defined, so the fee is never a matter of opinion.
@@ -37,11 +37,29 @@ export default function PricingPage() {
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">You pay only from savings</h1>
           <p className="mt-3 text-muted-foreground">
-            The audit is free. Every service after it is paid as a share of what you actually save.
+            There is no price list, because no two sites are alike. The audit is free, and every engagement
+            after it is scoped to your load, tariff and DISCOM, with fees tied to what you actually save.
           </p>
         </div>
-        <div className="mt-12">
-          <OfferCards />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ENGAGEMENT.map((e, i) => (
+            <div key={e.title} className="rounded-xl border bg-card p-5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                {i + 1}
+              </div>
+              <h2 className="mt-4 font-semibold">{e.title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{e.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {PILLARS.map((p) => (
+            <div key={p.id} className="rounded-xl border p-5">
+              <h2 className="font-semibold">{p.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
+              <p className="mt-3 text-sm">{p.outcome}</p>
+            </div>
+          ))}
         </div>
       </section>
 

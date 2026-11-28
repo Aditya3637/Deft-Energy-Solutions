@@ -8,7 +8,7 @@ import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 const NAV = [
   { label: "Services", href: "/#services" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "How we charge", href: "/pricing" },
   { label: "Guides", href: "/guides" },
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
@@ -97,7 +97,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/solutions" className="hover:text-foreground">Solutions</Link>
             <Link href="/guides" className="hover:text-foreground">Guides</Link>
-            <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
+            <Link href="/pricing" className="hover:text-foreground">How we charge</Link>
             <Link href="/contact" className="hover:text-foreground">Contact</Link>
             <Link href="/analyze" className="hover:text-foreground">Sample report</Link>
             <Link href="/roi-calculator" className="hover:text-foreground">ROI calculator</Link>

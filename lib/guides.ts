@@ -337,23 +337,23 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "it-ites-industrial-tariff",
-    title: "IT and ITeS offices: you may be paying commercial tariff when industrial applies",
+    title: "IT/ITeS offices and GCCs: the electricity benefits your state offers",
     summary:
-      "Several states let certified IT and ITeS units pay the industrial rate instead of the higher commercial one. Which states, and how to claim it.",
+      "Industrial instead of commercial tariff, electricity duty exemptions, per-unit power subsidies and electricity-bill reimbursement under the new GCC policies, state by state.",
     topic: "Tariff",
     checked: "2026-11-28",
     sections: [
       {
-        heading: "Why it matters",
+        heading: "Why IT and GCC sites leave money on the table",
         blocks: [
           {
             kind: "p",
-            text: "Offices are usually billed on a commercial tariff, which is among the most expensive categories because it cross-subsidises other consumers. Where a state's IT policy and tariff order put certified IT and ITeS units on the industrial schedule, the difference on a large office or campus can be substantial every month.",
+            text: "Offices are usually billed on a commercial tariff, among the most expensive categories. Several states let certified IT/ITeS units pay the industrial rate instead, waive electricity duty, or, for Global Capability Centres (GCCs), subsidise or reimburse the power bill itself. None of this is applied automatically. Each benefit needs the right registration, an application, and a check that the bill actually changes.",
           },
         ],
       },
       {
-        heading: "Where it applies",
+        heading: "Tariff category: industrial instead of commercial",
         blocks: [
           {
             kind: "table",
@@ -362,30 +362,64 @@ export const GUIDES: Guide[] = [
               ["Karnataka", "KERC's tariff order applies the HT2A industrial schedule to IT and ITeS entities certified by the state IT & BT department or the Government of India. Government guidance has withdrawn the concession on the main meter for units in IT parks or rented premises, so check how your premises is metered."],
               ["Maharashtra", "The HT I industrial category covers IT and ITeS units as defined in the state IT/ITeS policy."],
               ["Telangana", "Units under the state ITeS policy have been placed in the industrial category, according to filings before the state commission. Confirm against the current tariff order."],
-              ["Haryana", "Not a lever here: commercial (non-domestic) connections above 50 kW are already merged into the same HT supply tariff as industry. The lever in Haryana is fixed charges and contract demand; see our Haryana guide."],
+              ["Haryana", "Not a lever here: commercial (non-domestic) connections above 50 kW are already on the same HT supply tariff as industry. The levers are contract demand and the GCC policy below."],
             ],
-          },
-          {
-            kind: "note",
-            text: "Other states have their own rules, and some DISCOMs have tried to back-bill IT consumers at commercial rates (Karnataka's High Court quashed such demands in several cases). Get the classification right in writing.",
           },
         ],
       },
       {
-        heading: "How to claim it",
+        heading: "Electricity duty",
         blocks: [
           {
             kind: "list",
             items: [
-              "Get the IT/ITeS registration or certificate your state's tariff order asks for (state IT department, or STPI where accepted).",
-              "Apply to your DISCOM to change the tariff category on the connection, citing the tariff order clause.",
-              "Check the next bill is on the industrial schedule, and keep the approval on file in case of a later audit.",
+              "Maharashtra: the IT/ITeS Policy 2023 provides an electricity duty exemption for IT, ITeS and data centre units registered with the Directorate of Industries; the state issued a notification on it in June 2026.",
+              "SEZ units: the SEZ framework provides exemption from electricity duty and taxes on the sale of power used in the processing area, implemented through each state's SEZ law and policy.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "GCC policies that touch the power bill",
+        blocks: [
+          {
+            kind: "table",
+            head: ["State", "Electricity benefit", "Key conditions"],
+            rows: [
+              ["Haryana (GCC Policy 2026)", "OPEX support reimburses eligible expenditure, which explicitly includes electricity charges (with rent, bandwidth and cloud): 50% for 5 years in Gurugram outside TOD zones, 65% for 7 years in Gurugram TOD zones, 65% for 9 years in other districts", "Units starting commercial operations on or after 1 Jan 2026; policy valid 5 years from 27 May 2026; annual ceilings per 100 eligible employees; total incentives capped at 100% of fixed capital investment"],
+              ["Maharashtra (GCC Policy 2025)", "Power tariff subsidy of ₹1 per unit (Zone I) or ₹2 per unit (Zone II) for 5 years, capped at ₹20 lakh per unit per year; electricity duty exemption for 10 years; open access as applicable under the state IT policy", "GCCs serving their parent or global affiliates; BPOs, call centres and pure sales units excluded"],
+              ["Karnataka (GCC Policy 2024-29)", "100% reimbursement of electricity duty (the draft offered an exemption for 5 years outside Bengaluru)", "Confirm location scope and duration in the final policy"],
+              ["Rajasthan (GCC Policy 2025)", "Electricity duty exemption listed among GCC incentives", "Claim procedure follows RIPS 2024 guidelines; confirm the term"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "Summarised from law and advisory firm briefings on the notified policies. Caps, zones and eligibility have conditions; we check the notified text for your project before you apply.",
+          },
+        ],
+      },
+      {
+        heading: "How we help",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Map which benefits your centre qualifies for, by state, location zone, registration and start date.",
+              "Get the tariff category on each connection right, and keep the approval on file in case of a later DISCOM audit (some DISCOMs have tried to back-bill IT consumers at commercial rates).",
+              "Prepare the electricity side of the incentive claim: the bills, the units and the reimbursable amount.",
+              "Then cut the units themselves, starting with HVAC, usually the biggest load in an office or campus.",
             ],
           },
         ],
       },
     ],
     sources: [
+      { label: "Grant Thornton: Haryana Global Capability Centres Policy, 2026 (12 June 2026)", url: "https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/alerts/haryana-global-capability-centres-policy-2026.pdf" },
+      { label: "Grant Thornton: Maharashtra Global Capability Centre Policy 2025", url: "https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/maharashtra-global-capability-centre-policy-2025.pdf" },
+      { label: "Khaitan & Co: Karnataka's final GCC Policy launched", url: "https://khaitanco.com/thought-leadership/Karnatakas-Final-GCC-Policy-Launched" },
+      { label: "Khaitan & Co: Rajasthan releases its GCC Policy (Dec 2025)", url: "https://www.khaitanco.com/sites/default/files/2025-12/Ergo%20-%20Impetus%20to%20GCCs%20in%20India%20-%20Rajasthan%20releases%20its%20GCC%20Policy%20-%2016%20December%202025.pdf" },
+      { label: "TeamLease RegTech: Maharashtra electricity duty exemption for IT, ITeS and data centre units", url: "https://teamleaseregtech.com/updates/article/57168/govt-of-maharashtra-issued-a-notification-regarding-electricity-duty-exemptions-for-it-ites-and-data-centre-units-under-the-maharashtra-it-ites-policy-2023/" },
+      { label: "MEPZ SEZ: incentives for SEZ units (electricity duty)", url: "https://mepz.gov.in/faq/" },
       { label: "JSA: Threat of back-billing charges on IT companies (Karnataka)", url: "https://www.jsalaw.com/newsletters-and-updates/jsa-prism-real-estate-august-2023/" },
       { label: "Mondaq: Karnataka High Court on software industries' HT2A tariff", url: "https://www.mondaq.com/india/oil-gas--electricity/661612/karnataka-high-court-rules-on-entitlement-of-software-industries-to-concessional-rate-of-power-tariff-under-ht2a-category" },
       { label: "BEST tariff booklet (Maharashtra HT I industrial category)", url: "https://customercare.bestundertaking.com/pdf/Tariff%20Booklet%20English.pdf" },

@@ -25,24 +25,24 @@ type Band = (typeof UNIT_BANDS)[number]["id"];
 function verdict(conn: "HT" | "LT", band: Band): { title: string; body: string } {
   if (conn === "LT" || band === "s") {
     return {
-      title: "Bill Fix, plus rooftop solar",
+      title: "Fix the bill, plus rooftop solar and automation",
       body: "At this size the money is usually in the bill itself: tariff category, sanctioned load and penalties. Rooftop solar on a net-metering or gross-metering plan is the next step.",
     };
   }
   if (band === "m") {
     return {
-      title: "Bill Fix first, then green open access",
+      title: "Fix the bill first, then green open access",
       body: "You are likely above the 100 kW green open access threshold. Fix the bill first, then we check whether a solar PPA through open access beats your DISCOM tariff after every charge.",
     };
   }
   if (band === "l") {
     return {
-      title: "Bill Fix + Smart Supply",
+      title: "Fix the bill + buy cheaper power",
       body: "Plants of your size often save 15–30% on power cost through green open access or solar + battery PPAs. We compare supplier quotes for you.",
     };
   }
   return {
-    title: "Bill Fix + Smart Supply + Savings Watch",
+    title: "All three: fix the bill, buy cheaper power, use less",
     body: "At this load, the power exchange (IEX), group captive solar and wind all come into play. Getting the mix right is worth crores a year, and keeping it right needs monthly tracking.",
   };
 }

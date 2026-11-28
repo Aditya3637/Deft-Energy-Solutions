@@ -11,6 +11,11 @@ import {
   Users,
   Wind,
   Zap,
+  Gauge,
+  Thermometer,
+  Lightbulb,
+  CalendarClock,
+  Landmark,
 } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
@@ -31,8 +36,9 @@ type Solution = {
 };
 
 // Ordered by payback: no-capex fixes first, then cheaper supply, then firming.
-const GROUPS: { title: string; intro: string; items: Solution[] }[] = [
+const GROUPS: { id: string; title: string; intro: string; items: Solution[] }[] = [
   {
+    id: "fix-the-bill",
     title: "Fix the bill you already have",
     intro: "No capex, no new contracts. Usually the fastest money.",
     items: [
@@ -50,9 +56,17 @@ const GROUPS: { title: string; intro: string; items: Solution[] }[] = [
         fits: "Offices, IT/ITeS, campuses, mixed-use buildings",
         watch: "Needs the state's certificate; some DISCOMs have tried back-billing",
       },
+      {
+        icon: Landmark,
+        name: "IT/ITeS and GCC benefits",
+        what: "Electricity duty exemptions, per-unit power subsidies and power-bill reimbursement under state IT and GCC policies, claimed with the right paperwork.",
+        fits: "IT/ITeS units, GCCs, SEZ units, data centres",
+        watch: "Each benefit has eligibility dates, zones and caps",
+      },
     ],
   },
   {
+    id: "cheaper-power",
     title: "Buy cheaper power",
     intro: "Replace part of your DISCOM supply with a cheaper source, priced on landed cost.",
     items: [
@@ -94,6 +108,42 @@ const GROUPS: { title: string; intro: string; items: Solution[] }[] = [
     ],
   },
   {
+    id: "use-less",
+    title: "Use less",
+    intro: "Cut the units themselves. Automation is measured against your own metered baseline.",
+    items: [
+      {
+        icon: Gauge,
+        name: "IoT sub-metering",
+        what: "Meters on lines, floors or machines that show where every unit goes, every 15 minutes.",
+        fits: "Any site where nobody can say what the big loads are",
+        watch: "Needs a few weeks of data before the savings case is solid",
+      },
+      {
+        icon: Thermometer,
+        name: "HVAC automation",
+        what: "Set-points, schedules, chiller and AHU sequencing, and controls that stop over-cooling.",
+        fits: "Offices, GCC and IT campuses, hospitals, hotels, malls",
+        watch: "Comfort limits are agreed with you first",
+      },
+      {
+        icon: Lightbulb,
+        name: "Lighting automation",
+        what: "Occupancy and daylight sensors, and schedules so lights run only where and when needed.",
+        fits: "Warehouses, offices, car parks, campuses",
+        watch: "Safety and emergency lighting stay on their own circuits",
+      },
+      {
+        icon: CalendarClock,
+        name: "Scheduling and load shifting",
+        what: "Move flexible loads out of peak hours and switch off night, weekend and holiday base load.",
+        fits: "Plants with pumps, compressors, chillers or batch processes",
+        watch: "Production schedules come first",
+      },
+    ],
+  },
+  {
+    id: "firm-it-up",
     title: "Firm it up",
     intro: "For plants that run around the clock or pay heavily in peak hours.",
     items: [
@@ -136,7 +186,7 @@ export default function SolutionsPage() {
 
         <div className="mt-12 space-y-14">
           {GROUPS.map((g, gi) => (
-            <div key={g.title}>
+            <div key={g.title} id={g.id} className="scroll-mt-20">
               <div className="text-xs font-medium uppercase tracking-wide text-primary">Step {gi + 1}</div>
               <h2 className="mt-1 text-2xl font-semibold tracking-tight">{g.title}</h2>
               <p className="mt-1 text-muted-foreground">{g.intro}</p>

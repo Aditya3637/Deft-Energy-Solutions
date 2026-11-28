@@ -1,60 +1,85 @@
 /**
- * The public offer: three services, each paid from savings. Home and Pricing
- * both read from here so the terms can never drift apart. Fee numbers are the
- * founder's to set — change them here only.
+ * How we cut a client's power cost: three pillars, each backed by checks in
+ * the 58-point engine (lib/loss-taxonomy.ts). Check counts per pillar are
+ * computed from the taxonomy so they can't drift. Every engagement is scoped
+ * per site, so the site shows how we charge, not a price list.
  */
-export type Offer = {
-  id: "bill-fix" | "smart-supply" | "savings-watch";
+import { LOSS_CHECKS } from "@/lib/loss-taxonomy";
+
+const count = (cats: number[]) => LOSS_CHECKS.filter((c) => cats.includes(c.category)).length;
+
+export type Pillar = {
+  id: "fix-the-bill" | "cheaper-power" | "use-less";
+  step: string;
   name: string;
   tagline: string;
-  forWhom: string;
-  whatWeDo: string[];
-  fee: string;
-  feeNote: string;
+  checks: number;
+  highlights: { title: string; body: string }[];
+  outcome: string;
 };
 
-export const OFFERS: Offer[] = [
+export const PILLARS: Pillar[] = [
   {
-    id: "bill-fix",
-    name: "Bill Fix",
-    tagline: "Stop overpaying on the bill you already get.",
-    forWhom: "Every HT or LT business connection",
-    whatWeDo: [
-      "Free line-by-line audit of your bill (58 checks)",
-      "Fix power factor penalties, wrong contract demand and tariff category",
-      "Claim billing errors and excess charges back from the DISCOM",
-      "We file and follow up; you just sign",
+    id: "fix-the-bill",
+    step: "Inside your bill",
+    name: "Fix the bill",
+    tagline: "Stop paying for things you never used.",
+    checks: count([1, 2, 3, 4, 5, 6, 9]),
+    highlights: [
+      { title: "Contract demand", body: "Right-size the kVA you pay a fixed charge on every month, and stop excess-demand penalties." },
+      { title: "Power factor and kVAh billing", body: "Where you're billed in kVAh, poor power factor inflates every unit. APFC and monitoring fix it." },
+      { title: "Harmonics and power quality", body: "Harmonics inflate kVAh, overheat cables and kill capacitors. We find them and size the filter." },
+      { title: "Tariff category and state benefits", body: "Industrial instead of commercial tariff for IT/ITeS, GCC power subsidies and duty exemptions, plus time-of-day, meter and billing errors." },
     ],
-    fee: "25% of the savings",
-    feeNote: "on the first 12 months of savings only. Nothing if we save nothing.",
+    outcome: "No capex for most fixes. We file the corrections with the DISCOM and recover what's been overbilled.",
   },
   {
-    id: "smart-supply",
-    name: "Smart Supply",
-    tagline: "Buy power cheaper than your DISCOM tariff.",
-    forWhom: "Plants with 100 kW or more of connected load",
-    whatWeDo: [
-      "Compare solar, wind, hybrid, solar + battery, round-the-clock, group captive and the exchange (IEX)",
-      "Landed cost per unit with every charge and surcharge counted",
-      "Quotes from several suppliers; we don't sell power ourselves",
-      "Approvals, paperwork and switching handled for you",
+    id: "cheaper-power",
+    step: "Outside your plant",
+    name: "Buy cheaper power",
+    tagline: "Replace DISCOM units with cheaper ones, priced on landed cost.",
+    checks: count([7]),
+    highlights: [
+      { title: "Open access solar and wind", body: "From 100 kW of load: power from a plant elsewhere, with every surcharge counted before you sign." },
+      { title: "Hybrid, battery and round-the-clock", body: "Solar + wind, solar + storage, or firm RTC supply for plants that run all night." },
+      { title: "Group captive", body: "Own 26% of a plant with other buyers and drop the cross-subsidy surcharge, structured within the 2026 rules." },
+      { title: "Power exchange", body: "Day-ahead, real-time and green markets on IEX, through licensed traders, for load you can shift." },
     ],
-    fee: "20% of the savings",
-    feeNote: "for 3 years, measured against your own DISCOM baseline.",
+    outcome: "We compare quotes from several suppliers. We don't sell power, so the cheapest structure wins.",
   },
   {
-    id: "savings-watch",
-    name: "Savings Watch",
-    tagline: "Keep the savings from slipping back.",
-    forWhom: "Multi-site businesses and anyone after Bill Fix",
-    whatWeDo: [
-      "Every bill checked every month",
-      "Alerts before a penalty or a demand overshoot lands",
-      "One rupee view of savings across all your sites",
-      "Quarterly review with an engineer",
+    id: "use-less",
+    step: "Across your operations",
+    name: "Use less",
+    tagline: "Cut the units themselves, with automation that pays for itself.",
+    checks: count([8, 10]),
+    highlights: [
+      { title: "IoT sub-metering", body: "See where every unit goes, by line, floor or machine, every 15 minutes." },
+      { title: "HVAC automation", body: "Set-points, schedules and chiller sequencing that stop over-cooling, usually the biggest load in a building." },
+      { title: "Lighting automation", body: "Occupancy and daylight controls so lights run only where and when they're needed." },
+      { title: "Scheduling and load shifting", body: "Move flexible loads out of peak hours and switch off night, weekend and holiday waste." },
     ],
-    fee: "₹4,999 per site per month",
-    feeNote: "free for the first 3 months after a Bill Fix. Cancel any time.",
+    outcome: "Measured against your own metered baseline, so the saving is proven, not estimated.",
+  },
+];
+
+/** How an engagement is priced. Every deal is scoped to the site; no price list. */
+export const ENGAGEMENT: { title: string; body: string }[] = [
+  {
+    title: "Free audit first",
+    body: "One bill gets you a written audit with the overpayment in rupees. No obligation, no card.",
+  },
+  {
+    title: "A plan scoped to your site",
+    body: "We price the levers that fit your load, state and DISCOM, in order of payback, and agree a baseline with you in writing.",
+  },
+  {
+    title: "Fees from verified savings",
+    body: "Bill fixes and power purchase are paid as a share of the savings on your actual bills. Automation can be a fixed project price or shared savings, whichever you prefer.",
+  },
+  {
+    title: "Nothing hidden",
+    body: "If a supplier or installer pays us anything, you see it in the proposal before you sign.",
   },
 ];
 
@@ -73,7 +98,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is my plant big enough for open access?",
-    a: "Green energy open access is allowed from 100 kW of connected load, and conventional open access usually needs 1 MW or more. Below that, Bill Fix and rooftop solar are usually the bigger levers. Use the quick check on this page.",
+    a: "Green energy open access is allowed from 100 kW of connected load, and conventional open access usually needs 1 MW or more. Below that, fixing the bill, rooftop solar and automation are usually the bigger levers. Use the quick check on this page.",
   },
   {
     q: "Which states do you work in?",

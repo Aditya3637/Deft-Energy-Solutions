@@ -17,6 +17,7 @@ import {
   Scale,
   BookOpenCheck,
   ShieldCheck,
+  Landmark,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -24,13 +25,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { PublicShell } from "@/components/layout/public-shell";
 import { LeadForm } from "@/components/lead/lead-form";
-import { OfferCards } from "@/components/marketing/offer-cards";
+import { Pillars } from "@/components/marketing/pillars";
+import { LOSS_CHECKS } from "@/lib/loss-taxonomy";
 import { Qualifier } from "@/components/marketing/qualifier";
 import { AuditPreview } from "@/components/marketing/audit-preview";
 import { IndependenceDiagram } from "@/components/marketing/independence-diagram";
 import { LandedCostChart } from "@/components/marketing/landed-cost-chart";
 import { Reveal } from "@/components/marketing/reveal";
-import { FAQ } from "@/lib/offers";
+import { ENGAGEMENT, FAQ } from "@/lib/offers";
 import { GUIDES } from "@/lib/guides";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
@@ -59,28 +61,13 @@ const PROMISES = [
   },
 ];
 
-// How an engagement runs: bill in, audit out, fix paid from savings.
-const loop = [
-  {
-    icon: FileText,
-    step: "Send one bill",
-    body: "WhatsApp a photo or upload the PDF. Any DISCOM, HT or LT.",
-  },
-  {
-    icon: ScanSearch,
-    step: "Free audit in 48 hours",
-    body: "An engineer runs 58 checks and gives you the overpayment in rupees, and the cheapest way to buy power for your load.",
-  },
-  {
-    icon: Wrench,
-    step: "We fix it",
-    body: "We file the corrections, run the supplier comparison and handle approvals. You sign off on each step.",
-  },
-  {
-    icon: BadgeIndianRupee,
-    step: "Pay from savings",
-    body: "Our fee is a share of the savings on your actual bills, against a baseline you agree up front.",
-  },
+// IT/ITeS and GCC electricity benefits. Each row must match the sourced guide
+// (lib/guides.ts, slug it-ites-industrial-tariff).
+const GCC_BENEFITS = [
+  { state: "Haryana · GCC Policy 2026", title: "50–65% of electricity charges reimbursed", body: "OPEX support covers power, rent and bandwidth for 5–9 years, by location, for GCCs starting from 2026." },
+  { state: "Maharashtra · GCC Policy 2025", title: "₹1–2 per unit subsidy, 10 years duty-free", body: "Power tariff subsidy for 5 years (capped at ₹20 lakh a year) plus a 10-year electricity duty exemption." },
+  { state: "Karnataka · GCC Policy 2024-29", title: "Electricity duty reimbursed", body: "100% reimbursement of electricity duty for eligible GCCs (location conditions apply), and industrial HT2A tariff for certified IT/ITeS units." },
+  { state: "Maharashtra, Telangana", title: "Industrial tariff for IT/ITeS", body: "Registered IT/ITeS units can be billed on the industrial category instead of commercial." },
 ];
 
 // Where we sit versus the usual ways a business buys power advice.
@@ -90,41 +77,6 @@ const compare: { row: string; us: boolean | string; trader: boolean | string; de
   { row: "No minimum size for advice", us: true, trader: "Usually 0.5–1 MW+", developer: "Usually 1 MW+" },
   { row: "Fee only from verified savings", us: true, trader: "Margin in the unit rate", developer: "Margin in the PPA" },
   { row: "Watches every bill after the switch", us: true, trader: false, developer: false },
-];
-
-// The savings ladder — mirrors the in-app Savings Stack (lib/savings-stack.ts).
-// Five distinct mechanisms by which Deft moves money off an electricity bill.
-const ladder = [
-  {
-    icon: TrendingDown,
-    verb: "Recover",
-    title: "Bill leakages & hidden costs",
-    body: "Power factor penalties, wrong contract demand, tariff misfit, billing errors, late fees — caught by 58 checks. No capex, immediate.",
-  },
-  {
-    icon: Scissors,
-    verb: "Reduce",
-    title: "Cut the consumption itself",
-    body: "Efficiency retrofits sized to your load — LED, HVAC, VFDs, compressed air. The cheapest unit is the one you never use.",
-  },
-  {
-    icon: ArrowLeftRight,
-    verb: "Reprice",
-    title: "Buy power cheaper",
-    body: "Open access and the power exchange (IEX/PXIL) — landed cost vs your DISCOM tariff, every charge accounted for.",
-  },
-  {
-    icon: BatteryCharging,
-    verb: "Generate",
-    title: "Produce & store your own",
-    body: "Solar, battery (peak-shaving + arbitrage), microgrid and VPP — sized from your real demand profile, not a generic calculator.",
-  },
-  {
-    icon: Coins,
-    verb: "Earn",
-    title: "Money back",
-    body: "Carbon credits (CCTS), demand-response revenue and bill-payment cashback — turn savings into income.",
-  },
 ];
 
 // The 10 leakage categories behind the 58-point diagnosis (the "Recover" rung).
@@ -215,58 +167,101 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Offer menu */}
-      <section id="services" className="scroll-mt-16 border-t bg-muted/30">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">Three services, all paid from savings</h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            Start with Bill Fix. Most businesses are overpaying on the bill they already
-            get, before cheaper power even comes into it.
+      {/* Capability: the three ways we cut cost */}
+      <section id="services" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <div className="max-w-3xl">
+          <div className="text-xs font-medium uppercase tracking-wide text-primary">What an electricity manager does</div>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Three ways we cut your power cost</h2>
+          <p className="mt-3 text-lg text-muted-foreground">
+            Inside your bill, outside your plant, and across your operations. Our audit engine runs{" "}
+            {LOSS_CHECKS.length} checks across all three, then we put a rupee figure on each one and act on
+            the ones that pay.
           </p>
-          <div className="mt-8">
-            <OfferCards />
-          </div>
-          <div className="mt-6">
-            <Button variant="outline" asChild>
-              <Link href="/pricing">
-                How fees and savings are measured <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
+        </div>
+        <div className="mt-10">
+          <Pillars />
+        </div>
+      </section>
+
+      {/* IT/ITeS and GCC: state benefits on electricity */}
+      <section id="gcc" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="overflow-hidden rounded-2xl border bg-foreground text-background">
+          <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-primary">
+                <Landmark className="h-4 w-4" /> IT/ITeS offices and GCCs
+              </div>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                Your state may pay part of your power bill. Are you claiming it?
+              </h2>
+              <p className="mt-3 text-background/70">
+                IT/ITeS units and Global Capability Centres can qualify for industrial tariff, electricity duty
+                exemptions and power-bill reimbursement. None of it is applied automatically.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href="/contact">
+                    Check what your centre can claim <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button variant="outline" className="border-background/30 bg-transparent text-background hover:bg-background/10 hover:text-background" asChild>
+                  <Link href="/guides/it-ites-industrial-tariff">State-by-state guide</Link>
+                </Button>
+              </div>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {GCC_BENEFITS.map((b) => (
+                <li key={b.title} className="rounded-xl border border-background/15 bg-background/5 p-4">
+                  <div className="text-xs font-medium uppercase tracking-wide text-background/60">{b.state}</div>
+                  <div className="mt-1 font-semibold">{b.title}</div>
+                  <p className="mt-1 text-sm text-background/70">{b.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {loop.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <Card key={step.step}>
-                <CardContent className="pt-6">
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="mb-1 text-xs font-medium text-muted-foreground">Step {i + 1}</div>
-                  <h3 className="text-lg font-semibold">{step.step}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Quick qualifier */}
-      <section id="check" className="scroll-mt-16 border-t bg-muted/30">
+      {/* How an engagement works: curated per site */}
+      <section id="how" className="scroll-mt-16 border-y bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">Which services fit your plant?</h2>
-          <p className="mt-2 text-muted-foreground">A 10-second check. The free audit gives you the exact figure.</p>
-          <div className="mt-8">
-            <Qualifier />
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Every engagement is built for your site</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            No two plants have the same load, tariff or DISCOM, so there&rsquo;s no package to pick. We
+            start from your bill and scope the plan around it.
+          </p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ENGAGEMENT.map((step, i) => (
+              <Reveal key={step.title} delay={i * 80}>
+                <div className="h-full rounded-xl border bg-card p-5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                    {i + 1}
+                  </div>
+                  <h3 className="mt-4 font-semibold">{step.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
+      </section>
+
+      {/* Proof from real tariff data */}
+      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The deal structure matters more than the price</h2>
+          <p className="mt-3 text-muted-foreground">
+            A supplier quotes you a per-unit price. What you actually pay depends on wheeling,
+            surcharges and how the deal is set up. Here is the same solar power, landed in
+            Haryana four different ways, from the regulator&rsquo;s own 2026-27 charges.
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            This is the work we do for every client, in every state we cover.
+          </p>
+        </div>
+        <Reveal>
+          <LandedCostChart />
+        </Reveal>
       </section>
 
       {/* Why us vs traders / developers */}
@@ -339,43 +334,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The savings ladder — every lever, mirroring the in-app Savings Stack */}
-      <section id="ladder" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Five ways we take money off your bill
-        </h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
-          The audit is where we start. From there we work every lever, in order of
-          payback, each one priced from your own bills.
-        </p>
-        <p className="mt-2">
-          <Link href="/solutions" className="text-sm font-medium text-primary hover:underline">
-            See every solution, from tariff fixes to round-the-clock renewables
-          </Link>
-        </p>
-        <div className="mt-8 space-y-3">
-          {ladder.map((rung, i) => {
-            const Icon = rung.icon;
-            return (
-              <Card key={rung.verb}>
-                <CardContent className="flex items-start gap-4 pt-6">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div className="flex-1">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      {`0${i + 1}`} · {rung.verb}
-                    </div>
-                    <h3 className="mt-0.5 font-semibold">{rung.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{rung.body}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Depth of the Recover rung — the 10 diagnosis categories */}
       <section id="diagnosis" className="scroll-mt-16 border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
@@ -395,22 +353,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Proof from real tariff data */}
-      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The deal structure matters more than the price</h2>
-          <p className="mt-3 text-muted-foreground">
-            A supplier quotes you a per-unit price. What you actually pay depends on wheeling,
-            surcharges and how the deal is set up. Here is the same solar power, landed in
-            Haryana four different ways, from the regulator&rsquo;s own 2026-27 charges.
-          </p>
-          <p className="mt-3 text-muted-foreground">
-            This is the work we do for every client, in every state we cover.
-          </p>
+      {/* Quick qualifier */}
+      <section id="check" className="scroll-mt-16 border-t bg-muted/30">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Which services fit your plant?</h2>
+          <p className="mt-2 text-muted-foreground">A 10-second check. The free audit gives you the exact figure.</p>
+          <div className="mt-8">
+            <Qualifier />
+          </div>
         </div>
-        <Reveal>
-          <LandedCostChart />
-        </Reveal>
       </section>
 
       {/* Guides + newsletter: the inbound engine */}
