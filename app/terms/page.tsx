@@ -7,11 +7,11 @@ export default function TermsPage() {
     <PublicShell>
       <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>
-        <p className="mt-2 text-sm text-muted-foreground">The agreement for using Deft Energy Solutions.</p>
+        <p className="mt-2 text-sm text-muted-foreground">The agreement for using Deft Power Solutions.</p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
           <Section title="1. The service">
-            Deft Energy analyses electricity bills and energy data to surface savings, compliance and
+            Deft Power Solutions analyses electricity bills and energy data to surface savings, compliance and
             reporting insights. Features vary by plan.
           </Section>
           <Section title="2. Estimates, not guarantees">
@@ -31,7 +31,7 @@ export default function TermsPage() {
             Paid plans are billed per the pricing in effect. Taxes apply as per Indian law.
           </Section>
           <Section title="6. Liability">
-            To the extent permitted by law, Deft Energy is not liable for indirect or consequential losses
+            To the extent permitted by law, Deft Power Solutions is not liable for indirect or consequential losses
             arising from use of the estimates or the platform.
           </Section>
           <Section title="7. Changes">

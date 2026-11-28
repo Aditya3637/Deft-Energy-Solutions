@@ -1,0 +1,136 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+import { PublicShell } from "@/components/layout/public-shell";
+import { Newsletter } from "@/components/marketing/newsletter";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { GUIDES, getGuide, type GuideBlock } from "@/lib/guides";
+
+export function generateStaticParams() {
+  return GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const g = getGuide((await params).slug);
+  return g ? { title: g.title, description: g.summary } : {};
+}
+
+function formatChecked(iso: string) {
+  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function Block({ b }: { b: GuideBlock }) {
+  switch (b.kind) {
+    case "p":
+      return <p className="text-muted-foreground">{b.text}</p>;
+    case "list":
+      return (
+        <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
+          {b.items.map((i) => (
+            <li key={i}>{i}</li>
+          ))}
+        </ul>
+      );
+    case "note":
+      return <p className="rounded-lg border-l-4 border-primary/40 bg-muted/40 p-4 text-sm text-muted-foreground">{b.text}</p>;
+    case "table":
+      return (
+        <div className="overflow-x-auto rounded-xl border">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/50 text-left">
+              <tr>
+                {b.head.map((h) => (
+                  <th key={h} className="p-3 font-medium">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r, i) => (
+                <tr key={i} className="border-t align-top">
+                  {r.map((c, j) => (
+                    <td key={j} className={j === 0 ? "p-3 font-medium" : "p-3 text-muted-foreground"}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+  }
+}
+
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const g = getGuide((await params).slug);
+  if (!g) notFound();
+  const others = GUIDES.filter((o) => o.slug !== g.slug).slice(0, 3);
+
+  return (
+    <PublicShell>
+      <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+        <Link href="/guides" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" /> All guides
+        </Link>
+        <Badge variant="secondary" className="mt-6">{g.topic}</Badge>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{g.title}</h1>
+        <p className="mt-3 text-lg text-muted-foreground">{g.summary}</p>
+        <p className="mt-2 text-xs text-muted-foreground">Facts last checked {formatChecked(g.checked)}</p>
+
+        <div className="mt-10 space-y-10">
+          {g.sections.map((s) => (
+            <section key={s.heading} className="space-y-4">
+              <h2 className="text-xl font-semibold">{s.heading}</h2>
+              {s.blocks.map((b, i) => (
+                <Block key={i} b={b} />
+              ))}
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-6">
+          <h2 className="text-lg font-semibold">What does this mean for your bill?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Send us one bill. An engineer works out, in rupees, which of these rules you can use.
+          </p>
+          <Button className="mt-4" asChild>
+            <Link href="/contact">
+              Get my free bill audit <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <section className="mt-12">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Sources</h2>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            {g.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-muted-foreground">
+            General information, not legal advice. Rules and charges change with each tariff order.
+          </p>
+        </section>
+
+        <div className="mt-12">
+          <Newsletter source={`Guide: ${g.slug}`} />
+        </div>
+
+        {others.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-lg font-semibold">More guides</h2>
+            <ul className="mt-4 space-y-3">
+              {others.map((o) => (
+                <li key={o.slug}>
+                  <Link href={`/guides/${o.slug}`} className="text-primary hover:underline">{o.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
+    </PublicShell>
+  );
+}

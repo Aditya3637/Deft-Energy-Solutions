@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { PublicShell } from "@/components/layout/public-shell";
+import { Newsletter } from "@/components/marketing/newsletter";
+import { Badge } from "@/components/ui/badge";
+import { GUIDES } from "@/lib/guides";
+
+export const metadata = {
+  title: "Guides",
+  description:
+    "Plain-English guides to open access, ISTS charges, group captive, tariff categories and state power policies for Indian businesses.",
+};
+
+export default function GuidesPage() {
+  return (
+    <PublicShell>
+      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Guides</h1>
+          <p className="mt-3 text-muted-foreground">
+            The rules that decide what your business pays for power, explained without jargon. Each guide
+            lists its sources and the date we last checked them.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <ul className="space-y-4">
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="group block rounded-xl border p-5 transition-colors hover:border-primary/50">
+                  <Badge variant="secondary">{g.topic}</Badge>
+                  <h2 className="mt-2 font-semibold group-hover:text-primary">{g.title}</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{g.summary}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    Read <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <Newsletter source="Guides index" />
+          </div>
+        </div>
+      </section>
+    </PublicShell>
+  );
+}

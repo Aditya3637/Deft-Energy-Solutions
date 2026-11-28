@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             Breaches are notified to the Data Protection Board and affected users within 72 hours.
           </Section>
           <Section title="Contact">
-            Data protection queries: privacy@deftenergy.example. (Placeholder for the launch entity / DPO.)
+            Data protection queries: founder@deftai.in.
           </Section>
         </div>
       </article>

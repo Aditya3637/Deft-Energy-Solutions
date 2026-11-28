@@ -59,3 +59,25 @@ export async function submitLead(lead: Lead): Promise<boolean> {
     return false;
   }
 }
+
+/** Newsletter signup rides the same lead endpoint, tagged in the message. */
+export async function subscribeNewsletter(email: string, source: string): Promise<boolean> {
+  try {
+    const res = await fetch(CONTACT.leadEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        form_type: "energy",
+        name: "Newsletter subscriber",
+        email,
+        phone: "",
+        company_or_firm: "",
+        message: `Newsletter signup: Power Cost Brief\nCame from: ${source}`,
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

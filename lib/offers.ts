@@ -34,7 +34,7 @@ export const OFFERS: Offer[] = [
     tagline: "Buy power cheaper than your DISCOM tariff.",
     forWhom: "Plants with 100 kW or more of connected load",
     whatWeDo: [
-      "Compare open access, the power exchange (IEX), solar PPA and solar + battery",
+      "Compare solar, wind, hybrid, solar + battery, round-the-clock, group captive and the exchange (IEX)",
       "Landed cost per unit with every charge and surcharge counted",
       "Quotes from several suppliers; we don't sell power ourselves",
       "Approvals, paperwork and switching handled for you",

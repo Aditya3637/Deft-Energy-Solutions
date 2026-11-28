@@ -23,6 +23,8 @@ import { LeadForm } from "@/components/lead/lead-form";
 import { OfferCards } from "@/components/marketing/offer-cards";
 import { Qualifier } from "@/components/marketing/qualifier";
 import { FAQ } from "@/lib/offers";
+import { GUIDES } from "@/lib/guides";
+import { Newsletter } from "@/components/marketing/newsletter";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 // How an engagement runs: bill in, audit out, fix paid from savings.
@@ -281,6 +283,11 @@ export default function HomePage() {
           The audit is where we start. From there we work every lever, in order of
           payback, each one priced from your own bills.
         </p>
+        <p className="mt-2">
+          <Link href="/solutions" className="text-sm font-medium text-primary hover:underline">
+            See every solution, from tariff fixes to round-the-clock renewables
+          </Link>
+        </p>
         <div className="mt-8 space-y-3">
           {ladder.map((rung, i) => {
             const Icon = rung.icon;
@@ -320,6 +327,34 @@ export default function HomePage() {
               </Badge>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Guides + newsletter: the inbound engine */}
+      <section id="guides" className="scroll-mt-16 border-t bg-muted/30">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Know the rules before you sign</h2>
+            <p className="mt-2 text-muted-foreground">
+              Open access charges, the ISTS phase-out, group captive and tariff categories differ by
+              state. Our guides explain them in plain English, with sources.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {GUIDES.slice(0, 4).map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} className="font-medium text-primary hover:underline">
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Button variant="outline" className="mt-6" asChild>
+              <Link href="/guides">
+                All guides <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <Newsletter source="Home page" />
         </div>
       </section>
 
