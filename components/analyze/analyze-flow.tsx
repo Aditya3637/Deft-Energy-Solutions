@@ -206,7 +206,12 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
         />
       )}
       {step === "result" && (
-        <ResultStep fields={fields} onBack={() => setStep("review")} onReset={reset} />
+        <ResultStep
+          fields={fields}
+          sample={origin.current?.source === "sample"}
+          onBack={() => setStep("review")}
+          onReset={reset}
+        />
       )}
     </div>
   );
@@ -644,10 +649,12 @@ function ReviewStep({
 
 function ResultStep({
   fields,
+  sample,
   onBack,
   onReset,
 }: {
   fields: ExtractedField[];
+  sample: boolean;
   onBack: () => void;
   onReset: () => void;
 }) {
@@ -702,12 +709,23 @@ function ResultStep({
 
   return (
     <div className="space-y-6">
+      {sample && (
+        <div className="flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+          <p>
+            <strong>Sample report.</strong> This is an illustrative factory bill, not yours.
+            Send us your own bill for a free audit by an engineer.
+          </p>
+          <Button size="sm" asChild>
+            <Link href="/contact">Get my free audit</Link>
+          </Button>
+        </div>
+      )}
       {/* Headline — what you're overpaying NOW (recoverable) */}
       <Card className="border-primary/30 bg-primary/5">
         <CardContent className="pt-6">
           <div className="flex items-center gap-2 text-sm font-medium text-primary">
             <TrendingDown className="h-4 w-4" />
-            You&apos;re overpaying about
+            {sample ? "This sample plant is overpaying about" : <>You&apos;re overpaying about</>}
           </div>
           <div className="mt-1 text-4xl font-semibold tracking-tight">
             {formatRupeesCompact(diag.recoverableINR)}

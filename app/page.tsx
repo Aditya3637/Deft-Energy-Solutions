@@ -1,37 +1,61 @@
 import Link from "next/link";
 import {
-  Search,
-  TrendingDown,
   ArrowRight,
-  Zap,
+  BadgeIndianRupee,
+  Check,
+  FileText,
+  MessageCircle,
+  Minus,
+  ScanSearch,
   Scissors,
   ArrowLeftRight,
   BatteryCharging,
   Coins,
+  TrendingDown,
+  Wrench,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { PublicShell } from "@/components/layout/public-shell";
+import { LeadForm } from "@/components/lead/lead-form";
+import { OfferCards } from "@/components/marketing/offer-cards";
+import { Qualifier } from "@/components/marketing/qualifier";
+import { FAQ } from "@/lib/offers";
+import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
-// The core loop: one bill in → a savings plan out.
+// How an engagement runs: bill in, audit out, fix paid from savings.
 const loop = [
   {
-    icon: Search,
-    step: "Diagnose",
-    body: "Upload a bill — PDF or photo. We read all 42 fields and run a 58-point leakage scan across 10 categories in seconds.",
+    icon: FileText,
+    step: "Send one bill",
+    body: "WhatsApp a photo or upload the PDF. Any DISCOM, HT or LT.",
   },
   {
-    icon: TrendingDown,
-    step: "Quantify",
-    body: "Every leak becomes a rupee figure, ranked by what it's costing you — power factor, demand, tariff, time-of-day, billing errors.",
+    icon: ScanSearch,
+    step: "Free audit in 48 hours",
+    body: "An engineer runs 58 checks and gives you the overpayment in rupees, and the cheapest way to buy power for your load.",
   },
   {
-    icon: Zap,
-    step: "Fix & save",
-    body: "Act on quick wins now; model the big levers — efficiency, open access, solar, storage — with ROI, approvals and vendors built in.",
+    icon: Wrench,
+    step: "We fix it",
+    body: "We file the corrections, run the supplier comparison and handle approvals. You sign off on each step.",
   },
+  {
+    icon: BadgeIndianRupee,
+    step: "Pay from savings",
+    body: "Our fee is a share of the savings on your actual bills, against a baseline you agree up front.",
+  },
+];
+
+// Where we sit versus the usual ways a business buys power advice.
+const compare: { row: string; us: boolean | string; trader: boolean | string; developer: boolean | string }[] = [
+  { row: "Audits your current bill first", us: true, trader: false, developer: false },
+  { row: "Compares open access, IEX, solar and storage", us: true, trader: "Only what they trade", developer: "Only their plant" },
+  { row: "No minimum size for advice", us: true, trader: "Usually 0.5–1 MW+", developer: "Usually 1 MW+" },
+  { row: "Fee only from verified savings", us: true, trader: "Margin in the unit rate", developer: "Margin in the PPA" },
+  { row: "Watches every bill after the switch", us: true, trader: false, developer: false },
 ];
 
 // The savings ladder — mirrors the in-app Savings Stack (lib/savings-stack.ts).
@@ -87,73 +111,147 @@ export default function HomePage() {
   return (
     <PublicShell>
       {/* Hero */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-3xl">
           <Badge variant="secondary" className="mb-5">
-            Recover · Reduce · Reprice · Generate · Earn
+            For factories, hospitals, hotels and offices · 100 kW to 5 MW
           </Badge>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            See what your electricity bill is hiding — then capture every rupee.
+            Your free electricity bill audit.
           </h1>
-          <p className="mt-5 text-lg text-muted-foreground">
-            Upload one bill for an instant, no-signup diagnosis. Then Deft Energy
-            works the whole stack — recover billing leakages, reduce consumption,
-            reprice your power, generate your own and earn money back. Every lever,
-            one money story.
+          <p className="mt-5 text-lg text-muted-foreground sm:text-xl">
+            We find the money first, then get you the cheapest power. You pay only
+            from savings.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" asChild>
-              <Link href="/analyze">
-                Analyze a bill <ArrowRight className="h-4 w-4" />
-              </Link>
+              <a href="#audit">
+                Get my free bill audit <ArrowRight className="h-4 w-4" />
+              </a>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link href="/app/savings">See the savings stack</Link>
+              <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" /> WhatsApp your bill
+              </a>
+            </Button>
+          </div>
+          <ul className="mt-8 grid gap-2 text-sm text-muted-foreground sm:grid-cols-3">
+            {["Independent: we don't sell power", "No saving, no fee", "Any DISCOM, HT or LT"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check className="h-4 w-4 text-primary" /> {t}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Want to see what you get first?{" "}
+            <Link href="/analyze" className="font-medium text-primary hover:underline">
+              Open a sample report
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Offer menu */}
+      <section id="services" className="border-t bg-muted/30">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Three services, all paid from savings</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Start with Bill Fix. Most businesses are overpaying on the bill they already
+            get, before cheaper power even comes into it.
+          </p>
+          <div className="mt-8">
+            <OfferCards />
+          </div>
+          <div className="mt-6">
+            <Button variant="outline" asChild>
+              <Link href="/pricing">
+                How fees and savings are measured <ArrowRight className="h-4 w-4" />
+              </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Core loop */}
-      <section id="how" className="border-t bg-muted/30">
+      {/* How it works */}
+      <section id="how" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {loop.map((step, i) => {
+            const Icon = step.icon;
+            return (
+              <Card key={step.step}>
+                <CardContent className="pt-6">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="mb-1 text-xs font-medium text-muted-foreground">Step {i + 1}</div>
+                  <h3 className="text-lg font-semibold">{step.step}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Quick qualifier */}
+      <section id="check" className="border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            One bill in, a savings plan out
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            The whole product, compressed into one loop — diagnose, quantify, fix.
-          </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {loop.map((step, i) => {
-              const Icon = step.icon;
-              return (
-                <Card key={step.step}>
-                  <CardContent className="pt-6">
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="mb-1 text-xs font-medium text-muted-foreground">
-                      Step {i + 1}
-                    </div>
-                    <h3 className="text-lg font-semibold">{step.step}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <h2 className="text-2xl font-semibold tracking-tight">Which services fit your plant?</h2>
+          <p className="mt-2 text-muted-foreground">A 10-second check. The free audit gives you the exact figure.</p>
+          <div className="mt-8">
+            <Qualifier />
           </div>
+        </div>
+      </section>
+
+      {/* Why us vs traders / developers */}
+      <section id="why" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-semibold tracking-tight">Why an independent energy manager</h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          Traders earn on the units they sell and developers earn on the plants they build.
+          We earn only when your bill goes down, so we recommend whatever saves you the most.
+        </p>
+        <div className="mt-8 overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead className="bg-muted/50 text-left">
+              <tr>
+                <th className="p-3 font-medium"></th>
+                <th className="p-3 font-semibold text-primary">Deft Power Solutions</th>
+                <th className="p-3 font-medium text-muted-foreground">Power trader / broker</th>
+                <th className="p-3 font-medium text-muted-foreground">Solar developer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compare.map((r) => (
+                <tr key={r.row} className="border-t">
+                  <td className="p-3">{r.row}</td>
+                  {[r.us, r.trader, r.developer].map((v, i) => (
+                    <td key={i} className="p-3 text-muted-foreground">
+                      {v === true ? (
+                        <Check className="h-4 w-4 text-primary" aria-label="Yes" />
+                      ) : v === false ? (
+                        <Minus className="h-4 w-4" aria-label="No" />
+                      ) : (
+                        v
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
       {/* The savings ladder — every lever, mirroring the in-app Savings Stack */}
       <section id="ladder" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">
-          Five levers, one money story
+          Five ways we take money off your bill
         </h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          The diagnosis is just the entry. Deft works the whole stack — each rung a
-          different way to save or earn, quantified from your own data and totalled
-          in one view.
+          The audit is where we start. From there we work every lever, in order of
+          payback, each one priced from your own bills.
         </p>
         <div className="mt-8 space-y-3">
           {ladder.map((rung, i) => {
@@ -176,24 +274,16 @@ export default function HomePage() {
             );
           })}
         </div>
-        <div className="mt-6">
-          <Button variant="outline" asChild>
-            <Link href="/app/savings">
-              See the savings stack <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
       </section>
 
       {/* Depth of the Recover rung — the 10 diagnosis categories */}
       <section id="diagnosis" className="border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight">
-            Recover, in depth: every way a bill leaks money
+            What the free audit checks
           </h2>
           <p className="mt-2 text-muted-foreground">
-            58 checks · 10 categories · 42 fields read from every bill — nothing
-            slips through.
+            58 checks across 10 categories, on 42 fields read from your bill.
           </p>
           <div className="mt-8 flex flex-wrap gap-2.5">
             {categories.map((c) => (
@@ -205,57 +295,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Two paths + closing CTA */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Two ways to save</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <Card>
-            <CardContent className="flex h-full flex-col pt-6">
-              <h3 className="text-lg font-semibold">Self-serve</h3>
-              <p className="mt-1 flex-1 text-sm text-muted-foreground">
-                Explore the whole workspace free — analyze bills, model every
-                lever, track fixes across each site. Upgrade only when you&apos;re
-                ready to scale.
-              </p>
-              <div className="mt-5">
-                <Button variant="outline" asChild>
-                  <Link href="/app/savings">View the savings stack</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="flex h-full flex-col pt-6">
-              <h3 className="text-lg font-semibold">Done-for-you</h3>
-              <p className="mt-1 flex-1 text-sm text-muted-foreground">
-                Talk to an advisor. We file the corrections and structure the
-                efficiency / open-access / solar moves for you — success-based, so
-                we only win when your bill drops.
-              </p>
-              <div className="mt-5">
-                <Button variant="outline" asChild>
-                  <Link href="/contact">Talk to an advisor</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+      {/* FAQ */}
+      <section id="faq" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-semibold tracking-tight">Questions</h2>
+        <div className="mt-6 divide-y rounded-xl border">
+          {FAQ.map((f) => (
+            <details key={f.q} className="group p-4">
+              <summary className="cursor-pointer list-none font-medium marker:hidden">
+                {f.q}
+              </summary>
+              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+            </details>
+          ))}
         </div>
+      </section>
 
-        <Card className="mt-10 border-primary/20 bg-primary/5">
-          <CardContent className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 className="text-lg font-semibold">Start with one bill.</h3>
-              <p className="text-sm text-muted-foreground">
-                See your quantified savings in three clicks — no signup required.
-              </p>
-            </div>
-            <Button size="lg" asChild>
-              <Link href="/analyze">
-                Analyze a bill <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+      {/* Closing lead form */}
+      <section id="audit" className="scroll-mt-20 border-t bg-primary/5">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Get your free bill audit</h2>
+            <p className="mt-3 text-muted-foreground">
+              Leave your number and we&rsquo;ll call within one working day. Send the bill on
+              WhatsApp and the audit starts today.
+            </p>
+          </div>
+          <div className="rounded-xl border bg-card p-6">
+            <LeadForm source="Home page" />
+          </div>
+        </div>
       </section>
     </PublicShell>
   );

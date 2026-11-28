@@ -5,11 +5,11 @@ import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
   title: {
-    default: "Deft Energy Solutions",
-    template: "%s · Deft Energy",
+    default: "Deft Power Solutions · Free electricity bill audit",
+    template: "%s · Deft Power Solutions",
   },
   description:
-    "Upload a bill, get an instant diagnosis and quantified savings. Smart, sustainable energy for the way you work.",
+    "Independent energy-cost manager for Indian businesses. Free bill audit, cheaper power through open access and solar, and you pay only from savings.",
 };
 
 export default function RootLayout({

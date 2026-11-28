@@ -5,9 +5,10 @@ import { Brand } from "@/components/layout/brand";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 const NAV = [
-  { label: "Product", href: "/#product" },
+  { label: "Services", href: "/#services" },
   { label: "How it works", href: "/#how" },
   { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -38,11 +39,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
                 WhatsApp us
               </a>
             </Button>
-            <Button variant="ghost" asChild>
-              <Link href="/login">Sign in</Link>
-            </Button>
             <Button asChild>
-              <Link href="/analyze">Analyze a bill</Link>
+              <Link href="/contact">Free bill audit</Link>
             </Button>
           </div>
         </div>
@@ -56,16 +54,16 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <Brand />
           <p>
-            © {new Date().getFullYear()} Deft Energy Solutions ·{" "}
+            © {new Date().getFullYear()} Deft Power Solutions ·{" "}
             <a href={`tel:${CONTACT.phoneE164}`} className="hover:text-foreground">{CONTACT.phoneDisplay}</a> ·{" "}
             <a href={`mailto:${CONTACT.email}`} className="hover:text-foreground">{CONTACT.email}</a>
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
             <Link href="/contact" className="hover:text-foreground">Contact</Link>
+            <Link href="/analyze" className="hover:text-foreground">Sample report</Link>
             <Link href="/roi-calculator" className="hover:text-foreground">ROI calculator</Link>
-            <Link href="/developers" className="hover:text-foreground">Developers</Link>
-            <Link href="/status" className="hover:text-foreground">Status</Link>
+            <Link href="/login" className="hover:text-foreground">Client sign in</Link>
             <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link href="/terms" className="hover:text-foreground">Terms</Link>
           </div>

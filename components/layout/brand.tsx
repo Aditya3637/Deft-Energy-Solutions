@@ -3,7 +3,7 @@ import { Zap } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** The Deft Energy wordmark + glyph. Links home unless `href` is overridden. */
+/** The Deft Power Solutions wordmark + glyph. Links home unless `href` is overridden. */
 export function Brand({
   href = "/",
   className,
@@ -24,7 +24,7 @@ export function Brand({
       <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
         <Zap className="h-4 w-4" />
       </span>
-      {!compact && <span>Deft Energy</span>}
+      {!compact && <span>Deft Power Solutions</span>}
     </Link>
   );
 }
