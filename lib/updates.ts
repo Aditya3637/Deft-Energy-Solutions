@@ -1,0 +1,130 @@
+/**
+ * The Power Cost Tracker: short, sourced entries on tariff orders, open access
+ * rules, policies and incentives that move a business's power bill. Also the
+ * monthly newsletter and LinkedIn post. Nothing goes in without a primary (or
+ * named secondary) source and a checked date. Newest first is computed.
+ */
+export type Update = {
+  id: string;
+  date: string; // ISO date the change was issued or took effect
+  state: "Haryana" | "Maharashtra" | "Karnataka" | "All India";
+  kind: "Tariff" | "Open access" | "Policy" | "Incentive";
+  title: string;
+  whatChanged: string;
+  whoItAffects: string;
+  whatToDo: string;
+  source: { label: string; url: string };
+  checked: string;
+  guideSlug?: string;
+};
+
+const UPDATES_RAW: Update[] = [
+  {
+    id: "haryana-night-concession-2026-27",
+    date: "2026-11-01",
+    state: "Haryana",
+    kind: "Tariff",
+    title: "Haryana's winter night concession is open until March",
+    whatChanged:
+      "HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn 9 pm to 5:30 am, November to March, above the same month last year.",
+    whoItAffects: "HT consumers on DHBVN and UHBVN, including furnaces, that can add night load.",
+    whatToDo: "Apply to your DISCOM's Chief Engineer (Commercial); applications must be decided within three working days.",
+    source: { label: "HERC tariff order FY 2026-27, section 10.1", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+    checked: "2026-11-28",
+    guideSlug: "haryana-night-concession",
+  },
+  {
+    id: "herc-geoa-shared-feeder",
+    date: "2026-10-15",
+    state: "Haryana",
+    kind: "Open access",
+    title: "Green open access allowed for consumers not on independent feeders",
+    whatChanged:
+      "HERC ruled that consumers of 100 kW and above on a shared feeder can get green energy open access if they accept the DISCOM's system constraints and power-cut restrictions. The order governs all pending applications.",
+    whoItAffects: "Haryana businesses of 100 kW+ whose open access application was stuck on feeder grounds.",
+    whatToDo: "If your application is pending, ask the DISCOM to process it under the 15 October 2026 order.",
+    source: { label: "HERC order in Petition 53 of 2026 (15 Oct 2026)", url: "http://www.herc.org.in/WriteReadData/Orders/O20261015.pdf" },
+    checked: "2026-11-28",
+    guideSlug: "haryana",
+  },
+  {
+    id: "ists-waiver-50pc",
+    date: "2026-07-01",
+    state: "All India",
+    kind: "Open access",
+    title: "New solar and wind projects now pay 50% of ISTS charges",
+    whatChanged:
+      "Projects commissioned from 1 July 2026 to 30 June 2027 pay 50% of inter-state transmission charges, up from 25% the year before. Full charges apply after June 2028.",
+    whoItAffects: "Buyers sourcing inter-state renewable power through open access.",
+    whatToDo: "Ask any supplier for the commissioning date of the plant your power comes from; it fixes the ISTS share for 25 years.",
+    source: { label: "PIB: Ministry of New and Renewable Energy on ISTS waiver", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241170" },
+    checked: "2026-11-28",
+    guideSlug: "ists-waiver-phase-out",
+  },
+  {
+    id: "haryana-gcc-policy-2026",
+    date: "2026-05-27",
+    state: "Haryana",
+    kind: "Incentive",
+    title: "Haryana GCC Policy 2026: electricity charges count as reimbursable OPEX",
+    whatChanged:
+      "OPEX support reimburses eligible expenditure including electricity charges: 50% for 5 years in Gurugram outside TOD zones, 65% for 7 years in TOD zones, 65% for 9 years in other districts, within annual ceilings.",
+    whoItAffects: "GCCs starting commercial operations in Haryana on or after 1 January 2026.",
+    whatToDo: "Keep monthly electricity bills and units in claim-ready form from day one.",
+    source: { label: "Grant Thornton: Haryana GCC Policy 2026 (12 Jun 2026)", url: "https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/alerts/haryana-global-capability-centres-policy-2026.pdf" },
+    checked: "2026-11-28",
+    guideSlug: "it-ites-industrial-tariff",
+  },
+  {
+    id: "herc-additional-surcharge-137",
+    date: "2026-04-30",
+    state: "Haryana",
+    kind: "Open access",
+    title: "HERC sets additional surcharge at ₹1.37 per unit",
+    whatChanged: "Open access consumers in DHBVN and UHBVN areas pay an additional surcharge of ₹1.37 per kWh; captive users are exempt.",
+    whoItAffects: "Haryana businesses buying power from a third party through open access.",
+    whatToDo: "Re-check the landed cost of any third-party open access quote; captive or group captive may now beat it.",
+    source: { label: "DHBVN Sales Circular D-06/2026 (citing HERC order of 30 Apr 2026)", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
+    checked: "2026-11-28",
+    guideSlug: "haryana",
+  },
+  {
+    id: "group-captive-rules-2026",
+    date: "2026-04-01",
+    state: "All India",
+    kind: "Policy",
+    title: "Group captive proportionality rules take effect",
+    whatChanged:
+      "Under the Electricity (Amendment) Rules, 2026, the 26% ownership and 51% consumption tests are checked on aggregate consumption, with each member's benefit capped at its proportionate entitlement (members holding 26%+ exempt).",
+    whoItAffects: "Businesses in, or planning, a group captive solar or wind project.",
+    whatToDo: "Check your share of consumption against your equity before the financial year closes.",
+    source: { label: "pv magazine India: Electricity (Amendment) Rules, 2026", url: "https://www.pv-magazine-india.com/2026/03/31/reforming-captive-power-in-india-key-changes-under-the-electricity-amendment-rules-2026" },
+    checked: "2026-11-28",
+    guideSlug: "group-captive-2026-rules",
+  },
+  {
+    id: "herc-tariff-fy27-unchanged",
+    date: "2026-03-25",
+    state: "Haryana",
+    kind: "Tariff",
+    title: "HERC keeps 2026-27 tariffs unchanged",
+    whatChanged: "Retail tariffs for DHBVN and UHBVN stay at 2025-26 levels from 1 April 2026: HT supply at 11 kV ₹6.95 per kVAh plus ₹290 per kVA per month.",
+    whoItAffects: "Every business on DHBVN or UHBVN.",
+    whatToDo: "With rates flat, the savings are in your bill: contract demand, power factor and the night concession.",
+    source: { label: "HERC tariff order FY 2026-27 (25 Mar 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+    checked: "2026-11-28",
+    guideSlug: "haryana",
+  },
+];
+
+export const UPDATES: Update[] = [...UPDATES_RAW].sort((a, b) => b.date.localeCompare(a.date));
+
+/** "2026-11" → entries dated in that month. */
+export function monthKey(iso: string) {
+  return iso.slice(0, 7);
+}
+export const MONTHS: string[] = Array.from(new Set(UPDATES.map((u) => monthKey(u.date))));
+
+export function monthLabel(key: string) {
+  return new Date(`${key}-01`).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+}

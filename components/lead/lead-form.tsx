@@ -25,6 +25,12 @@ const selectClass =
  */
 export function LeadForm({ source, note }: { source: string; note?: string }) {
   const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "error">("idle");
+  // ?src=<channel> on the page URL tags the lead (outreach, guide, tracker), so we can count leads per channel.
+  const [src, setSrc] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("src");
+    if (v) setSrc(v.replace(/[^a-z0-9-]/gi, "").slice(0, 60));
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +44,7 @@ export function LeadForm({ source, note }: { source: string; note?: string }) {
       email: get("email") || undefined,
       state: get("state") || undefined,
       monthlyBill: get("bill") || undefined,
-      source,
+      source: src ? `${source} (src=${src})` : source,
       note,
     });
     setStatus(ok ? "sent" : "error");

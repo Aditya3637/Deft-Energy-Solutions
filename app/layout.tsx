@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -9,12 +10,27 @@ import { ToastProvider } from "@/components/ui/toast";
 export const metadata: Metadata = {
   metadataBase: new URL("https://deftpowersolutions.com"),
   openGraph: { siteName: "Deft Power Solutions", locale: "en_IN", type: "website" },
+  // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION on Vercel to the code Google gives.
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
   title: {
     default: "Deft Power Solutions · Your independent electricity manager",
     template: "%s · Deft Power Solutions",
   },
   description:
     "Independent energy-cost manager for Indian businesses. Free bill audit, cheaper power through open access and solar, and you pay only from savings.",
+};
+
+// Who we are, for search engines. No address or ratings until they exist.
+const ORG_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  name: "Deft Power Solutions",
+  url: "https://deftpowersolutions.com",
+  description:
+    "Independent electricity manager for Indian businesses: bill audits, cheaper power procurement and consumption automation, paid from verified savings.",
+  email: "founder@deftai.in",
+  telephone: "+91-98373-73637",
+  areaServed: ["Haryana", "Delhi", "Uttar Pradesh"],
 };
 
 export default function RootLayout({
@@ -34,6 +50,8 @@ export default function RootLayout({
         <LocaleProvider>
           <ToastProvider>{children}</ToastProvider>
         </LocaleProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

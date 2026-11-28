@@ -22,6 +22,95 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "haryana-night-concession",
+    title: "Haryana's winter night concession 2026-27: who can claim ₹4.25 power, and how",
+    summary:
+      "From November to March, HT consumers on DHBVN and UHBVN can pay ₹4.25 per kVAh (₹3.75 at 66 kV and above) for extra night-time units. How it's calculated, the catch, and how to apply.",
+    topic: "State guide",
+    checked: "2026-11-28",
+    sections: [
+      {
+        heading: "The scheme in one paragraph",
+        blocks: [
+          {
+            kind: "p",
+            text: "HERC's tariff order for 2026-27 continues an optional concessional tariff for power drawn between 9 pm and 5:30 am, from November to March, over and above your normal consumption in the same month of the previous year. It is open to HT consumers, including furnaces, who opt in. The tariff order says the benefit is also extended to other consumers whose installed meters can record consumption by time slot.",
+          },
+          {
+            kind: "table",
+            head: ["Supply voltage", "Concessional rate (night, extra units)", "Normal HT rate"],
+            rows: [
+              ["11 kV or 33 kV", "₹4.25 per kVAh", "₹6.95 (11 kV) / ₹6.85 (33 kV) per kVAh"],
+              ["66 kV and above", "₹3.75 per kVAh", "₹6.75 (66/132 kV) per kVAh"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "The concessional rate excludes fuel surcharge adjustment, electricity duty and municipal tax, which are charged on top. The DISCOMs can set the exact slots and months depending on power availability, after publicising them, so check your DISCOM's notice for the current season.",
+          },
+        ],
+      },
+      {
+        heading: "The catch: shifting load isn't enough",
+        blocks: [
+          {
+            kind: "p",
+            text: "The units that get the concession are the lesser of two numbers over the billing cycle: the increase in your night-time consumption (9 pm to 5:30 am), and the increase in your total consumption (all 24 hours), both compared with the same month of the previous year. The DISCOM fixes your base consumption case by case, allowing for seasonality and any load or contract demand change.",
+          },
+          {
+            kind: "list",
+            items: [
+              "Move a day shift to night with the same total output: night units rise, total units don't, so the concession is zero.",
+              "Add a night shift or extra night production: both numbers rise, and the smaller increase is billed at the concessional rate.",
+              "So the scheme rewards new night production, not rescheduling. It suits plants with spare capacity and orders to fill.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Worked example (illustrative)",
+        blocks: [
+          {
+            kind: "p",
+            text: "An 11 kV plant used 4,00,000 kVAh in December last year. This December it adds a partial night shift: night units rise by 60,000 kVAh and total units by 50,000 kVAh. The concession applies to the lesser figure, 50,000 kVAh, which is billed at ₹4.25 instead of ₹6.95.",
+          },
+          {
+            kind: "table",
+            head: ["Item", "Amount"],
+            rows: [
+              ["Units eligible (lesser of 60,000 and 50,000)", "50,000 kVAh"],
+              ["Saving per unit (₹6.95 − ₹4.25)", "₹2.70"],
+              ["Saving for the month, before duty and taxes", "₹1,35,000"],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "How to apply",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Apply to the Chief Engineer (Commercial) of your DISCOM, DHBVN or UHBVN.",
+              "A committee of the Chief Engineer (Commercial) and the Superintending Engineer (Metering & Protection) clears applications, if possible the same day and in no case later than three working days.",
+              "Billing at the concessional rate starts from the billing period after your application is accepted.",
+              "Once you opt in, you stay on the scheme for the whole November–March season.",
+              "Make sure your meter records consumption by time slot; without that, the DISCOM can't bill the concession.",
+            ],
+          },
+          {
+            kind: "note",
+            text: "Peak hours (5:30 pm to 9 pm) are billed at normal energy charges plus applicable peak load exemption charges, so extra evening load can cost more, not less.",
+          },
+        ],
+      },
+    ],
+    sources: [
+      { label: "HERC tariff order for FY 2026-27 (25 March 2026), section 10.1 ToD / night-time concessional tariff", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
+    ],
+  },
+  {
     slug: "haryana",
     title: "Haryana: what businesses pay for power in 2026-27, and how to pay less",
     summary:

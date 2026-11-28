@@ -71,7 +71,9 @@ function Block({ b }: { b: GuideBlock }) {
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const g = getGuide((await params).slug);
   if (!g) notFound();
-  const others = GUIDES.filter((o) => o.slug !== g.slug).slice(0, 3);
+  const others = GUIDES.filter((o) => o.slug !== g.slug)
+    .sort((a, b) => Number(b.topic === g.topic) - Number(a.topic === g.topic))
+    .slice(0, 3);
 
   return (
     <PublicShell>
@@ -88,6 +90,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             mainEntityOfPage: `https://deftpowersolutions.com/guides/${g.slug}/`,
             publisher: { "@type": "Organization", name: "Deft Power Solutions", url: "https://deftpowersolutions.com" },
             citation: g.sources.map((src) => src.url),
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://deftpowersolutions.com/" },
+              { "@type": "ListItem", position: 2, name: "Guides", item: "https://deftpowersolutions.com/guides/" },
+              { "@type": "ListItem", position: 3, name: g.title, item: `https://deftpowersolutions.com/guides/${g.slug}/` },
+            ],
           }),
         }}
       />
@@ -117,7 +133,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             Send us one bill. An engineer works out, in rupees, which of these rules you can use.
           </p>
           <Button className="mt-4" asChild>
-            <Link href="/contact">
+            <Link href={`/contact/?src=guide-${g.slug}`}>
               Get my free bill audit <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
@@ -133,6 +149,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             ))}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">
+            Cite this guide: &ldquo;{g.title}&rdquo;, Deft Power Solutions, https://deftpowersolutions.com/guides/{g.slug}/ (facts checked {formatChecked(g.checked)}).
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">
             General information, not legal advice. Rules and charges change with each tariff order.
           </p>
         </section>

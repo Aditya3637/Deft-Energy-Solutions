@@ -34,6 +34,7 @@ import { LandedCostChart } from "@/components/marketing/landed-cost-chart";
 import { Reveal } from "@/components/marketing/reveal";
 import { ENGAGEMENT, FAQ } from "@/lib/offers";
 import { GUIDES } from "@/lib/guides";
+import { UPDATES } from "@/lib/updates";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
@@ -387,11 +388,30 @@ export default function HomePage() {
                 All guides <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
+            <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Latest from the Power Cost Tracker</h3>
+            <ul className="mt-3 space-y-3">
+              {UPDATES.slice(0, 3).map((u) => (
+                <li key={u.id} className="text-sm">
+                  <span className="text-muted-foreground">{new Date(u.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} · {u.state}</span>
+                  <Link href={`/updates/#${u.id}`} className="ml-2 font-medium hover:text-primary">{u.title}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <Newsletter source="Home page" />
         </div>
       </section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }),
+        }}
+      />
       {/* FAQ */}
       <section id="faq" className="scroll-mt-16 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">Questions</h2>

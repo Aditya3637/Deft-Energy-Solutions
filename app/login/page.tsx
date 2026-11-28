@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { MagicLinkForm } from "@/components/auth/magic-link-form";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: "Sign in", robots: { index: false, follow: false } };
 
 export default function LoginPage() {
   return (

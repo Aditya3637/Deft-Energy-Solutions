@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { GUIDES } from "@/lib/guides";
+import { MONTHS } from "@/lib/updates";
 
 export const dynamic = "force-static";
 
@@ -19,5 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
-  return [...pages, ...guides];
+  const updates = [
+    { url: `${BASE}/updates/`, changeFrequency: "weekly" as const, priority: 0.8 },
+    ...MONTHS.map((m) => ({ url: `${BASE}/updates/${m}/`, changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
+  return [...pages, ...guides, ...updates];
 }
