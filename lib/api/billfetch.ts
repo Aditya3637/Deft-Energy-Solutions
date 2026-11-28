@@ -45,6 +45,7 @@ export const billfetch = {
     if (!isApiConfigured()) return { billers: FALLBACK_BILLERS, configured: false };
     try {
       const res = await fetch(`${getApiBase()}/v1/billfetch/billers`, {
+        signal: AbortSignal.timeout(10000),
         headers: { "x-org-id": DEMO_ORG_ID },
         cache: "no-store",
       });
@@ -65,6 +66,7 @@ export const billfetch = {
     }
     try {
       const res = await fetch(`${getApiBase()}/v1/billfetch`, {
+        signal: AbortSignal.timeout(10000),
         method: "POST",
         headers: { "Content-Type": "application/json", "x-org-id": DEMO_ORG_ID },
         body: JSON.stringify({ billerId, params }),

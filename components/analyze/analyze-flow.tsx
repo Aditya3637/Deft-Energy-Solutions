@@ -28,6 +28,8 @@ import { tasks } from "@/lib/api/tasks";
 import { extract } from "@/lib/api/extract";
 import { billfetch, type Biller } from "@/lib/api/billfetch";
 import { corrections } from "@/lib/api/corrections";
+import { isApiConfigured } from "@/lib/api/client";
+import { LeadForm } from "@/components/lead/lead-form";
 import { arithmeticChecks, type BillCheck } from "@/lib/bill-checks";
 import { useToast } from "@/components/ui/toast";
 import { fullDiagnose } from "@/lib/diagnosis";
@@ -51,7 +53,7 @@ import {
 } from "@/components/ui/card";
 import { Stepper } from "@/components/analyze/stepper";
 
-type Step = "upload" | "extracting" | "review" | "result";
+type Step = "upload" | "extracting" | "review" | "result" | "manual";
 
 const EXTRACT_MESSAGES = [
   "Reading meter and consumer details…",
@@ -66,6 +68,8 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
   );
   // Set when extraction fell back to the sample (no backend / unreadable file).
   const [notice, setNotice] = React.useState<string | null>(null);
+  // Name of a real bill we could not read automatically; it goes to a human.
+  const [manualFile, setManualFile] = React.useState<string | null>(null);
   // Pristine extracted values + context, for the corrections-capture loop.
   const origin = React.useRef<{
     originalFields: ExtractedField[];
@@ -82,6 +86,13 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
     async (file: File | null, discomHint?: string) => {
       setStep("extracting");
       const out = await extract.fromFile(file, discomHint);
+      // A real bill we couldn't read must never be swapped for the sample:
+      // route it to an engineer instead.
+      if (file && !out.live) {
+        setManualFile(file.name);
+        setStep("manual");
+        return;
+      }
       setFields(out.fields.map((f) => ({ ...f })));
       origin.current = {
         originalFields: out.fields.map((f) => ({ ...f })),
@@ -124,6 +135,7 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
   const reset = React.useCallback(() => {
     setFields(sampleFields.map((f) => ({ ...f })));
     setNotice(null);
+    setManualFile(null);
     origin.current = null;
     setStep("upload");
   }, [sampleFields]);
@@ -179,10 +191,11 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
       {step === "upload" && (
         <div className="space-y-6">
           <UploadStep onPick={runExtract} />
-          <FetchPanel onFetched={onFetched} />
+          {isApiConfigured() && <FetchPanel onFetched={onFetched} />}
         </div>
       )}
       {step === "extracting" && <ExtractingStep />}
+      {step === "manual" && <ManualStep fileName={manualFile} onReset={reset} />}
       {step === "review" && (
         <ReviewStep
           fields={fields}
@@ -291,11 +304,32 @@ function UploadStep({
         </Button>
       </div>
       <p className="text-center text-xs text-muted-foreground">
-        Upload a real bill (PDF or photo) and we read it with vision OCR, scoring
-        each field&rsquo;s confidence so you only confirm what&rsquo;s uncertain. No live
-        backend? We fall back to a sample bill — see <code>docs/OCR-STRATEGY.md</code>.
+        Your bill is used only to prepare your audit. We never share it.
       </p>
     </div>
+  );
+}
+
+/* ------------------------------------------------------ Manual review */
+
+function ManualStep({ fileName, onReset }: { fileName: string | null; onReset: () => void }) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Thanks — an engineer will review this bill</CardTitle>
+        <CardDescription>
+          We couldn&rsquo;t read {fileName ? <strong>{fileName}</strong> : "this bill"} automatically, so a
+          person will check it line by line. Leave your details and we&rsquo;ll send your savings
+          report on WhatsApp within one working day.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <LeadForm source="Bill upload (manual review)" note={fileName ? `Uploaded file: ${fileName}` : undefined} />
+        <Button variant="ghost" onClick={onReset}>
+          <ArrowLeft className="h-4 w-4" /> Back, or try the sample bill
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -825,7 +859,7 @@ function ResultStep({
               </p>
             </div>
             <Button asChild>
-              <Link href="/login">Talk to an advisor</Link>
+              <Link href="/contact">Talk to an advisor</Link>
             </Button>
           </CardContent>
         </Card>

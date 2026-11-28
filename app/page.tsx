@@ -234,7 +234,7 @@ export default function HomePage() {
               </p>
               <div className="mt-5">
                 <Button variant="outline" asChild>
-                  <Link href="/login">Talk to an advisor</Link>
+                  <Link href="/contact">Talk to an advisor</Link>
                 </Button>
               </div>
             </CardContent>

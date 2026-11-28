@@ -12,6 +12,7 @@ export type Me =
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${getApiBase()}${path}`, {
+        signal: AbortSignal.timeout(10000),
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -49,6 +50,7 @@ export const auth = {
     if (!isApiConfigured() || !getSessionToken()) return { authenticated: false };
     try {
       const res = await fetch(`${getApiBase()}/v1/auth/me`, {
+        signal: AbortSignal.timeout(10000),
         headers: { Authorization: `Bearer ${getSessionToken()}` },
         cache: "no-store",
       });

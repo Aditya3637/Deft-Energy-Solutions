@@ -18,7 +18,7 @@ function priceLabel(p: Plan): string {
 
 function cta(p: Plan): { label: string; href: string } {
   if (p.id === "FREE") return { label: "Analyze a bill", href: "/analyze" };
-  if (p.custom) return { label: "Talk to us", href: "/login?intent=enterprise" };
+  if (p.custom) return { label: "Talk to us", href: "/contact" };
   return { label: "Start Pro", href: "/login?intent=pro" };
 }
 

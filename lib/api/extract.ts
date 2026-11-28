@@ -54,6 +54,7 @@ export const extract = {
 
     try {
       const res = await fetch(`${getApiBase()}/v1/extract`, {
+        signal: AbortSignal.timeout(60000),
         method: "POST",
         headers: { "x-org-id": DEMO_ORG_ID },
         body: form,

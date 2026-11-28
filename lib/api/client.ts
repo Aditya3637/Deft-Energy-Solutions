@@ -62,6 +62,10 @@ async function serverCookieToken(): Promise<string | null> {
 }
 
 export function getApiBase(): string {
+  // The backend is opt-in: NEXT_PUBLIC_API_URL alone is not enough, so a
+  // configured-but-not-yet-deployed backend can't hang every page. Set
+  // NEXT_PUBLIC_BACKEND_LIVE=1 once the Render service answers /v1/health.
+  if (process.env.NEXT_PUBLIC_BACKEND_LIVE !== "1") return "";
   return (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 }
 
@@ -100,7 +104,10 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   if (!token && typeof window === "undefined" && process.env.VERCEL) {
     token = await serverCookieToken();
   }
+  // Never let a slow or sleeping backend hang a page: give up after 8s and
+  // let the caller fall back (pages render their demo / empty state).
   const res = await fetch(`${base}${path}`, {
+    signal: AbortSignal.timeout(8000),
     ...init,
     headers: {
       "Content-Type": "application/json",
