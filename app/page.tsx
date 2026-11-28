@@ -148,7 +148,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b">
         <div aria-hidden className="hero-grid absolute inset-0" />
         <div aria-hidden className="absolute -top-40 right-0 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div>
             <Badge variant="secondary" className="mb-5">
               For factories, hospitals, hotels and offices · 100 kW to 5 MW
@@ -396,7 +396,7 @@ export default function HomePage() {
       </section>
 
       {/* Proof from real tariff data */}
-      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The deal structure matters more than the price</h2>
           <p className="mt-3 text-muted-foreground">
