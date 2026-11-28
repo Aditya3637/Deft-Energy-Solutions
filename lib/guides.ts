@@ -14,13 +14,146 @@ export type Guide = {
   slug: string;
   title: string;
   summary: string;
-  topic: "Policy" | "Tariff" | "Buying power";
+  topic: "State guide" | "Policy" | "Tariff" | "Buying power";
   checked: string; // ISO date the facts were last verified
   sections: { heading: string; blocks: GuideBlock[] }[];
   sources: { label: string; url: string }[];
 };
 
 export const GUIDES: Guide[] = [
+  {
+    slug: "haryana",
+    title: "Haryana: what businesses pay for power in 2026-27, and how to pay less",
+    summary:
+      "DHBVN and UHBVN tariffs, open access charges, the night-time concession, rooftop limits and the levers that actually move a Haryana bill.",
+    topic: "State guide",
+    checked: "2026-11-28",
+    sections: [
+      {
+        heading: "Who supplies you",
+        blocks: [
+          {
+            kind: "p",
+            text: "Haryana has two DISCOMs. Dakshin Haryana Bijli Vitran Nigam (DHBVN) serves the south, including Gurugram, Faridabad, Hisar and Rewari. Uttar Haryana Bijli Vitran Nigam (UHBVN) serves the north, including Panipat, Sonipat, Karnal, Rohtak and Panchkula. Both charge the same tariff, set by the Haryana Electricity Regulatory Commission (HERC). For 2026-27, HERC kept tariffs unchanged from 2025-26 (order dated 25 March 2026, effective 1 April 2026).",
+          },
+        ],
+      },
+      {
+        heading: "The tariff, 2026-27",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Connection", "Energy charge", "Fixed charge"],
+            rows: [
+              ["HT supply, 11 kV", "₹6.95 per kVAh", "₹290 per kVA of contract demand per month"],
+              ["HT supply, 33 kV", "₹6.85 per kVAh", "₹290 per kVA per month"],
+              ["HT supply, 66 / 132 kV", "₹6.75 per kVAh", "₹290 per kVA per month"],
+              ["HT supply, 220 kV", "₹6.70 per kVAh", "₹290 per kVA per month"],
+              ["LT supply, up to 10 kW", "₹6.45 per kVAh", "₹100 per kW per month"],
+              ["LT supply, 10–20 kW", "₹6.80 per kVAh", "₹100 per kW per month"],
+              ["LT supply, 20–50 kW", "₹6.60 per kVAh", "₹250 per kW per month"],
+            ],
+          },
+          {
+            kind: "list",
+            items: [
+              "Commercial (non-domestic) connections above 50 kW are on the same HT supply tariff as industry. There is no separate, higher commercial rate to escape.",
+              "Billing is in kVAh, not kWh. Poor power factor directly inflates the units you pay for.",
+              "Electricity duty, municipal tax and the fuel surcharge adjustment (FSA) are charged on top of these rates.",
+              "Consumers on prepaid smart meters get a 5% rebate on both fixed and energy charges.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Five levers on a Haryana bill",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Right-size contract demand. At ₹290 per kVA per month, 100 kVA you never use costs ₹3.48 lakh a year. Offices and commercial buildings merged into HT supply without a declared contract demand are charged fixed charges on their full sanctioned load, so check what your connection is billed on.",
+              "Fix power factor. Because Haryana bills in kVAh, capacitor banks or an APFC panel that bring power factor close to 1 cut the billed units directly.",
+              "Use the night-time concession. HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn between 9 pm and 5:30 am, from November to March, above the same month of the previous year. Applications go to the DISCOM's Chief Engineer (Commercial) and must be decided within three working days.",
+              "Move to a prepaid smart meter for the 5% rebate.",
+              "Watch the evening peak. HERC treats 5:30 pm to 9 pm as peak hours, where peak load exemption charges apply to connections that use them; shifting load out of this window is usually the cheapest saving after the night concession.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Open access in Haryana",
+        blocks: [
+          {
+            kind: "p",
+            text: "Under HERC's Green Energy Open Access Regulations, 2023 (amended February 2025), a consumer with 100 kW or more can buy green power from someone other than the DISCOM. The 100 kW can be one connection or several connections in the same DISCOM operation division added together. Captive consumers have no limit on the power they take this way. If you are not on an independent feeder, you can still get open access by accepting the DISCOM's system constraints and power-cut restrictions; HERC confirmed this for all pending applications in an order of 15 October 2026.",
+          },
+          {
+            kind: "table",
+            head: ["Charge (2026-27)", "Rate"],
+            rows: [
+              ["Wheeling, HT", "₹0.73 per kWh"],
+              ["Wheeling, LT", "₹0.94 per kWh"],
+              ["Cross-subsidy surcharge, HT supply", "₹1.45 per kWh"],
+              ["Cross-subsidy surcharge, LT supply", "₹1.18 per kWh"],
+              ["Additional surcharge", "₹1.37 per kWh (HERC order of 30 April 2026); captive users exempt"],
+              ["Intra-state transmission, short-term open access", "₹0.34 per kWh"],
+              ["Distribution network cost, consumers at 66 kV and above", "₹0.45 per kWh"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "Losses, banking, scheduling and deviation charges come on top. The national Green Energy Open Access Rules, 2022 say additional surcharge shall not apply to green open access consumers who pay fixed charges; how that is applied in Haryana should be confirmed for each case before you sign.",
+          },
+        ],
+      },
+      {
+        heading: "Worked example: is solar open access worth it at 11 kV?",
+        blocks: [
+          {
+            kind: "p",
+            text: "Illustrative only. Assume solar power at ₹3.50 per unit delivered to the state grid, and compare against the DISCOM energy charge of ₹6.95. Fixed charges on the contract demand you keep are payable either way, and losses and banking are left out.",
+          },
+          {
+            kind: "table",
+            head: ["Structure", "Power + charges (₹/unit)", "Saving vs ₹6.95"],
+            rows: [
+              ["Third-party, additional surcharge applies", "3.50 + 0.73 + 1.45 + 1.37 + 0.34 = 7.39", "None (costs ₹0.44 more)"],
+              ["Third-party, additional surcharge not applied", "3.50 + 0.73 + 1.45 + 0.34 = 6.02", "About ₹0.93"],
+              ["Captive or group captive (no CSS, no additional surcharge)", "3.50 + 0.73 + 0.34 = 4.57", "About ₹2.38"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "In Haryana the structure of the deal matters more than the power price. The same solar plant can lose you money as a plain third-party supply and save over ₹2 a unit as captive. That is why we model every structure before recommending one.",
+          },
+        ],
+      },
+      {
+        heading: "Rooftop solar and green tariff",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Rooftop and on-site solar is under HERC's net and gross metering regulations of 2021. In a September 2026 case, HERC held a large project to the 500 kW net-metering ceiling and directed gross metering for the larger system.",
+              "A draft 2025 amendment proposes paying for surplus exported units at 75% of the last SECI solar tariff, settled each April–March. It is a draft until notified.",
+              "Net metering is not available to open access consumers.",
+              "If you only need green power on paper for ESG reporting, the DISCOM's green tariff costs ₹0.88 per unit above your normal tariff.",
+            ],
+          },
+        ],
+      },
+    ],
+    sources: [
+      { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
+      { label: "HERC tariff order for FY 2026-27 (25 March 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "HERC Green Energy Open Access Regulations, 1st Amendment 2025 (gazette)", url: "https://herc.gov.in/WriteReadData/Pdf/R20250225.pdf" },
+      { label: "HERC order of 15 October 2026 on green open access for consumers not on independent feeders", url: "http://www.herc.org.in/WriteReadData/Orders/O20261015.pdf" },
+      { label: "SolarQuarter: HERC sets ₹1.37/unit additional surcharge", url: "https://solarquarter.com/2026/05/05/herc-imposes-%E2%82%B91-37-unit-additional-surcharge-on-open-access-consumers-in-haryana/" },
+      { label: "SolarQuarter: HERC holds 500 kW net-metering ceiling, orders gross metering", url: "https://solarquarter.com/2026/09/22/herc-rejects-1412-kw-net-metering-relaxation-orders-gross-metering-for-svsu-solar-project-in-haryana/" },
+      { label: "HERC draft 2nd amendment to rooftop solar regulations (2025)", url: "https://herc.gov.in/WriteReadData/Pdf/D20250709.pdf" },
+      { label: "Ministry of Power: Green Energy Open Access Rules, 2022", url: "https://merc.gov.in/wp-content/uploads/2022/07/Electricity-Promoting-RE-through-Green-Energy-OA-_Rules_2022-1.pdf" },
+    ],
+  },
   {
     slug: "which-clean-power-deal-fits",
     title: "Solar, wind, hybrid, battery or the exchange: which power deal fits your plant?",
@@ -229,6 +362,7 @@ export const GUIDES: Guide[] = [
               ["Karnataka", "KERC's tariff order applies the HT2A industrial schedule to IT and ITeS entities certified by the state IT & BT department or the Government of India. Government guidance has withdrawn the concession on the main meter for units in IT parks or rented premises, so check how your premises is metered."],
               ["Maharashtra", "The HT I industrial category covers IT and ITeS units as defined in the state IT/ITeS policy."],
               ["Telangana", "Units under the state ITeS policy have been placed in the industrial category, according to filings before the state commission. Confirm against the current tariff order."],
+              ["Haryana", "Not a lever here: commercial (non-domestic) connections above 50 kW are already merged into the same HT supply tariff as industry. The lever in Haryana is fixed charges and contract demand; see our Haryana guide."],
             ],
           },
           {
