@@ -29,7 +29,7 @@ export default function GuidesPage() {
             {GUIDES.map((g) => (
               <li key={g.slug}>
                 <Link href={`/guides/${g.slug}`} className="group flex gap-4 rounded-xl border p-5 transition-colors hover:border-primary/50">
-                  {g.image && <Figure name={g.image} className="hidden h-24 w-32 shrink-0 rounded-lg sm:block" sizes="128px" linkCredit={false} />}
+                  {g.image && <Figure name={g.image} className="hidden h-24 w-32 shrink-0 rounded-lg sm:block" sizes="128px" hideCredit />}
                   <div className="min-w-0">
                   <Badge variant="secondary">{g.topic}</Badge>
                   <h2 className="mt-2 font-semibold group-hover:text-primary">{g.title}</h2>
