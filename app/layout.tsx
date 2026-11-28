@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
+
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-brand", display: "swap" });
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
   title: {
-    default: "Deft Power Solutions · Free electricity bill audit",
+    default: "Deft Power Solutions · Your independent electricity manager",
     template: "%s · Deft Power Solutions",
   },
   description:
@@ -18,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
       <body className="font-sans">
         <a
           href="#main-content"

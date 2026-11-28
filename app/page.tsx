@@ -13,6 +13,10 @@ import {
   Coins,
   TrendingDown,
   Wrench,
+  Handshake,
+  Scale,
+  BookOpenCheck,
+  ShieldCheck,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -22,10 +26,38 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { LeadForm } from "@/components/lead/lead-form";
 import { OfferCards } from "@/components/marketing/offer-cards";
 import { Qualifier } from "@/components/marketing/qualifier";
+import { AuditPreview } from "@/components/marketing/audit-preview";
+import { IndependenceDiagram } from "@/components/marketing/independence-diagram";
+import { LandedCostChart } from "@/components/marketing/landed-cost-chart";
+import { Reveal } from "@/components/marketing/reveal";
 import { FAQ } from "@/lib/offers";
 import { GUIDES } from "@/lib/guides";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
+
+// Commitments we make to every client. Each must stay literally true.
+const PROMISES = [
+  {
+    icon: Handshake,
+    title: "No saving, no fee",
+    body: "We agree your baseline in writing before we start. Our fee is a share of savings on your actual bills.",
+  },
+  {
+    icon: Scale,
+    title: "Independent",
+    body: "We own no plant and sell no units. If a supplier ever pays us, we tell you before you sign.",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Every number has a source",
+    body: "Tariffs, surcharges and rules come from the regulator's own orders, cited in our reports and guides.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Your bills stay yours",
+    body: "Used only for your audit, never shared or sold, deleted on request, in line with India's DPDP Act.",
+  },
+];
 
 // How an engagement runs: bill in, audit out, fix paid from savings.
 const loop = [
@@ -113,43 +145,73 @@ export default function HomePage() {
   return (
     <PublicShell>
       {/* Hero */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="max-w-3xl">
-          <Badge variant="secondary" className="mb-5">
-            For factories, hospitals, hotels and offices · 100 kW to 5 MW
-          </Badge>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            Your free electricity bill audit.
-          </h1>
-          <p className="mt-5 text-lg text-muted-foreground sm:text-xl">
-            We find the money first, then get you the cheapest power. You pay only
-            from savings.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" asChild>
-              <a href="#audit">
-                Get my free bill audit <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-4 w-4" /> WhatsApp your bill
-              </a>
-            </Button>
+      <section className="relative overflow-hidden border-b">
+        <div aria-hidden className="hero-grid absolute inset-0" />
+        <div aria-hidden className="absolute -top-40 right-0 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <Badge variant="secondary" className="mb-5">
+              For factories, hospitals, hotels and offices · 100 kW to 5 MW
+            </Badge>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              Your independent electricity manager.
+            </h1>
+            <p className="mt-5 text-lg text-muted-foreground sm:text-xl">
+              We cut what your business pays for power: first by fixing your bill, then by
+              finding you cheaper supply. We sell no power, so our only interest is your
+              saving. You pay us only from what we save.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button size="lg" asChild>
+                <a href="#audit">
+                  Get a free bill audit <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" /> WhatsApp your bill
+                </a>
+              </Button>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              {["We don't sell power", "No saving, no fee", "Any DISCOM, HT or LT"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary" /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {["Independent: we don't sell power", "No saving, no fee", "Any DISCOM, HT or LT"].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-primary" /> {t}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Want to see what you get first?{" "}
-            <Link href="/analyze" className="font-medium text-primary hover:underline">
-              Open a sample report
-            </Link>
-          </p>
+          <Reveal>
+            <AuditPreview />
+            <p className="mt-4 text-center text-sm text-muted-foreground">
+              This is what you receive.{" "}
+              <Link href="/analyze" className="font-medium text-primary hover:underline">
+                Open the full sample report
+              </Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Our promises: the things we commit to, in writing */}
+      <section id="promises" className="scroll-mt-16 border-b bg-muted/30">
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+          {PROMISES.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <Reveal key={p.title} delay={i * 80}>
+                <div className="flex gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-semibold">{p.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{p.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
@@ -209,11 +271,14 @@ export default function HomePage() {
 
       {/* Why us vs traders / developers */}
       <section id="why" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">Why an independent energy manager</h2>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Why an independent electricity manager</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Traders earn on the units they sell and developers earn on the plants they build.
           We earn only when your bill goes down, so we recommend whatever saves you the most.
         </p>
+        <Reveal className="mt-8">
+          <IndependenceDiagram />
+        </Reveal>
         {/* Phone: one card per row, all three answers visible */}
         <div className="mt-8 space-y-3 sm:hidden">
           {compare.map((r) => (
@@ -328,6 +393,24 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Proof from real tariff data */}
+      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The deal structure matters more than the price</h2>
+          <p className="mt-3 text-muted-foreground">
+            A supplier quotes you a per-unit price. What you actually pay depends on wheeling,
+            surcharges and how the deal is set up. Here is the same solar power, landed in
+            Haryana four different ways, from the regulator&rsquo;s own 2026-27 charges.
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            This is the work we do for every client, in every state we cover.
+          </p>
+        </div>
+        <Reveal>
+          <LandedCostChart />
+        </Reveal>
       </section>
 
       {/* Guides + newsletter: the inbound engine */}
