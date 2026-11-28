@@ -212,7 +212,35 @@ export default function HomePage() {
           Traders earn on the units they sell and developers earn on the plants they build.
           We earn only when your bill goes down, so we recommend whatever saves you the most.
         </p>
-        <div className="mt-8 overflow-x-auto rounded-xl border">
+        {/* Phone: one card per row, all three answers visible */}
+        <div className="mt-8 space-y-3 sm:hidden">
+          {compare.map((r) => (
+            <div key={r.row} className="rounded-xl border p-4">
+              <div className="font-medium">{r.row}</div>
+              <dl className="mt-2 space-y-1 text-sm">
+                {[
+                  ["Deft Power Solutions", r.us],
+                  ["Power trader / broker", r.trader],
+                  ["Solar developer", r.developer],
+                ].map(([who, v], i) => (
+                  <div key={i} className="flex items-center justify-between gap-3">
+                    <dt className={i === 0 ? "font-semibold text-primary" : "text-muted-foreground"}>{who as string}</dt>
+                    <dd className="text-right text-muted-foreground">
+                      {v === true ? (
+                        <Check className="ml-auto h-4 w-4 text-primary" aria-label="Yes" />
+                      ) : v === false ? (
+                        "No"
+                      ) : (
+                        (v as string)
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 hidden overflow-x-auto rounded-xl border sm:block">
           <table className="w-full min-w-[560px] text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>

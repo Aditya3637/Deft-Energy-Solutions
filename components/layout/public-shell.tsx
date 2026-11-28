@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Menu, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/layout/brand";
@@ -20,7 +21,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Brand />
           <nav className="hidden items-center gap-6 text-sm md:flex">
             {NAV.map((item) => (
@@ -40,8 +41,31 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
               </a>
             </Button>
             <Button asChild>
-              <Link href="/contact">Free bill audit</Link>
+              <Link href="/contact">
+                <span className="sm:hidden">Free audit</span>
+                <span className="hidden sm:inline">Free bill audit</span>
+              </Link>
             </Button>
+            {/* Phone menu: native <details>, no client JS needed */}
+            <details className="relative md:hidden">
+              <summary
+                aria-label="Menu"
+                className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-input [&::-webkit-details-marker]:hidden"
+              >
+                <Menu className="h-4 w-4" />
+              </summary>
+              <nav className="absolute right-0 top-12 w-48 rounded-lg border bg-background p-2 shadow-lg">
+                {NAV.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block rounded-md px-3 py-2 text-sm hover:bg-muted"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </details>
           </div>
         </div>
       </header>
@@ -49,6 +73,17 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="flex-1">
         {children}
       </main>
+
+      {/* Phone: WhatsApp is how most owners share a bill, so keep it one tap away */}
+      <a
+        href={whatsappLink(WHATSAPP_BILL_TEXT)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp us"
+        className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg sm:hidden"
+      >
+        <MessageCircle className="h-6 w-6" />
+      </a>
 
       <footer className="border-t bg-card">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
