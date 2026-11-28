@@ -17,7 +17,7 @@ export function Brand({
     <Link
       href={href}
       className={cn(
-        "flex items-center gap-2 font-semibold tracking-tight",
+        "flex items-center gap-2 whitespace-nowrap font-semibold tracking-tight",
         className,
       )}
     >
