@@ -24,7 +24,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Brand />
-          <nav className="hidden items-center gap-6 text-sm md:flex">
+          <nav className="hidden items-center gap-6 text-sm lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
@@ -48,7 +48,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
               </Link>
             </Button>
             {/* Phone menu: native <details>, no client JS needed */}
-            <details className="relative md:hidden">
+            <details className="relative lg:hidden">
               <summary
                 aria-label="Menu"
                 className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-input [&::-webkit-details-marker]:hidden"
