@@ -69,7 +69,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return (
     <PublicShell>
       <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
-        <Link href="/guides" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <Link href="/guides" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> All guides
         </Link>
         <Badge variant="secondary" className="mt-6">{g.topic}</Badge>
