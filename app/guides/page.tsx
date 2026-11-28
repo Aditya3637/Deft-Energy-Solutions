@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Figure } from "@/components/marketing/figure";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { Badge } from "@/components/ui/badge";
 import { GUIDES } from "@/lib/guides";
@@ -27,13 +28,16 @@ export default function GuidesPage() {
           <ul className="space-y-4">
             {GUIDES.map((g) => (
               <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`} className="group block rounded-xl border p-5 transition-colors hover:border-primary/50">
+                <Link href={`/guides/${g.slug}`} className="group flex gap-4 rounded-xl border p-5 transition-colors hover:border-primary/50">
+                  {g.image && <Figure name={g.image} className="hidden h-24 w-32 shrink-0 rounded-lg sm:block" sizes="128px" linkCredit={false} />}
+                  <div className="min-w-0">
                   <Badge variant="secondary">{g.topic}</Badge>
                   <h2 className="mt-2 font-semibold group-hover:text-primary">{g.title}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">{g.summary}</p>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                     Read <ArrowRight className="h-4 w-4" />
                   </span>
+                  </div>
                 </Link>
               </li>
             ))}

@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Figure } from "@/components/marketing/figure";
+import type { ImageKey } from "@/lib/images";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
@@ -36,6 +38,13 @@ type Solution = {
 };
 
 // Ordered by payback: no-capex fixes first, then cheaper supply, then firming.
+const GROUP_PHOTOS: Record<string, ImageKey> = {
+  "fix-the-bill": "capacitors",
+  "cheaper-power": "wind",
+  "use-less": "hvac",
+  "firm-it-up": "transmission",
+};
+
 const GROUPS: { id: string; title: string; intro: string; items: Solution[] }[] = [
   {
     id: "fix-the-bill",
@@ -190,6 +199,7 @@ export default function SolutionsPage() {
               <div className="text-xs font-medium uppercase tracking-wide text-primary">Step {gi + 1}</div>
               <h2 className="mt-1 text-2xl font-semibold tracking-tight">{g.title}</h2>
               <p className="mt-1 text-muted-foreground">{g.intro}</p>
+              {GROUP_PHOTOS[g.id] && <Figure name={GROUP_PHOTOS[g.id]} className="mt-5 aspect-[3/1] rounded-xl sm:aspect-[4/1]" sizes="(min-width: 1152px) 1152px, 100vw" />}
               <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((s) => {
                   const Icon = s.icon;

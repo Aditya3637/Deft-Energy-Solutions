@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Figure } from "@/components/marketing/figure";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -115,6 +116,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{g.title}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{g.summary}</p>
         <p className="mt-2 text-xs text-muted-foreground">Facts last checked {formatChecked(g.checked)}</p>
+        {g.image && <Figure name={g.image} priority className="mt-8 aspect-[21/9] rounded-xl" sizes="(min-width: 768px) 768px, 100vw" />}
 
         <div className="mt-10 space-y-10">
           {g.sections.map((s) => (

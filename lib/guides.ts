@@ -4,6 +4,8 @@
  * guide a "checked" date — regulations change, so re-check before re-dating.
  * To publish a new guide, add an entry here; the hub and the page pick it up.
  */
+import type { ImageKey } from "@/lib/images";
+
 export type GuideBlock =
   | { kind: "p"; text: string }
   | { kind: "list"; items: string[] }
@@ -16,6 +18,7 @@ export type Guide = {
   summary: string;
   topic: "State guide" | "Policy" | "Tariff" | "Buying power";
   checked: string; // ISO date the facts were last verified
+  image?: ImageKey; // header photo from lib/images.ts
   sections: { heading: string; blocks: GuideBlock[] }[];
   sources: { label: string; url: string }[];
 };
@@ -23,6 +26,7 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "haryana-night-concession",
+    image: "gurugramNight",
     title: "Haryana's winter night concession 2026-27: who can claim ₹4.25 power, and how",
     summary:
       "From November to March, HT consumers on DHBVN and UHBVN can pay ₹4.25 per kVAh (₹3.75 at 66 kV and above) for extra night-time units. How it's calculated, the catch, and how to apply.",
@@ -112,6 +116,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "haryana",
+    image: "gurugramPanorama",
     title: "Haryana: what businesses pay for power in 2026-27, and how to pay less",
     summary:
       "DHBVN and UHBVN tariffs, open access charges, the night-time concession, rooftop limits and the levers that actually move a Haryana bill.",
@@ -245,6 +250,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "which-clean-power-deal-fits",
+    image: "wind2",
     title: "Solar, wind, hybrid, battery or the exchange: which power deal fits your plant?",
     summary:
       "Six ways a business can buy cheaper or greener power in India, what each costs today, and the load profile each one suits.",
@@ -305,6 +311,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ists-waiver-phase-out",
+    image: "transmission",
     title: "The ISTS waiver is ending: what it means for your open access deal",
     summary:
       "Inter-state transmission charges are coming back in 25% steps until June 2028. Here is the schedule and how it changes which deals make sense.",
@@ -361,6 +368,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "green-energy-open-access-who-qualifies",
+    image: "wind",
     title: "Green energy open access: who qualifies, and what you pay on top",
     summary:
       "Since the 2022 rules, a business with 100 kW of load can buy green power from someone other than its DISCOM. What the threshold means and the charges to watch.",
@@ -426,6 +434,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "it-ites-industrial-tariff",
+    image: "gurugramNight",
     title: "IT/ITeS offices and GCCs: the electricity benefits your state offers",
     summary:
       "Industrial instead of commercial tariff, electricity duty exemptions, per-unit power subsidies and electricity-bill reimbursement under the new GCC policies, state by state.",
@@ -517,6 +526,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "group-captive-2026-rules",
+    image: "wind2",
     title: "Group captive after the 2026 rule change",
     summary:
       "Owning 26% of a solar or wind plant and using 51% of its output can remove the cross-subsidy surcharge. The March 2026 amendment changed how that is checked.",

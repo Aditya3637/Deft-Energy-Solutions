@@ -9,7 +9,7 @@ const BASE = "https://deftpowersolutions.com";
 
 // Public marketing pages only; the app, field and dev pages stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/solutions", "/pricing", "/guides", "/contact", "/analyze", "/privacy", "/terms"].map((p) => ({
+  const pages = ["", "/solutions", "/pricing", "/guides", "/contact", "/analyze", "/privacy", "/terms", "/credits"].map((p) => ({
     url: `${BASE}${p}/`.replace(/\/\/$/, "/"),
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.7,

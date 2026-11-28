@@ -32,6 +32,7 @@ import { AuditPreview } from "@/components/marketing/audit-preview";
 import { IndependenceDiagram } from "@/components/marketing/independence-diagram";
 import { LandedCostChart } from "@/components/marketing/landed-cost-chart";
 import { Reveal } from "@/components/marketing/reveal";
+import { Figure } from "@/components/marketing/figure";
 import { ENGAGEMENT, FAQ } from "@/lib/offers";
 import { GUIDES } from "@/lib/guides";
 import { UPDATES } from "@/lib/updates";
@@ -187,6 +188,7 @@ export default function HomePage() {
       {/* IT/ITeS and GCC: state benefits on electricity */}
       <section id="gcc" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
         <div className="overflow-hidden rounded-2xl border bg-foreground text-background">
+          <Figure name="gurugramNight" dark className="h-40 sm:h-56" imgClassName="opacity-80" sizes="(min-width: 1152px) 1152px, 100vw" />
           <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <div>
               <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-primary">
