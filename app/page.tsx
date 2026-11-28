@@ -135,7 +135,7 @@ export default function HomePage() {
               </a>
             </Button>
           </div>
-          <ul className="mt-8 grid gap-2 text-sm text-muted-foreground sm:grid-cols-3">
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["Independent: we don't sell power", "No saving, no fee", "Any DISCOM, HT or LT"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="h-4 w-4 text-primary" /> {t}
@@ -152,7 +152,7 @@ export default function HomePage() {
       </section>
 
       {/* Offer menu */}
-      <section id="services" className="border-t bg-muted/30">
+      <section id="services" className="scroll-mt-16 border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight">Three services, all paid from savings</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
@@ -173,7 +173,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <section id="how" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {loop.map((step, i) => {
@@ -195,7 +195,7 @@ export default function HomePage() {
       </section>
 
       {/* Quick qualifier */}
-      <section id="check" className="border-t bg-muted/30">
+      <section id="check" className="scroll-mt-16 border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight">Which services fit your plant?</h2>
           <p className="mt-2 text-muted-foreground">A 10-second check. The free audit gives you the exact figure.</p>
@@ -206,7 +206,7 @@ export default function HomePage() {
       </section>
 
       {/* Why us vs traders / developers */}
-      <section id="why" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <section id="why" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">Why an independent energy manager</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Traders earn on the units they sell and developers earn on the plants they build.
@@ -245,7 +245,7 @@ export default function HomePage() {
       </section>
 
       {/* The savings ladder — every lever, mirroring the in-app Savings Stack */}
-      <section id="ladder" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <section id="ladder" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">
           Five ways we take money off your bill
         </h2>
@@ -277,7 +277,7 @@ export default function HomePage() {
       </section>
 
       {/* Depth of the Recover rung — the 10 diagnosis categories */}
-      <section id="diagnosis" className="border-t bg-muted/30">
+      <section id="diagnosis" className="scroll-mt-16 border-t bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight">
             What the free audit checks
@@ -296,7 +296,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
+      <section id="faq" className="scroll-mt-16 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">Questions</h2>
         <div className="mt-6 divide-y rounded-xl border">
           {FAQ.map((f) => (

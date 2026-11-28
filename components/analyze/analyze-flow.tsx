@@ -764,6 +764,12 @@ function ResultStep({
               <span className="text-2xl font-semibold text-primary">
                 {formatRupeesCompact(diag.top[0].annualINR ?? 0)}/yr
               </span>
+              {sample ? (
+                <Button asChild>
+                  <Link href="/contact">Find this in my bill</Link>
+                </Button>
+              ) : (
+              <>
               <Button onClick={onAddTask} disabled={taskAdded}>
                 {taskAdded ? (
                   <>
@@ -780,6 +786,8 @@ function ResultStep({
                   View tasks <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
+              </>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -946,14 +954,24 @@ function ResultStep({
           <Button variant="outline" onClick={onReset}>
             <RotateCcw className="h-4 w-4" /> Analyze another
           </Button>
-          <Button variant="outline" onClick={onSave} disabled={saving}>
-            {saving ? "Saving…" : "Save to workspace"}
-          </Button>
-          <Button asChild>
-            <Link href="/app">
-              Open your dashboard <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
+          {sample ? (
+            <Button asChild>
+              <Link href="/contact">
+                Get my free audit <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          ) : (
+            <>
+              <Button variant="outline" onClick={onSave} disabled={saving}>
+                {saving ? "Saving…" : "Save to workspace"}
+              </Button>
+              <Button asChild>
+                <Link href="/app">
+                  Open your dashboard <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </div>
