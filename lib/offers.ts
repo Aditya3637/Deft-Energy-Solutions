@@ -94,7 +94,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Are you a power trader or a solar developer?",
-    a: "No. We are independent. We don't own plants or sell units, so we have no reason to push one option. We compare open access, the exchange, solar PPAs and storage, and recommend whatever saves you the most.",
+    a: "No. We are independent. We don't own plants or sell units, so we have no reason to push one option. We compare open access, the exchange, solar PPAs and storage, and recommend whatever saves you the most. Licensed traders and developers sign directly with you, and any fee they pay us is shown in your proposal.",
   },
   {
     q: "Is my plant big enough for open access?",

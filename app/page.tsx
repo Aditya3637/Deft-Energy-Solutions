@@ -338,6 +338,9 @@ export default function HomePage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          If a supplier or installer pays us anything, you see it in your proposal before you sign.
+        </p>
       </section>
 
       {/* Depth of the Recover rung — the 10 diagnosis categories */}

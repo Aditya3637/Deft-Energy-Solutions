@@ -225,6 +225,18 @@ export default function SolutionsPage() {
                   );
                 })}
               </div>
+              {g.id === "cheaper-power" && (
+                <div className="mt-6 rounded-xl border bg-muted/40 p-6">
+                  <h3 className="font-semibold">How we buy power for clients</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    When open access beats your DISCOM tariff, we run a competitive quote. We invite several licensed
+                    traders and developers to quote on the same terms, compare them on landed cost for your site, and
+                    show you every quote. We check each supplier&rsquo;s licences and references before its quote reaches
+                    you. You sign directly with the supplier you choose. If a supplier pays us, the same fee applies
+                    whoever wins, and it&rsquo;s written in your proposal.
+                  </p>
+                </div>
+              )}
             </div>
           ))}
         </div>
