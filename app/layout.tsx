@@ -31,6 +31,17 @@ const ORG_JSONLD = {
   email: "founder@deftai.in",
   telephone: "+91-98373-73637",
   areaServed: ["Haryana", "Delhi", "Uttar Pradesh"],
+  logo: "https://deftpowersolutions.com/logo-512.png",
+  image: "https://deftpowersolutions.com/logo-512.png",
+};
+
+// Tells Google the site's name, so results read "Deft Power Solutions", not a page title.
+const SITE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Deft Power Solutions",
+  alternateName: ["Deft Power Solutions India", "deftpowersolutions.com"],
+  url: "https://deftpowersolutions.com/",
 };
 
 export default function RootLayout({
@@ -51,6 +62,7 @@ export default function RootLayout({
           <ToastProvider>{children}</ToastProvider>
         </LocaleProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }} />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
