@@ -26,11 +26,11 @@ const UPDATES_RAW: Update[] = [
     kind: "Tariff",
     title: "Haryana's winter night concession is open until March",
     whatChanged:
-      "HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn 9 pm to 5:30 am, November to March, above the same month last year.",
+      "HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn 10 pm to 5:30 am on DHBVN (Sales Circular D-13/2026), November to 31 March 2027, above the same month last year. A time-of-day capable smart meter is required.",
     whoItAffects: "HT consumers on DHBVN and UHBVN, including furnaces, that can add night load.",
-    whatToDo: "Apply to your DISCOM's Chief Engineer (Commercial); applications must be decided within three working days.",
-    source: { label: "HERC tariff order FY 2026-27, section 10.1", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
-    checked: "2026-11-28",
+    whatToDo: "On DHBVN, apply to your SDO (Op); decisions are due within three days. UHBVN consumers: check UHBVN's own circular for slots.",
+    source: { label: "DHBVN Sales Circular D-13/2026 (6 Nov 2026)", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-13.pdf" },
+    checked: "2026-11-30",
     guideSlug: "haryana-night-concession",
   },
   {

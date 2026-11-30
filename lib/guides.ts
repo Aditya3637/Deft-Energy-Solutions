@@ -31,14 +31,14 @@ export const GUIDES: Guide[] = [
     summary:
       "From November to March, HT consumers on DHBVN and UHBVN can pay ₹4.25 per kVAh (₹3.75 at 66 kV and above) for extra night-time units. How it's calculated, the catch, and how to apply.",
     topic: "State guide",
-    checked: "2026-11-28",
+    checked: "2026-11-30",
     sections: [
       {
         heading: "The scheme in one paragraph",
         blocks: [
           {
             kind: "p",
-            text: "HERC's tariff order for 2026-27 continues an optional concessional tariff for power drawn between 9 pm and 5:30 am, from November to March, over and above your normal consumption in the same month of the previous year. It is open to HT consumers, including furnaces, who opt in. The tariff order says the benefit is also extended to other consumers whose installed meters can record consumption by time slot.",
+            text: "HERC's tariff order for 2026-27 continues an optional concessional tariff for extra night-time power from November to March, and lets the DISCOMs set the hours. For this season DHBVN has set the night window at 10 pm to 5:30 am (Sales Circular D-13/2026, 6 November 2026), for units above your normal consumption in the same month of the previous year. It is open to HT supply consumers (HT industry including arc furnaces, HT non-domestic and bulk supply) who opt in, and it ends on 31 March 2027 unless HERC extends it. UHBVN has issued its own circular for its area; check its slots before applying.",
           },
           {
             kind: "table",
@@ -59,7 +59,7 @@ export const GUIDES: Guide[] = [
         blocks: [
           {
             kind: "p",
-            text: "The units that get the concession are the lesser of two numbers over the billing cycle: the increase in your night-time consumption (9 pm to 5:30 am), and the increase in your total consumption (all 24 hours), both compared with the same month of the previous year. The DISCOM fixes your base consumption case by case, allowing for seasonality and any load or contract demand change.",
+            text: "The units that get the concession are the lesser of two numbers over the billing cycle: the increase in your night-time consumption (10 pm to 5:30 am on DHBVN this season), and the increase in your total consumption (all 24 hours), both compared with the same month of the previous year. The DISCOM fixes your base consumption case by case, allowing for seasonality and any load or contract demand change.",
           },
           {
             kind: "list",
@@ -95,21 +95,22 @@ export const GUIDES: Guide[] = [
           {
             kind: "list",
             items: [
-              "Apply to the Chief Engineer (Commercial) of your DISCOM, DHBVN or UHBVN.",
-              "A committee of the Chief Engineer (Commercial) and the Superintending Engineer (Metering & Protection) clears applications, if possible the same day and in no case later than three working days.",
+              "You need a smart meter that records consumption by time slot. Trivector meters are not smart meters, though DHBVN says ToD can work with existing HT trivector meters used for AMR. If your meter isn't compliant, you can buy one from a DHBVN-empanelled firm and hand it to your SDO (Op); the XEN (Op) must have it installed within ten days.",
+              "On DHBVN, apply to your SDO (Op). It forwards the application the same day, and the decision must reach you within three days.",
               "Billing at the concessional rate starts from the billing period after your application is accepted.",
-              "Once you opt in, you stay on the scheme for the whole November–March season.",
-              "Make sure your meter records consumption by time slot; without that, the DISCOM can't bill the concession.",
+              "Once you opt in, you stay on the scheme until 31 March 2027.",
+              "DHBVN can stop taking new applications if it runs short of power margin, and can curtail the scheme on one week's notice, so apply early in the season.",
             ],
           },
           {
             kind: "note",
-            text: "Peak hours (5:30 pm to 9 pm) are billed at normal energy charges plus applicable peak load exemption charges, so extra evening load can cost more, not less.",
+            text: "On DHBVN this season, peak hours are 6:30 pm to 10 pm, billed at normal energy charges plus applicable peak load exemption charges, so extra evening load can cost more, not less.",
           },
         ],
       },
     ],
     sources: [
+      { label: "DHBVN Sales Circular D-13/2026 (6 Nov 2026): ToD / night-time concessional tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-13.pdf" },
       { label: "HERC tariff order for FY 2026-27 (25 March 2026), section 10.1 ToD / night-time concessional tariff", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
       { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
     ],
@@ -167,9 +168,9 @@ export const GUIDES: Guide[] = [
             items: [
               "Right-size contract demand. At ₹290 per kVA per month, 100 kVA you never use costs ₹3.48 lakh a year. Offices and commercial buildings merged into HT supply without a declared contract demand are charged fixed charges on their full sanctioned load, so check what your connection is billed on.",
               "Fix power factor. Because Haryana bills in kVAh, capacitor banks or an APFC panel that bring power factor close to 1 cut the billed units directly.",
-              "Use the night-time concession. HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn between 9 pm and 5:30 am, from November to March, above the same month of the previous year. Applications go to the DISCOM's Chief Engineer (Commercial) and must be decided within three working days.",
+              "Use the night-time concession. HT consumers who opt in pay ₹4.25 per kVAh (11/33 kV) or ₹3.75 per kVAh (66 kV and above) for extra units drawn at night (10 pm to 5:30 am on DHBVN this season), from November to March, above the same month of the previous year. You need a time-of-day capable smart meter; on DHBVN, apply to your SDO (Op) for a decision within three days.",
               "Move to a prepaid smart meter for the 5% rebate.",
-              "Watch the evening peak. HERC treats 5:30 pm to 9 pm as peak hours, where peak load exemption charges apply to connections that use them; shifting load out of this window is usually the cheapest saving after the night concession.",
+              "Watch the evening peak. DHBVN treats 6:30 pm to 10 pm as peak hours from November to March, where peak load exemption charges apply to connections that use them; shifting load out of this window is usually the cheapest saving after the night concession.",
             ],
           },
         ],
