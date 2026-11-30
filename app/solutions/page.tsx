@@ -24,6 +24,7 @@ import type { ImageKey } from "@/lib/images";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
+  alternates: { canonical: "/solutions/" },
   title: "Solutions",
   description:
     "Bill fixes, tariff category, rooftop and open access solar, wind, hybrid, solar + battery, round-the-clock renewables, group captive and the power exchange — matched to your load.",

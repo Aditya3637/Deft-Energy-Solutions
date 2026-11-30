@@ -5,6 +5,7 @@ import { LeadForm } from "@/components/lead/lead-form";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 export const metadata = {
+  alternates: { canonical: "/contact/" },
   title: "Talk to an advisor",
   description: "Get a free audit of your electricity bill. We find the money first and you pay only from savings.",
 };

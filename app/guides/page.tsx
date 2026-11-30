@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { GUIDES } from "@/lib/guides";
 
 export const metadata = {
+  alternates: { canonical: "/guides/" },
   title: "Guides",
   description:
     "Plain-English guides to open access, ISTS charges, group captive, tariff categories and state power policies for Indian businesses.",

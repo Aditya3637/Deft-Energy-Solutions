@@ -3,6 +3,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { AnalyzeFlow } from "@/components/analyze/analyze-flow";
 
 export const metadata = {
+  alternates: { canonical: "/analyze/" },
   title: "Analyze a bill",
   description:
     "Upload an electricity bill and get an instant diagnosis with quantified savings — no signup.",

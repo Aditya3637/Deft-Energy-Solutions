@@ -2,6 +2,7 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { RoiCalculator } from "@/components/app/roi-calculator";
 
 export const metadata = {
+  alternates: { canonical: "/roi-calculator/" },
   title: "ROI calculator",
   description: "Estimate payback, IRR and NPV for any energy-efficiency measure — free, no signup.",
 };

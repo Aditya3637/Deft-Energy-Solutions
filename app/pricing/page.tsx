@@ -6,6 +6,7 @@ import { ENGAGEMENT, PILLARS } from "@/lib/offers";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
+  alternates: { canonical: "/pricing/" },
   title: "How we charge",
   description: "The audit is free. Every engagement is scoped to your site and paid from the savings on your actual bills.",
 };

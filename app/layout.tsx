@@ -9,6 +9,8 @@ import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://deftpowersolutions.com"),
+  // The GitHub Pages export is a duplicate of the real site; keep it out of search.
+  robots: process.env.VERCEL ? undefined : { index: false, follow: true },
   openGraph: { siteName: "Deft Power Solutions", locale: "en_IN", type: "website" },
   // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION on Vercel to the code Google gives.
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,

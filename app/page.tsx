@@ -39,6 +39,9 @@ import { UPDATES } from "@/lib/updates";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
+
+export const metadata = { alternates: { canonical: "/" } };
+
 // Commitments we make to every client. Each must stay literally true.
 const PROMISES = [
   {
