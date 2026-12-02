@@ -47,7 +47,7 @@ export function AuditPreview() {
           </ul>
           <div className="mt-5 flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground">
             <CheckCircle2 className="h-4 w-4 text-primary" />
-            {diag.counts.total} checks run · each finding priced in rupees · reviewed by an engineer
+            {diag.counts.total} checks run · each finding priced in rupees · checked by hand before it reaches you
           </div>
         </div>
       </div>

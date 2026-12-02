@@ -86,7 +86,7 @@ export const ENGAGEMENT: { title: string; body: string }[] = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "What does the free audit cost me?",
-    a: "Nothing. Send one recent bill. An engineer goes through it and tells you, in rupees, what you are overpaying and how to fix it. There is no obligation to go further.",
+    a: "Nothing. Send one recent bill. We go through it and tell you, in rupees, what you are overpaying and how to fix it. There is no obligation to go further.",
   },
   {
     q: "How do you measure the savings you take a fee on?",

@@ -132,7 +132,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-6">
           <h2 className="text-lg font-semibold">What does this mean for your bill?</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Send us one bill. An engineer works out, in rupees, which of these rules you can use.
+            Send us one bill. We work out, in rupees, which of these rules you can use.
           </p>
           <Button className="mt-4" asChild>
             <Link href={`/contact/?src=guide-${g.slug}`}>

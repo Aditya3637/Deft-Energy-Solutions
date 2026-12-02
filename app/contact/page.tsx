@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Talk to an advisor</h1>
           <p className="mt-3 text-muted-foreground">
-            Send us one electricity bill. An engineer reviews it line by line and tells you, in
+            Send us one electricity bill. We review it line by line and tell you, in
             rupees, what you are overpaying and how to stop it. The audit is free; if you want us to
             fix it, you pay only from the savings.
           </p>

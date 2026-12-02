@@ -321,7 +321,7 @@ function ManualStep({ fileName, onReset }: { fileName: string | null; onReset: (
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Thanks — an engineer will review this bill</CardTitle>
+        <CardTitle>Thanks, we'll review this bill</CardTitle>
         <CardDescription>
           We couldn&rsquo;t read {fileName ? <strong>{fileName}</strong> : "this bill"} automatically, so a
           person will check it line by line. Leave your details and we&rsquo;ll send your savings
@@ -713,7 +713,7 @@ function ResultStep({
         <div className="flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
           <p>
             <strong>Sample report.</strong> This is an illustrative factory bill, not yours.
-            Send us your own bill for a free audit by an engineer.
+            Send us your own bill for a free audit.
           </p>
           <Button size="sm" asChild>
             <Link href="/contact">Get my free audit</Link>
