@@ -15,8 +15,9 @@ export type Dimension =
 
 export function range(days: string | undefined) {
   const until = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  const n = days === "all" ? null : Math.min(Math.max(Number(days) || 7, 1), 365);
-  const since = n ? new Date(Date.now() - n * 86400000).toISOString().slice(0, 10) : ANALYTICS_START;
+  // Vercel's Hobby plan only serves the latest 31 days.
+  const n = Math.min(Math.max(Number(days) || 7, 1), 30);
+  const since = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   return { since: since < ANALYTICS_START ? ANALYTICS_START : since, until };
 }
 
@@ -36,7 +37,7 @@ export async function totals(since: string, until: string) {
 }
 
 export async function breakdown(by: Dimension, since: string, until: string, limit = 25): Promise<Row[]> {
-  const data: Record<string, unknown>[] = await call("aggregate", since, until, `&by=${by}&limit=${limit}`);
+  const data: Record<string, unknown>[] = await call("aggregate", since, until, `&by=${by}&limit=${Math.min(limit, 100)}`);
   return (Array.isArray(data) ? data : []).map((r) => ({
     key: String(by === "day" ? String(r.timestamp ?? "").slice(0, 10) : (r[by] ?? "")),
     visitors: Number(r.visitors ?? 0),

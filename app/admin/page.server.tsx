@@ -18,8 +18,6 @@ const PERIODS = [
   { key: "1", label: "Today" },
   { key: "7", label: "7 days" },
   { key: "30", label: "30 days" },
-  { key: "90", label: "90 days" },
-  { key: "all", label: "All time" },
 ];
 
 const COUNTRY = new Intl.DisplayNames(["en"], { type: "region" });
@@ -93,7 +91,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   try {
     [total, days, ...panels] = await Promise.all([
       totals(effectiveSince, until),
-      breakdown("day", effectiveSince, until, 400),
+      breakdown("day", effectiveSince, until, 100),
       ...PANELS.map((p) => breakdown(p.by, effectiveSince, until)),
     ]);
   } catch (e) {
@@ -107,7 +105,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Website visitors</h1>
-          <p className="text-sm text-muted-foreground">deftpowersolutions.com · Vercel Web Analytics (on since {ANALYTICS_START}) · days in UTC</p>
+          <p className="text-sm text-muted-foreground">deftpowersolutions.com · Vercel Web Analytics (on since {ANALYTICS_START}) · days in UTC · Vercel&apos;s free plan keeps the last 30 days</p>
         </div>
         <form action={logout}><Button variant="outline" size="sm">Sign out</Button></form>
       </div>
