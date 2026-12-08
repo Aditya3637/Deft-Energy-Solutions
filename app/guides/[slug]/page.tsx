@@ -20,7 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: g.metaTitle ? { absolute: g.metaTitle } : g.title,
         description: g.metaDescription ?? g.summary,
         alternates: { canonical: `/guides/${g.slug}/` },
-        openGraph: { title: g.title, description: g.summary, type: "article", url: `/guides/${g.slug}/` },
+        openGraph: {
+          title: g.title,
+          description: g.summary,
+          type: "article",
+          url: `/guides/${g.slug}/`,
+          images: [{ url: `/guides/${g.slug}/og.png`, width: 1200, height: 630, alt: g.title }],
+        },
+        twitter: { card: "summary_large_image", images: [`/guides/${g.slug}/og.png`] },
       }
     : {};
 }

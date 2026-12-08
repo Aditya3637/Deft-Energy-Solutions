@@ -21,7 +21,11 @@ export function OgCard({ eyebrow, title: rawTitle, footer }: { eyebrow: string; 
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontWeight: 600 }}>
-        <div style={{ width: 48, height: 48, borderRadius: 10, background: "#2fa36b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, fontWeight: 800 }}>D</div>
+        {/* Same mark as app/icon.svg and public/logo-512.png */}
+        <svg width="56" height="56" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="14" fill="#23885a" />
+          <path d="M36 8 16 36h13l-3 20 22-30H34l2-18z" fill="#ffffff" />
+        </svg>
         Deft Power Solutions
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

@@ -11,7 +11,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://deftpowersolutions.com"),
   // The GitHub Pages export is a duplicate of the real site; keep it out of search.
   robots: process.env.VERCEL ? undefined : { index: false, follow: true },
-  openGraph: { siteName: "Deft Power Solutions", locale: "en_IN", type: "website" },
+  openGraph: {
+    siteName: "Deft Power Solutions",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Deft Power Solutions: your independent electricity manager" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION on Vercel to the code Google gives.
   // Google is verified through DNS (domain property). Bing Webmaster Tools uses this meta tag.
   verification: {
