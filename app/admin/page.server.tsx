@@ -25,8 +25,6 @@ const COUNTRY = new Intl.DisplayNames(["en"], { type: "region" });
 const PANELS: { by: Dimension; title: string; empty: string; label?: (k: string) => string }[] = [
   { by: "requestPath", title: "Pages", empty: "No page views" },
   { by: "referrerHostname", title: "Referring sites", empty: "No referrers", label: (k) => k || "Direct / none (typed, bookmark, app)" },
-  { by: "utmSource", title: "Campaign source (?src / utm_source)", empty: "No tagged visits yet", label: (k) => k || "Untagged" },
-  { by: "utmCampaign", title: "Campaign (which post or email)", empty: "No tagged visits yet", label: (k) => k || "Untagged" },
   { by: "country", title: "Countries", empty: "No data", label: (k) => { try { return k ? `${COUNTRY.of(k)} (${k})` : "Unknown"; } catch { return k || "Unknown"; } } },
   { by: "deviceType", title: "Devices", empty: "No data", label: (k) => k || "Unknown" },
   { by: "osName", title: "Operating systems", empty: "No data", label: (k) => k || "Unknown" },
@@ -87,18 +85,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   let error = "";
   let total = { visitors: 0, pageviews: 0 };
   let days: Row[] = [];
-  let panels: Row[][] = [];
+  let panels: (Row[] | null)[] = [];
   try {
-    [total, days, ...panels] = await Promise.all([
-      totals(effectiveSince, until),
-      breakdown("day", effectiveSince, until, 100),
-      ...PANELS.map((p) => breakdown(p.by, effectiveSince, until)),
-    ]);
+    [total, days] = await Promise.all([totals(effectiveSince, until), breakdown("day", effectiveSince, until, 100)]);
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
+  // Each table loads on its own, so one failing breakdown doesn't blank the page.
+  panels = (await Promise.allSettled(PANELS.map((p) => breakdown(p.by, effectiveSince, until)))).map((r) =>
+    r.status === "fulfilled" ? r.value : null,
+  );
   const dayMax = Math.max(1, ...days.map((d) => d.visitors));
-  const tagged = panels[2]?.filter((r) => r.key).reduce((s, r) => s + r.visitors, 0) ?? 0;
+  const fromSearch = (panels[1] ?? [])
+    .filter((r) => /google|bing|duckduckgo|yahoo|chatgpt|openai|perplexity|claude|copilot|gemini/i.test(r.key))
+    .reduce((s, r) => s + r.visitors, 0);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
@@ -128,7 +128,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               ["Visitors", total.visitors],
               ["Page views", total.pageviews],
               ["Views per visitor", total.visitors ? (total.pageviews / total.visitors).toFixed(1) : "–"],
-              ["Visitors from tagged links", tagged],
+              ["From search & AI", fromSearch],
             ].map(([k, v]) => (
               <div key={String(k)} className="rounded-xl border bg-card p-4">
                 <div className="text-xs uppercase tracking-wide text-muted-foreground">{k}</div>
@@ -155,14 +155,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {PANELS.map((p, i) => (
               <div key={p.by} className="rounded-xl border bg-card p-4">
                 <h2 className="mb-2 font-semibold">{p.title}</h2>
-                <Table rows={panels[i] ?? []} label={p.label} empty={p.empty} />
+                {panels[i] ? <Table rows={panels[i]!} label={p.label} empty={p.empty} /> : <p className="py-3 text-sm text-muted-foreground">Couldn&apos;t load this table.</p>}
               </div>
             ))}
           </section>
 
           <p className="mt-6 text-xs text-muted-foreground">
-            Vercel&apos;s analytics is cookieless, so it shows counts, not named people or companies. LinkedIn links carry
-            ?src=… tags, which show up under Campaign. Visits to this admin page are not counted.
+            Vercel&apos;s analytics is cookieless, so it shows counts, not named people or companies. Visitors from LinkedIn
+            show as linkedin.com or lnkd.in under Referring sites. Per-post campaign tags need Vercel&apos;s paid Web
+            Analytics Plus add-on. Visits to this admin page are not counted.
           </p>
         </>
       )}

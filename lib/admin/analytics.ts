@@ -10,7 +10,7 @@ export const ANALYTICS_START = "2026-12-02";
 
 export type Row = { key: string; visitors: number; pageviews: number };
 export type Dimension =
-  | "day" | "requestPath" | "referrerHostname" | "utmSource" | "utmCampaign" | "utmMedium"
+  | "day" | "requestPath" | "referrerHostname"
   | "country" | "deviceType" | "osName" | "browserName";
 
 export function range(days: string | undefined) {
