@@ -31,3 +31,8 @@ next-env.d.ts
 /server/node_modules
 /server/dist
 /server/generated
+.vercel
+
+# Vercel CLI link and pulled env files
+.vercel
+.env*.local
