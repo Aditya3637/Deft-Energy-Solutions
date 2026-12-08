@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = getGuide((await params).slug);
   return g
     ? {
-        title: g.title,
-        description: g.summary,
+        title: g.metaTitle ? { absolute: g.metaTitle } : g.title,
+        description: g.metaDescription ?? g.summary,
         alternates: { canonical: `/guides/${g.slug}/` },
         openGraph: { title: g.title, description: g.summary, type: "article", url: `/guides/${g.slug}/` },
       }
@@ -128,6 +128,30 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
           ))}
         </div>
+
+        {g.faq?.length ? (
+          <section className="mt-10 space-y-4">
+            <h2 className="text-xl font-semibold">Quick answers</h2>
+            <dl className="space-y-4">
+              {g.faq.map((f) => (
+                <div key={f.q} className="rounded-xl border p-4">
+                  <dt className="font-medium">{f.q}</dt>
+                  <dd className="mt-1 text-muted-foreground">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: g.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+                }),
+              }}
+            />
+          </section>
+        ) : null}
 
         <div className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-6">
           <h2 className="text-lg font-semibold">What does this mean for your bill?</h2>

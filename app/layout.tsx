@@ -13,9 +13,13 @@ export const metadata: Metadata = {
   robots: process.env.VERCEL ? undefined : { index: false, follow: true },
   openGraph: { siteName: "Deft Power Solutions", locale: "en_IN", type: "website" },
   // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION on Vercel to the code Google gives.
-  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
+  // Google is verified through DNS (domain property). Bing Webmaster Tools uses this meta tag.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    other: { "msvalidate.01": "406DC0C2508727F142C66BA34D28AB7A" },
+  },
   title: {
-    default: "Deft Power Solutions · Your independent electricity manager",
+    default: "Deft Power Solutions · Cut your business electricity cost: free bill audit",
     template: "%s · Deft Power Solutions",
   },
   description:
@@ -31,6 +35,7 @@ const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
   name: "Deft Power Solutions",
+  alternateName: "Deft Power",
   url: "https://deftpowersolutions.com",
   description:
     "Independent electricity manager for Indian businesses: bill audits, cheaper power procurement and consumption automation, paid from verified savings.",
@@ -55,7 +60,7 @@ const SITE_JSONLD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Deft Power Solutions",
-  alternateName: ["Deft Power Solutions India", "deftpowersolutions.com"],
+  alternateName: ["Deft Power", "Deft Power Solutions India", "deftpowersolutions.com"],
   url: "https://deftpowersolutions.com/",
 };
 

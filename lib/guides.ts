@@ -21,12 +21,20 @@ export type Guide = {
   image?: ImageKey; // header photo from lib/images.ts
   sections: { heading: string; blocks: GuideBlock[] }[];
   sources: { label: string; url: string }[];
+  /** Short questions and answers, shown on the page and sent to search engines as FAQ data. */
+  faq?: { q: string; a: string }[];
+  /** Search-result title and description when they should differ from the on-page title and summary. */
+  metaTitle?: string;
+  metaDescription?: string;
 };
 
 export const GUIDES: Guide[] = [
   {
     slug: "haryana-night-concession",
     image: "gurugramNight",
+    metaTitle: "Haryana night concession 2026-27: ₹4.25/kVAh night power for HT units (DHBVN, UHBVN)",
+    metaDescription:
+      "HT units in Haryana can pay ₹4.25/kVAh instead of ₹6.95 for extra night units, November to March. Who qualifies, the lesser-of rule, the smart meter and how to opt in.",
     title: "Haryana's winter night concession 2026-27: who can claim ₹4.25 power, and how",
     summary:
       "From November to March, HT consumers on DHBVN and UHBVN can pay ₹4.25 per kVAh (₹3.75 at 66 kV and above) for extra night-time units. How it's calculated, the catch, and how to apply.",
@@ -313,6 +321,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "ists-waiver-phase-out",
     image: "transmission",
+    metaTitle: "ISTS waiver phase-out schedule: 25% steps to June 2028, and what it costs you",
+    metaDescription:
+      "Inter-state transmission charges return in 25% steps until June 2028. The year-by-year schedule, which projects keep the waiver, and how it changes open access deals.",
     title: "The ISTS waiver is ending: what it means for your open access deal",
     summary:
       "Inter-state transmission charges are coming back in 25% steps until June 2028. Here is the schedule and how it changes which deals make sense.",
@@ -436,6 +447,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "it-ites-industrial-tariff",
     image: "gurugramNight",
+    metaTitle: "IT/ITeS and GCC electricity benefits by state: industrial tariff, duty, subsidy (2026)",
+    metaDescription:
+      "Haryana’s GCC Policy 2026 reimburses 50–65% of eligible costs including electricity; Maharashtra subsidises ₹1–2/unit for eligible GCCs. State-by-state power benefits for IT offices and GCCs, with sources.",
     title: "IT/ITeS offices and GCCs: the electricity benefits your state offers",
     summary:
       "Industrial instead of commercial tariff, electricity duty exemptions, per-unit power subsidies and electricity-bill reimbursement under the new GCC policies, state by state.",
@@ -528,18 +542,39 @@ export const GUIDES: Guide[] = [
   {
     slug: "group-captive-2026-rules",
     image: "wind2",
-    title: "Group captive after the 2026 rule change",
+    title: "Group captive rules 2026: the 26% equity and 51% consumption test, and the surcharge exemption",
+    metaTitle: "Group captive 26% equity, 51% consumption rule (2026): CSS exemption explained",
+    metaDescription:
+      "Captive users must own 26% of the plant and use 51% of its output each year. Meet both and you pay no cross-subsidy or additional surcharge (₹2.82/kWh in Haryana at HT). What the March 2026 amendment changed.",
     summary:
-      "Owning 26% of a solar or wind plant and using 51% of its output can remove the cross-subsidy surcharge. The March 2026 amendment changed how that is checked.",
+      "A plant counts as captive when its users own at least 26% of it and consume at least 51% of its output in the financial year. Captive users don't pay the cross-subsidy surcharge or additional surcharge. What the March 2026 amendment changed, and the Haryana catch on banking.",
     topic: "Policy",
-    checked: "2026-11-28",
+    checked: "2026-12-09",
     sections: [
       {
-        heading: "What group captive is",
+        heading: "The 26% and 51% rule in one paragraph",
         blocks: [
           {
             kind: "p",
-            text: "In a group captive structure, several businesses together own at least 26% of a generating company and consume at least 51% of its output. Captive users are exempt from the cross-subsidy surcharge and additional surcharge, which is often the largest charge in an open access deal.",
+            text: "Under Rule 3 of the Electricity Rules, 2005, a generating plant is a captive plant only if its captive users hold at least 26% of the ownership and consume at least 51% of the electricity it generates, checked over the financial year. In a group captive, several businesses meet those tests together. In return, open access power from the plant to its captive users is exempt from the cross-subsidy surcharge and the additional surcharge, often the largest charges in an open access deal.",
+          },
+        ],
+      },
+      {
+        heading: "What the exemption is worth in Haryana",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Charge (HT supply, FY 2026-27)", "Non-captive open access", "Captive user", "Source"],
+            rows: [
+              ["Cross-subsidy surcharge", "₹1.45/kWh", "Not payable", "HERC tariff order FY 2026-27, §7.2 and CSS table"],
+              ["Additional surcharge", "₹1.37/kWh", "Not payable", "HERC order of 30 Apr 2026 (Petitions 05 and 06 of 2026)"],
+              ["Together", "₹2.82/kWh", "₹0", ""],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Wheeling, transmission, banking charges and losses still apply to captive users. The exemption removes the two surcharges, not every open access charge.",
           },
         ],
       },
@@ -549,22 +584,152 @@ export const GUIDES: Guide[] = [
           {
             kind: "list",
             items: [
+              "Notified on 13 March 2026 (G.S.R. 186(E)), replacing Rule 3 of the Electricity Rules, 2005.",
               "The 26% ownership and 51% consumption tests stay, checked over the financial year.",
-              "Compliance is now verified on the aggregate consumption of all captive users together.",
-              "Each user's captive benefit is capped at its proportionate entitlement; a user holding 26% or more on its own is exempt from that cap.",
+              "Proportionality: each captive user's benefit is capped at its proportionate share, worked out from its share of the captive ownership. A user that holds 26% or more on its own is not subject to that cap.",
               "The proportionality provisions apply from 1 April 2026.",
+              "Ownership can include the subsidiaries and holding company of the entity that set up the plant.",
+              "Captive status is verified by a nodal agency, central or state depending on whether the plant and its users are in the same state. If a plant fails verification, the surcharges become payable, with carrying cost.",
             ],
           },
           {
             kind: "note",
-            text: "Summarised from law-firm commentary on the notified rules. Structure any group captive investment with the gazette text and legal advice.",
+            text: "This section is summarised from law-firm briefings on the notified rules (Khaitan & Co, JSA, pv magazine India), which agree on these points. We have not yet read the gazette text itself. Structure any group captive investment on the gazette text and legal advice.",
+          },
+        ],
+      },
+      {
+        heading: "The Haryana catch: banking needs one user with 26%",
+        blocks: [
+          {
+            kind: "p",
+            text: "HERC's Green Energy Open Access Regulations allow banking only for renewable captive plants in which a single captive user holds at least 26% of the ownership (Regulation 7). In a group captive where no single user reaches 26%, the users can still avoid the two surcharges, but cannot bank surplus daytime solar for use later.",
           },
         ],
       },
     ],
+    faq: [
+      { q: "What is the 26% equity and 51% consumption rule?", a: "A plant is captive only if its captive users own at least 26% of it and consume at least 51% of its output in the financial year (Rule 3, Electricity Rules, 2005)." },
+      { q: "Do group captive users pay the cross-subsidy surcharge?", a: "No, if the plant meets the captive tests. In Haryana that saves ₹1.45/kWh of cross-subsidy surcharge and ₹1.37/kWh of additional surcharge at HT supply in FY 2026-27." },
+      { q: "What happens if the 51% consumption test is missed?", a: "The plant loses captive status for that year and, per law-firm summaries of the 2026 rules, the surcharges become payable with carrying cost." },
+      { q: "Can a group captive solar plant bank power in Haryana?", a: "Only if a single captive user holds at least 26% of the plant (HERC GEOA Regulations, Regulation 7)." },
+      { q: "Does ownership through a subsidiary count?", a: "Under the 2026 amendment, as summarised by law firms, ownership can include the subsidiaries and holding company of the entity that set up the plant." },
+    ],
     sources: [
-      { label: "pv magazine India: Key changes under the Electricity (Amendment) Rules, 2026", url: "https://www.pv-magazine-india.com/2026/03/31/reforming-captive-power-in-india-key-changes-under-the-electricity-amendment-rules-2026" },
+      { label: "HERC tariff order FY 2026-27 (25 Mar 2026): cross-subsidy surcharge, §7.2", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "HERC order on additional surcharge (30 Apr 2026)", url: "https://herc.org.in/WriteReadData/Orders/O20260430.pdf" },
+      { label: "HERC Green Energy Open Access Regulations 2023 (banking, Regulation 7)", url: "https://herc.org.in/WriteReadData/Pdf/R20230424.pdf" },
       { label: "Khaitan & Co: Electricity Amendment Rules 2026", url: "https://www.khaitanco.com/sites/default/files/2026-03/ERGO_Electricity%20Amendment%20Rules%202026_20%20March%202026.pdf" },
+      { label: "JSA Prism: Electricity Amendment Rules 2026", url: "https://www.jsalaw.com/wp-content/uploads/2026/03/JSA-Prism-Electricity-and-Power-March-2026-Electricity-Amendment-Rules-2026.Final_.pdf" },
+      { label: "pv magazine India: Key changes under the Electricity (Amendment) Rules, 2026", url: "https://www.pv-magazine-india.com/2026/03/31/reforming-captive-power-in-india-key-changes-under-the-electricity-amendment-rules-2026" },
+    ],
+  },
+  {
+    slug: "uhbvn-dhbvn-tariff-2026-27",
+    image: "gurugramNight",
+    title: "UHBVN and DHBVN tariff rate list 2026-27: HT, LT and domestic electricity rates",
+    metaTitle: "UHBVN & DHBVN tariff rate list 2026-27 (Haryana electricity rates)",
+    metaDescription:
+      "Haryana's FY 2026-27 electricity tariff for UHBVN and DHBVN: HT ₹6.95/kVAh at 11 kV + ₹290/kVA a month, LT and domestic slabs, from the HERC tariff order. Base rates unchanged from 2025-26.",
+    summary:
+      "The rates both Haryana DISCOMs charge from 1 April 2026, taken from HERC's tariff order. HT supply is ₹6.95 per kVAh at 11 kV plus ₹290 per kVA a month. The energy and fixed charges are the same as in 2025-26.",
+    topic: "Tariff",
+    checked: "2026-12-09",
+    sections: [
+      {
+        heading: "The short answer",
+        blocks: [
+          {
+            kind: "p",
+            text: "UHBVN (north Haryana) and DHBVN (south Haryana, including Gurugram and Faridabad) charge the same tariff, set by HERC. For FY 2026-27 the energy and fixed charges are unchanged from FY 2025-26. Businesses above 50 kW, industrial and commercial alike, are on the HT supply tariff.",
+          },
+        ],
+      },
+      {
+        heading: "HT supply (above 50 kW), from 1 April 2026",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Supply voltage", "Energy charge", "Fixed charge"],
+            rows: [
+              ["11 kV", "₹6.95/kVAh", "₹290/kVA of contract demand a month"],
+              ["33 kV", "₹6.85/kVAh", "₹290/kVA a month"],
+              ["66/132 kV", "₹6.75/kVAh", "₹290/kVA a month"],
+              ["220 kV", "₹6.70/kVAh", "₹290/kVA a month"],
+              ["400 kV", "₹6.55/kVAh", "₹290/kVA a month"],
+              ["Arc furnaces / steel rolling mills (11 kV)", "₹7.25/kVAh", "₹290/kVA a month"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Non-domestic (commercial) connections above 50 kW are merged into HT supply, so an office or mall pays the same rate as a factory at the same voltage. Existing LT consumers between 50 and 70 kW are also on HT supply.",
+          },
+        ],
+      },
+      {
+        heading: "LT supply (up to 50 kW)",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Connected load", "Energy charge", "Fixed charge"],
+            rows: [
+              ["Up to 10 kW", "₹6.45/kVAh", "₹100/kW a month"],
+              ["Above 10 kW, up to 20 kW", "₹6.80/kVAh", "₹100/kW a month"],
+              ["Above 20 kW, up to 50 kW", "₹6.60/kVAh", "₹250/kW a month"],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Domestic supply",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category and monthly units", "Energy charge", "Fixed charge"],
+            rows: [
+              ["Category I (up to 2 kW): 0–50", "₹2.20/kWh", "Nil"],
+              ["Category I: 51–100", "₹2.70/kWh", "Nil"],
+              ["Category II (up to 5 kW): 0–150", "₹2.95/kWh", "Nil"],
+              ["Category II: 151–300", "₹5.25/kWh", "Nil"],
+              ["Category II: 301–500", "₹6.45/kWh", "₹50/kW"],
+              ["Category II: above 500", "₹7.10/kWh", "₹50/kW"],
+              ["Category III (above 5 kW): 0–500", "₹6.50/kWh", "₹75/kW"],
+              ["Category III: 501–1,000", "₹7.15/kWh", "₹75/kW"],
+              ["Category III: above 1,000", "₹7.50/kWh", "₹75/kW"],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What else lands on the bill",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Fuel and power purchase adjustment (FPPAS): the deferred FY 2024-25 amount is being recovered per unit, so a bill can still move even though the base tariff is frozen.",
+              "Electricity duty and municipal tax, set by the state, not HERC.",
+              "Winter night concession (November to March, opt-in, HT): extra units drawn 10 pm to 5:30 am on DHBVN cost ₹4.25/kVAh at 11/33 kV. See our night concession guide.",
+              "Open access buyers pay wheeling, cross-subsidy surcharge (₹1.45/kWh at HT) and additional surcharge (₹1.37/kWh) instead of the energy charge for the units they buy outside.",
+            ],
+          },
+          {
+            kind: "note",
+            text: "Rates are from HERC's tariff order for UHBVN and DHBVN dated 25 March 2026 (tariff schedule, pages 355–356). Check the DISCOM's sales circular for your category before relying on a figure.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the HT electricity rate in Haryana for 2026-27?", a: "₹6.95 per kVAh at 11 kV, ₹6.85 at 33 kV and ₹6.75 at 66/132 kV, plus a fixed charge of ₹290 per kVA of contract demand a month (HERC tariff order, 25 March 2026)." },
+      { q: "Are UHBVN and DHBVN rates different?", a: "No. HERC sets one tariff for both DISCOMs." },
+      { q: "Did Haryana electricity rates go up in 2026-27?", a: "The energy and fixed charges are the same as in 2025-26. Fuel and power purchase adjustments can still change the bill." },
+      { q: "Do commercial offices pay more than factories in Haryana?", a: "Not above 50 kW: non-domestic connections above 50 kW are merged into the HT supply tariff that industry pays." },
+    ],
+    sources: [
+      { label: "HERC tariff order FY 2026-27 for UHBVN and DHBVN (25 Mar 2026), tariff schedule pp. 355–356", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "DHBVN Sales Circular D-06/2026: tariff schedule FY 2026-27", url: "https://dhbvn.org.in" },
+      { label: "DHBVN Sales Circular D-13/2026: winter night concession", url: "https://dhbvn.org.in" },
+      { label: "HERC order on additional surcharge (30 Apr 2026)", url: "https://herc.org.in/WriteReadData/Orders/O20260430.pdf" },
     ],
   },
 ];
