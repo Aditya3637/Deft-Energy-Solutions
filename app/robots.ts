@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/app/", "/field/", "/login/", "/developers/", "/status/", "/styleguide/"],
+      disallow: ["/admin/", "/app/", "/field/", "/login/", "/developers/", "/status/", "/styleguide/"],
     },
     sitemap: "https://deftpowersolutions.com/sitemap.xml",
   };

@@ -15,6 +15,9 @@ const nextConfig = {
   output: onVercel ? undefined : "export",
   basePath: pagesBuild ? `/${repo}` : "",
   assetPrefix: pagesBuild ? `/${repo}/` : "",
+  // The admin portal (app/admin/*.server.tsx) needs a server, so it exists only on Vercel,
+  // never in the GitHub Pages static export.
+  pageExtensions: onVercel ? ["tsx", "ts", "jsx", "js", "server.tsx", "server.ts"] : ["tsx", "ts", "jsx", "js"],
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,

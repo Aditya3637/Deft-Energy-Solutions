@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-brand", display: "swap" });
 import { LocaleProvider } from "@/components/i18n/locale-provider";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
@@ -78,7 +78,7 @@ export default function RootLayout({
         </LocaleProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }} />
-        {process.env.VERCEL ? <Analytics /> : null}
+        {process.env.VERCEL ? <SiteAnalytics /> : null}
       </body>
     </html>
   );
