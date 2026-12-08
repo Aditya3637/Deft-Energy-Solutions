@@ -22,6 +22,10 @@ export const metadata: Metadata = {
     "Independent energy-cost manager for Indian businesses. Free bill audit, cheaper power through open access and solar, and you pay only from savings.",
 };
 
+// The company's profiles elsewhere (LinkedIn company page etc.). Add URLs here once they exist;
+// search engines and AI tools use them to tie the site to the company.
+const SAME_AS: string[] = [];
+
 // Who we are, for search engines. No address or ratings until they exist.
 const ORG_JSONLD = {
   "@context": "https://schema.org",
@@ -32,7 +36,16 @@ const ORG_JSONLD = {
     "Independent electricity manager for Indian businesses: bill audits, cheaper power procurement and consumption automation, paid from verified savings.",
   email: "founder@deftai.in",
   telephone: "+91-98373-73637",
-  areaServed: ["Haryana", "Delhi", "Uttar Pradesh"],
+  areaServed: ["Haryana", "Delhi", "Uttar Pradesh", "Rajasthan", "Punjab"],
+  knowsAbout: [
+    "Electricity tariffs for Indian businesses",
+    "Green energy open access",
+    "Captive and group captive solar",
+    "Contract demand and power factor",
+    "Time-of-day tariffs",
+    "Electricity bill audits",
+  ],
+  ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
   logo: "https://deftpowersolutions.com/logo-512.png",
   image: "https://deftpowersolutions.com/logo-512.png",
 };

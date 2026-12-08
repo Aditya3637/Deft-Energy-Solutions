@@ -69,10 +69,10 @@ const PROMISES = [
 // IT/ITeS and GCC electricity benefits. Each row must match the sourced guide
 // (lib/guides.ts, slug it-ites-industrial-tariff).
 const GCC_BENEFITS = [
-  { state: "Haryana · GCC Policy 2026", title: "50–65% of electricity charges reimbursed", body: "OPEX support covers power, rent and bandwidth for 5–9 years, by location, for GCCs starting from 2026." },
-  { state: "Maharashtra · GCC Policy 2025", title: "₹1–2 per unit subsidy, 10 years duty-free", body: "Power tariff subsidy for 5 years (capped at ₹20 lakh a year) plus a 10-year electricity duty exemption." },
+  { state: "Haryana · GCC Policy 2026", title: "50–65% of electricity charges reimbursed", body: "OPEX support reimburses eligible costs, including electricity, for 5–9 years by location, within annual caps, for GCCs starting from 2026." },
+  { state: "Maharashtra · GCC Policy 2025", title: "₹1–2 per unit subsidy, 10 years duty-free", body: "For eligible GCCs: a power tariff subsidy for 5 years (capped at ₹20 lakh a year) plus a 10-year electricity duty exemption, as summarised by advisory firms." },
   { state: "Karnataka · GCC Policy 2024-29", title: "Electricity duty reimbursed", body: "100% reimbursement of electricity duty for eligible GCCs (location conditions apply), and industrial HT2A tariff for certified IT/ITeS units." },
-  { state: "Maharashtra, Telangana", title: "Industrial tariff for IT/ITeS", body: "Registered IT/ITeS units can be billed on the industrial category instead of commercial." },
+  { state: "Karnataka and others", title: "Industrial tariff for IT/ITeS", body: "In some states, certified IT/ITeS units can be billed on the industrial category instead of commercial. Conditions vary; we confirm with your DISCOM first." },
 ];
 
 // Where we sit versus the usual ways a business buys power advice.

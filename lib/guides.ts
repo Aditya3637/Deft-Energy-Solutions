@@ -459,7 +459,7 @@ export const GUIDES: Guide[] = [
             head: ["State", "What the rules say"],
             rows: [
               ["Karnataka", "KERC's tariff order applies the HT2A industrial schedule to IT and ITeS entities certified by the state IT & BT department or the Government of India. Government guidance has withdrawn the concession on the main meter for units in IT parks or rented premises, so check how your premises is metered."],
-              ["Maharashtra", "The HT I industrial category covers IT and ITeS units as defined in the state IT/ITeS policy."],
+              ["Maharashtra", "BEST's tariff booklet places IT and ITeS units, as defined in the state IT/ITeS policy, in the HT I industrial category. We have not yet confirmed how MSEDCL applies this for 2026-27, so check with your DISCOM before relying on it."],
               ["Telangana", "Units under the state ITeS policy have been placed in the industrial category, according to filings before the state commission. Confirm against the current tariff order."],
               ["Haryana", "Not a lever here: commercial (non-domestic) connections above 50 kW are already on the same HT supply tariff as industry. The levers are contract demand and the GCC policy below."],
             ],
