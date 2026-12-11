@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/public-shell";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { UpdateCard } from "@/components/marketing/update-card";
+import { DataDownloads, datasetJsonLd } from "@/components/marketing/data-downloads";
 import { Button } from "@/components/ui/button";
 import { MONTHS, UPDATES, monthKey, monthLabel } from "@/lib/updates";
 
@@ -17,6 +18,10 @@ export const metadata = {
 export default function UpdatesPage() {
   return (
     <PublicShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetJsonLd("tracker"), datasetJsonLd("tariffs")]) }}
+      />
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <div className="max-w-2xl">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Power Cost Tracker</h1>
@@ -41,6 +46,7 @@ export default function UpdatesPage() {
             ))}
           </div>
           <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <DataDownloads />
             <Newsletter source="Power Cost Tracker" />
             <div className="rounded-xl border border-primary/30 bg-primary/5 p-6">
               <h2 className="font-semibold">Which of these affect your bill?</h2>

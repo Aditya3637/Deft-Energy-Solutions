@@ -7,7 +7,7 @@
 export type Update = {
   id: string;
   date: string; // ISO date the change was issued or took effect
-  state: "Haryana" | "Maharashtra" | "Karnataka" | "All India";
+  state: "Haryana" | "Maharashtra" | "Uttar Pradesh" | "Karnataka" | "All India";
   kind: "Tariff" | "Open access" | "Policy" | "Incentive";
   title: string;
   whatChanged: string;
@@ -19,6 +19,20 @@ export type Update = {
 };
 
 const UPDATES_RAW: Update[] = [
+  {
+    id: "merc-msedcl-post-remand-2026-03",
+    date: "2026-03-25",
+    state: "Maharashtra",
+    kind: "Tariff",
+    title: "MERC's final MSEDCL tariff order after the court remand: FY 2026-27 rates confirmed, peak premium shown at +20%",
+    whatChanged:
+      "The Bombay High Court set aside MERC's June 2025 review order on 3 November 2025. MERC's fresh order of 25 March 2026 keeps the FY 2026-27 rates (HT industry ₹8.44/kVAh and HT commercial ₹13.72/kVAh energy, ₹0.81 wheeling at 11–33 kV, ₹650/kVA demand charge), removes the night rebate, gives −15% (Apr–Sep) or −25% (Oct–Mar) in 09:00–17:00, and shows +20% for 17:00–24:00. Hotels with lodging stay commercial.",
+    whoItAffects: "All MSEDCL HT and LT industrial and commercial consumers, and hotels that expected the industrial tariff.",
+    whatToDo: "Check the peak-hour percentage on your bill against Table 8, and move flexible load into 09:00–17:00, where winter units are 25% cheaper.",
+    source: { label: "MERC order, Case No. 75 of 2025 (post-remand), 25 Mar 2026", url: "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf" },
+    checked: "2026-12-11",
+    guideSlug: "msedcl-tariff-2026-27",
+  },
   {
     id: "haryana-night-concession-2026-27",
     date: "2026-11-01",
@@ -108,11 +122,11 @@ const UPDATES_RAW: Update[] = [
     state: "Haryana",
     kind: "Tariff",
     title: "HERC keeps 2026-27 tariffs unchanged",
-    whatChanged: "Retail tariffs for DHBVN and UHBVN stay at 2025-26 levels from 1 April 2026: HT supply at 11 kV ₹6.95 per kVAh plus ₹290 per kVA per month.",
+    whatChanged: "Retail tariffs for DHBVN and UHBVN stay at 2025-26 levels from 1 April 2026: HT supply at 11 kV ₹6.95 per kVAh plus ₹290 per kVA per month. EV charging stations on LT now pay the LT cost of supply (₹7.48 per unit in DHBVN's schedule), with no fixed charge.",
     whoItAffects: "Every business on DHBVN or UHBVN.",
     whatToDo: "With rates flat, the savings are in your bill: contract demand, power factor and the night concession.",
     source: { label: "HERC tariff order FY 2026-27 (25 Mar 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
-    checked: "2026-11-28",
+    checked: "2026-12-11",
     guideSlug: "haryana",
   },
 ];

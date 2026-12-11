@@ -634,7 +634,7 @@ export const GUIDES: Guide[] = [
     summary:
       "The rates both Haryana DISCOMs charge from 1 April 2026, taken from HERC's tariff order. HT supply is ₹6.95 per kVAh at 11 kV plus ₹290 per kVA a month. The energy and fixed charges are the same as in 2025-26.",
     topic: "Tariff",
-    checked: "2026-12-09",
+    checked: "2026-12-11",
     sections: [
       {
         heading: "The short answer",
@@ -697,6 +697,39 @@ export const GUIDES: Guide[] = [
               ["Category III: 501–1,000", "₹7.15/kWh", "₹75/kW"],
               ["Category III: above 1,000", "₹7.50/kWh", "₹75/kW"],
             ],
+          },
+        ],
+      },
+      {
+        heading: "Bulk supply, EV charging, furnaces and agro-industry",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Supply", "Energy charge", "Fixed charge"],
+            rows: [
+              ["Bulk Supply (non-domestic, single point)", "LT", "₹6.90/kVAh", "₹250/kVA of contract demand a month (₹250/kW of connected load where no contract demand is sanctioned)"],
+              ["Bulk Supply (non-domestic)", "11 kV", "₹6.80/kVAh", "Per kVA of contract demand: confirm the amount with your DISCOM"],
+              ["Bulk Supply (non-domestic)", "33 kV", "₹6.70/kVAh", "As above"],
+              ["Bulk Supply (non-domestic)", "66/132 kV", "₹6.60/kVAh", "As above"],
+              ["Bulk Supply (non-domestic)", "220 kV", "₹6.50/kVAh", "As above"],
+              ["EV charging stations", "LT", "₹7.48 per unit (cost of supply, LT)", "Nil"],
+              ["EV charging stations", "HT", "HERC's cost of supply at HT (no figure printed in the schedule)", "Nil"],
+              ["Agro industries / FPOs: mushroom, hydroponics, aeroponics, FPO cold storage", "Up to 20 kW", "₹4.75/kWh", "Nil"],
+              ["Same", "Above 20 kW", "₹6.50/kWh", "Nil"],
+              ["Other agro industries / FPOs", "Up to 20 kW", "₹4.75/kWh", "Nil (20–50 kW: LT Supply tariff; above 50 kW: HT Supply)"],
+            ],
+          },
+          {
+            kind: "list",
+            items: [
+              "Arc furnaces and steel rolling mills pay ₹7.25/kVAh at 11 kV, which includes a surcharge. At 33 kV and above they pay the ordinary HT tariff for their voltage. Those buying power through open access also pay a 30 paise per unit surcharge.",
+              "Railway traction and DMRC are merged into HT Supply at their voltage.",
+              "EV charging has no fixed or demand charge, and the night concession applies (HERC order, section 9.1).",
+            ],
+          },
+          {
+            kind: "note",
+            text: "The bulk-supply fixed charge is printed only against the LT row of the scanned schedule; the DHBVN circular's notes say bulk-supply fixed charges are per kVA of contract demand. Ask your DISCOM for the HT amount.",
           },
         ],
       },
@@ -820,6 +853,26 @@ export const GUIDES: Guide[] = [
           {
             kind: "p",
             text: "For a plant that can move load into 09:00–17:00 in winter, the rebate takes 25% off the energy charge of those units. Moving the same units out of the evening also avoids the peak premium.",
+          },
+        ],
+      },
+      {
+        heading: "Hospitals, schools and other public services; EV charging",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Supply", "Fixed or demand charge", "Energy + wheeling", "Total per unit"],
+            rows: [
+              ["LT VII(B) Public services (others)", "Up to 20 kW", "₹525 per connection a month", "₹5.51 + ₹1.60 per kWh", "₹7.11"],
+              ["LT VII(B) Public services (others)", "Above 20 kW up to 50 kW", "₹525/kVA a month", "₹9.37 + ₹1.52 per kVAh", "₹10.89"],
+              ["LT VII(B) Public services (others)", "Above 50 kW", "₹525/kVA a month", "₹9.63 + ₹1.52 per kVAh", "₹11.16"],
+              ["LT VIII EV charging station", "LT, all loads", "Nil", "₹7.73 + ₹1.52 per kVAh", "₹9.26"],
+              ["HT IX EV charging station", "11–33 kV", "Nil", "₹8.92 + ₹0.81 per kVAh", "₹9.73"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Hotels with lodging stay in the commercial category: MERC's March 2026 order reversed the move to industrial and cancelled the location-based rebate (para 19.8).",
           },
         ],
       },
@@ -949,6 +1002,27 @@ export const GUIDES: Guide[] = [
           {
             kind: "p",
             text: "LMV-2 also covers companies registered under the Companies Act with loads below 75 kW. Its minimum charge is ₹600 per kW a month from April to September and ₹475 from October to March.",
+          },
+        ],
+      },
+      {
+        heading: "Hospitals, schools and institutions; EV charging",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category (below 75 kW unless stated)", "Fixed charge", "Energy charge"],
+            rows: [
+              ["LMV-4(A) Public institutions: government hospitals, offices and educational institutions; registered charitable trusts", "₹300/kW a month", "₹8.25/kWh"],
+              ["LMV-4(B) Private institutions: private hospitals, nursing homes, clinics, research institutes, schools and colleges", "₹350/kW a month", "₹9.00/kWh"],
+              ["LMV-11 Public EV charging, battery swapping and BaaS, LT", "None printed in the schedule", "₹7.70/kWh"],
+              ["LMV-11 Public EV charging, battery swapping and BaaS, HT", "None printed in the schedule", "₹7.30/kWh"],
+              ["LMV-11 EV charging for common use in multi-storey buildings, LT", "None printed in the schedule", "₹6.20/kWh"],
+              ["LMV-11 EV charging for common use in multi-storey buildings, HT", "None printed in the schedule", "₹5.90/kWh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Institutions of 75 kW and above at 11 kV and above move to HV-1: private institutions on the commercial HV-1(a) rate, public institutions on HV-1(b). Other consumers charge EVs on their existing connection and category.",
           },
         ],
       },

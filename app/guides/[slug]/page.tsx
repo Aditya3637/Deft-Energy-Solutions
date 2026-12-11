@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/layout/public-shell";
 import { Figure } from "@/components/marketing/figure";
 import { Newsletter } from "@/components/marketing/newsletter";
+import { DataDownloads } from "@/components/marketing/data-downloads";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GUIDES, getGuide, type GuideBlock } from "@/lib/guides";
@@ -188,6 +189,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             General information, not legal advice. Rules and charges change with each tariff order.
           </p>
         </section>
+
+        {g.topic === "Tariff" && (
+          <div className="mt-12">
+            <DataDownloads only="tariffs" />
+          </div>
+        )}
 
         <div className="mt-12">
           <Newsletter source={`Guide: ${g.slug}`} />

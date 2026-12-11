@@ -27,6 +27,11 @@ export function GET() {
 
 Every figure on this site carries a source (usually the state regulator's tariff order or the DISCOM's sales circular) and a "checked" date. Rules change; cite the guide with its checked date.
 
+## Open data (CSV, free to reuse with credit)
+
+- [Business electricity tariffs 2026-27: Haryana, Maharashtra, Uttar Pradesh](${BASE}/data/business-electricity-tariffs-2026-27.csv): industrial, commercial, institutional and EV-charging rates by category and voltage, with the source page for every row.
+- [Power Cost Tracker](${BASE}/data/power-cost-tracker.csv): dated, sourced entries on tariff orders, open access rules, policies and incentives.
+
 ## Guides
 
 ${guides}
