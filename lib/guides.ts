@@ -732,6 +732,253 @@ export const GUIDES: Guide[] = [
       { label: "HERC order on additional surcharge (30 Apr 2026)", url: "https://herc.org.in/WriteReadData/Orders/O20260430.pdf" },
     ],
   },
+  {
+    slug: "msedcl-tariff-2026-27",
+    image: "meters",
+    title: "MSEDCL tariff rate list 2026-27: HT and LT industrial and commercial electricity rates in Maharashtra",
+    metaTitle: "MSEDCL tariff 2026-27: HT & LT industrial and commercial rates (Maharashtra)",
+    metaDescription:
+      "Maharashtra's FY 2026-27 MSEDCL tariff: HT industrial ₹9.25/kVAh and HT commercial ₹14.53/kVAh at 11–33 kV (energy + wheeling) plus ₹650/kVA a month, LT rates and the solar-hours ToD rebate, from MERC's 25 March 2026 order.",
+    summary:
+      "The rates MSEDCL charges businesses from 1 April 2026, from MERC's final review order of 25 March 2026. HT industry pays ₹9.25 per kVAh at 11–33 kV and HT commercial ₹14.53, each plus ₹650 per kVA a month. Daytime units get a ToD rebate.",
+    topic: "Tariff",
+    checked: "2026-12-11",
+    sections: [
+      {
+        heading: "The short answer",
+        blocks: [
+          {
+            kind: "p",
+            text: "In Maharashtra the category is the biggest number on the bill. At 11–33 kV, an HT commercial connection pays ₹14.53 per kVAh in energy and wheeling charges, against ₹9.25 for HT industry: ₹5.28 more for every unit. Both pay the same demand charge of ₹650 per kVA a month.",
+          },
+          {
+            kind: "note",
+            text: "Which order applies: MERC's review order of 25 June 2025 (Case No. 75 of 2025) was set aside by the Bombay High Court on 3 November 2025 and sent back to MERC. MERC's final order after the remand is dated 25 March 2026. Its FY 2026-27 rates, listed here, are the same as in the June 2025 version.",
+          },
+        ],
+      },
+      {
+        heading: "HT supply, from 1 April 2026",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Demand charge", "Energy charge", "Wheeling charge", "Total per kVAh"],
+            rows: [
+              ["HT I(A) Industry, at 11–33 kV", "₹650/kVA a month", "₹8.44/kVAh", "₹0.81/kVAh", "₹9.25"],
+              ["HT I(A) Industry, at EHV (66 kV and above)", "₹650/kVA a month", "₹8.44/kVAh", "Nil", "₹8.44"],
+              ["HT I(B) Industry (seasonal), at 11–33 kV", "₹650/kVA a month", "₹8.47/kVAh", "₹0.81/kVAh", "₹9.28"],
+              ["HT II Commercial, at 11–33 kV", "₹650/kVA a month", "₹13.72/kVAh", "₹0.81/kVAh", "₹14.53"],
+              ["HT II Commercial, at EHV", "₹650/kVA a month", "₹13.72/kVAh", "Nil", "₹13.72"],
+              ["HT VIII Public services (Govt), at 11–33 kV", "₹650/kVA a month", "₹10.35/kVAh", "₹0.81/kVAh", "₹11.16"],
+              ["HT VIII(B) Public services (others), at 11–33 kV", "₹650/kVA a month", "₹11.21/kVAh", "₹0.81/kVAh", "₹12.02"],
+              ["HT IX EV charging station, at 11–33 kV", "Nil", "₹8.92/kVAh", "₹0.81/kVAh", "₹9.73"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "A site that can take supply at 66 kV or above saves the ₹0.81 wheeling charge on every unit, on top of any other voltage benefit.",
+          },
+        ],
+      },
+      {
+        heading: "LT supply, from 1 April 2026",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Fixed or demand charge", "Energy charge", "Wheeling charge", "Total per unit"],
+            rows: [
+              ["LT II(A) Non-residential, 0–20 kW", "₹540 per connection a month", "₹8.51/kWh", "₹1.60/kWh", "₹10.11"],
+              ["LT II(B) Non-residential, above 20 kW up to 50 kW", "₹550/kVA a month", "₹12.40/kVAh", "₹1.52/kVAh", "₹13.92"],
+              ["LT II(C) Non-residential, above 50 kW", "₹550/kVA a month", "₹14.89/kVAh", "₹1.52/kVAh", "₹16.42"],
+              ["LT V(i) Industry, 0–20 kW", "₹650 per connection a month", "₹6.26/kWh", "₹1.60/kWh", "₹7.86"],
+              ["LT V(ii) Industry, above 20 kW", "₹420/kVA a month", "₹7.66/kVAh", "₹1.52/kVAh", "₹9.19"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Loads of 20 kW and above are billed per kVAh, which includes the effect of power factor; loads below 20 kW are billed per kWh.",
+          },
+        ],
+      },
+      {
+        heading: "Time-of-day: cheaper daytime, dearer evening",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Slot", "Hours", "Charge or rebate on the energy charge, FY 2026-27"],
+            rows: [
+              ["Normal", "00:00–06:00", "0% (the old night rebate is removed)"],
+              ["Normal", "06:00–09:00", "0%"],
+              ["Solar hours", "09:00–17:00", "−15% from April to September; −25% from October to March"],
+              ["Peak", "17:00–24:00", "+20% (MERC's Table 8)"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "In MERC's Table 8 the peak-hour +20% carries a footnote mark for some categories. The June 2025 version of the order set +25% for HT and LT industrial and commercial; we could not read that footnote in the March 2026 text, so check the peak percentage on your own MSEDCL bill. The solar-hours rebate rises to −20% (April–September) and −30% (October–March) from FY 2027-28.",
+          },
+          {
+            kind: "p",
+            text: "For a plant that can move load into 09:00–17:00 in winter, the rebate takes 25% off the energy charge of those units. Moving the same units out of the evening also avoids the peak premium.",
+          },
+        ],
+      },
+      {
+        heading: "What else lands on the bill",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Fuel adjustment charge (FAC), which MSEDCL levies month by month on top of the energy charge.",
+              "Electricity duty and tax on sale of electricity, set by the state government, not MERC. Some IT/ITeS, data centre and GCC units are exempt from duty: see our IT/ITeS and GCC guide.",
+              "Category: an IT/ITeS office billed as HT II commercial pays ₹5.28 per kVAh more than HT I industrial at 11–33 kV. Whether a unit qualifies for the industrial category depends on the state IT/ITeS policy; check with MSEDCL.",
+            ],
+          },
+          {
+            kind: "note",
+            text: "Rates are from MERC's order in Case No. 75 of 2025 (post-remand), dated 25 March 2026: Summary of LT Tariff for FY 2026-27 (page 95 of 123), Summary of HT Tariff for FY 2026-27 (page 100) and the ToD table (Table 8, pages 76–77). Check your MSEDCL bill and the latest MSEDCL commercial circular before relying on a figure.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the MSEDCL HT industrial tariff for 2026-27?", a: "HT I(A) industry pays ₹8.44 per kVAh energy charge plus ₹0.81 wheeling at 11–33 kV (₹9.25 in total; no wheeling at 66 kV and above), plus a demand charge of ₹650 per kVA a month (MERC order of 25 March 2026)." },
+      { q: "What is the MSEDCL HT commercial tariff for 2026-27?", a: "HT II commercial pays ₹13.72 per kVAh energy charge plus ₹0.81 wheeling at 11–33 kV (₹14.53 in total), plus ₹650 per kVA a month." },
+      { q: "Does Maharashtra still give a night rebate?", a: "No. MERC removed the 00:00–06:00 night rebate. The rebate now applies in solar hours, 09:00–17:00: 15% from April to September and 25% from October to March in FY 2026-27." },
+      { q: "Which MERC order sets the 2026-27 rates?", a: "MERC's final order in Case No. 75 of 2025, dated 25 March 2026, issued after the Bombay High Court set aside the June 2025 review order. Its FY 2026-27 rates match the June 2025 figures." },
+    ],
+    sources: [
+      { label: "MERC order, Case No. 75 of 2025 (post-remand), 25 March 2026: FY 2026-27 tariff summaries, pp. 95 and 100; ToD Table 8, pp. 76–77", url: "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf" },
+      { label: "MERC order, Case No. 75 of 2025, 25 June 2025 (set aside by the Bombay High Court, 3 November 2025)", url: "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf" },
+    ],
+  },
+  {
+    slug: "uppcl-tariff-2026-27",
+    image: "transmission",
+    title: "UPPCL tariff rate list 2026-27: HV-1, HV-2 and LMV business electricity rates in Uttar Pradesh",
+    metaTitle: "UPPCL tariff 2026-27: HV-2 industrial & HV-1 commercial rates (Uttar Pradesh)",
+    metaDescription:
+      "Uttar Pradesh FY 2026-27 electricity tariff: HV-2 industry ₹7.10/kVAh + ₹300/kVA at 11 kV, HV-1 commercial ₹8.32/kVAh + ₹430/kVA, LMV-2 and LMV-6 rates and the HV-2 ToD slots, from UPERC's tariff order.",
+    summary:
+      "The rates Uttar Pradesh's DISCOMs charge businesses in FY 2026-27, from UPERC's tariff order. Industry above 75 kW (HV-2) pays ₹7.10 per kVAh at 11 kV plus ₹300 per kVA a month; commercial loads (HV-1) pay ₹8.32 plus ₹430.",
+    topic: "Tariff",
+    checked: "2026-12-11",
+    sections: [
+      {
+        heading: "The short answer",
+        blocks: [
+          {
+            kind: "p",
+            text: "UPERC sets one tariff for all of Uttar Pradesh's state DISCOMs. Above 75 kW at 11 kV, industry (HV-2) pays ₹7.10 per kVAh and commercial loads (HV-1) pay ₹8.32: ₹1.22 more per unit, plus ₹130 more per kVA of demand every month. IT and ITeS units go on the industrial HV-2 rate only if a GoUP policy notification covers them.",
+          },
+        ],
+      },
+      {
+        heading: "HV-2: industry with 75 kW (100 BHP) and above",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Supply voltage (urban schedule)", "Demand charge", "Energy charge (base rate)"],
+            rows: [
+              ["Up to 11 kV", "₹300/kVA a month", "₹7.10/kVAh"],
+              ["Above 11 kV, up to 66 kV", "₹290/kVA a month", "₹6.80/kVAh"],
+              ["Above 66 kV, up to 132 kV", "₹270/kVA a month", "₹6.40/kVAh"],
+              ["Above 132 kV", "₹270/kVA a month", "₹6.10/kVAh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Consumers on the rural schedule (supply up to 11 kV) get a 7.5% rebate on the 11 kV base rate instead, and no time-of-day rates apply to them.",
+          },
+        ],
+      },
+      {
+        heading: "HV-2 time-of-day rates",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Season", "Hours", "Charge or rebate on the energy charge"],
+            rows: [
+              ["Summer (April–September)", "05:00–10:00", "−15%"],
+              ["Summer", "10:00–19:00", "0%"],
+              ["Summer", "19:00–03:00", "+15%"],
+              ["Summer", "03:00–05:00", "0%"],
+              ["Winter (October–March)", "05:00–11:00", "0%"],
+              ["Winter", "11:00–17:00", "0%"],
+              ["Winter", "17:00–23:00", "+15%"],
+              ["Winter", "23:00–05:00", "−15%"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "At 11 kV in winter, that makes a unit used between 11 pm and 5 am about ₹6.04 per kVAh and a unit used between 5 pm and 11 pm about ₹8.17 (₹7.10 less or plus 15%). LMV-6 small and medium industry has the same slots.",
+          },
+        ],
+      },
+      {
+        heading: "HV-1: commercial and other non-industrial loads of 75 kW and above",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Who", "Supply voltage", "Fixed charge", "Energy charge"],
+            rows: [
+              ["Commercial loads, private institutions, non-domestic bulk consumers", "11 kV", "₹430/kVA a month", "₹8.32/kVAh"],
+              ["Same", "Above 11 kV", "₹400/kVA a month", "₹8.12/kVAh"],
+              ["Public institutions, registered societies, residential colonies and multi-storey buildings", "11 kV", "₹380/kVA a month", "₹7.70/kVAh"],
+              ["Same", "Above 11 kV", "₹360/kVA a month", "₹7.50/kVAh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "HV-1 also covers IT and ITeS units of 75 kW and above at 11 kV and above that are not covered by a GoUP policy notification. Units that a GoUP notification covers move to HV-2 industrial, from the date of the notification or of the tariff schedule, whichever is later.",
+          },
+        ],
+      },
+      {
+        heading: "Smaller connections: LMV-2 non-domestic and LMV-6 industry",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category (urban)", "Fixed charge", "Energy charge"],
+            rows: [
+              ["LMV-2 non-domestic, up to 4 kW", "₹330/kW a month", "₹7.50/kWh up to 300 kWh a month; ₹8.40 above"],
+              ["LMV-2 non-domestic, above 4 kW", "₹450/kW a month", "₹7.50/kWh up to 1,000 kWh a month; ₹8.75 above"],
+              ["LMV-6 small and medium industry, below 75 kW", "₹290/kW a month", "₹7.30/kWh, with the HV-2 ToD slots"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "LMV-2 also covers companies registered under the Companies Act with loads below 75 kW. Its minimum charge is ₹600 per kW a month from April to September and ₹475 from October to March.",
+          },
+        ],
+      },
+      {
+        heading: "What else lands on the bill",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Electricity duty, regulatory surcharge and fuel surcharge are billed on top of these rates, as the order's general provisions say.",
+              "Exceeding contracted demand is charged under the rate schedule's general provisions.",
+            ],
+          },
+          {
+            kind: "note",
+            text: "Rates are from UPERC's tariff order for FY 2026-27 (Annexure, rate schedules LMV-2, LMV-6, HV-1 and HV-2, pages 423–446 of 501). The PDF is a scan, which we read by OCR, so check your DISCOM bill before relying on a figure.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the HV-2 industrial tariff in UP for 2026-27?", a: "At up to 11 kV: ₹7.10 per kVAh plus ₹300 per kVA a month. Above 11 kV up to 66 kV: ₹6.80 plus ₹290. Above 66 kV up to 132 kV: ₹6.40 plus ₹270. Above 132 kV: ₹6.10 plus ₹270 (UPERC tariff order FY 2026-27)." },
+      { q: "What is the commercial (HV-1) tariff in UP for 2026-27?", a: "Commercial loads of 75 kW and above pay ₹8.32 per kVAh plus ₹430 per kVA a month at 11 kV, or ₹8.12 plus ₹400 above 11 kV." },
+      { q: "Do IT and ITeS units in UP pay the industrial tariff?", a: "Only if a GoUP policy notification covers them. Otherwise IT and ITeS units of 75 kW and above at 11 kV and above are billed on HV-1 (non-industrial)." },
+      { q: "What are UP's time-of-day hours for industry?", a: "For HV-2 and LMV-6: in winter (October–March), +15% from 17:00 to 23:00 and −15% from 23:00 to 05:00; in summer (April–September), −15% from 05:00 to 10:00 and +15% from 19:00 to 03:00." },
+    ],
+    sources: [
+      { label: "UPERC tariff order FY 2026-27 for the UP state DISCOMs: rate schedules LMV-2, LMV-6, HV-1, HV-2 (pp. 423–446)", url: "https://uppcl.org/site/writereaddata/siteContent/202607041714155157Tariff%20ORDER%202026-27.pdf" },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
