@@ -815,7 +815,7 @@ export const GUIDES: Guide[] = [
           },
           {
             kind: "note",
-            text: "In MERC's Table 8 the peak-hour +20% carries a footnote mark for some categories. The June 2025 version of the order set +25% for HT and LT industrial and commercial; we could not read that footnote in the March 2026 text, so check the peak percentage on your own MSEDCL bill. The solar-hours rebate rises to −20% (April–September) and −30% (October–March) from FY 2027-28.",
+            text: "MERC's Table 8 (March 2026) shows +20% for peak hours. The June 2025 version of the order had a footnote setting +25% for HT and LT industrial and commercial; the March 2026 table still carries the footnote mark, but the footnote itself is gone. Check the peak percentage on your own MSEDCL bill. The solar-hours rebate rises to −20% (April–September) and −30% (October–March) from FY 2027-28.",
           },
           {
             kind: "p",
