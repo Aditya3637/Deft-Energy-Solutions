@@ -30,6 +30,7 @@ Every figure on this site carries a source (usually the state regulator's tariff
 ## Open data (CSV, free to reuse with credit)
 
 - [Business electricity tariffs 2026-27: Haryana, Maharashtra, Uttar Pradesh](${BASE}/data/business-electricity-tariffs-2026-27.csv): industrial, commercial, institutional and EV-charging rates by category and voltage, with the source page for every row.
+- [Renewable capacity by Indian state](${BASE}/data/india-renewable-capacity-by-state.csv): MNRE installed solar (ground-mounted, rooftop), wind, bio, hydro by state, with as-on date. Page: ${BASE}/green-power/supply-tracker/
 - [Power Cost Tracker](${BASE}/data/power-cost-tracker.csv): dated, sourced entries on tariff orders, open access rules, policies and incentives.
 
 ## Guides

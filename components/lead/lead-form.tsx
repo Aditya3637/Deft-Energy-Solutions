@@ -23,7 +23,21 @@ const selectClass =
  * inbox and WhatsApp. After sending, the bill itself goes over WhatsApp, which
  * is how most plant owners already share documents.
  */
-export function LeadForm({ source, note }: { source: string; note?: string }) {
+export function LeadForm({
+  source,
+  note,
+  submitLabel = "Get my free bill audit",
+  sentText,
+  hideBill = false,
+}: {
+  source: string;
+  note?: string;
+  submitLabel?: string;
+  /** Replaces the post-submit bill prompt, for forms that aren't about a bill. */
+  sentText?: string;
+  /** Hide the monthly-bill question (seller forms). */
+  hideBill?: boolean;
+}) {
   const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "error">("idle");
   // ?src=<channel> on the page URL tags the lead (outreach, guide, tracker), so we can count leads per channel.
   const [src, setSrc] = React.useState<string | null>(null);
@@ -50,6 +64,13 @@ export function LeadForm({ source, note }: { source: string; note?: string }) {
     setStatus(ok ? "sent" : "error");
   }
 
+  if (status === "sent" && sentText) {
+    return (
+      <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 p-6 font-semibold">
+        <CheckCircle2 className="h-5 w-5 text-primary" /> {sentText}
+      </div>
+    );
+  }
   if (status === "sent") {
     return (
       <div className="space-y-4 rounded-xl border border-primary/30 bg-primary/5 p-6">
@@ -104,7 +125,7 @@ export function LeadForm({ source, note }: { source: string; note?: string }) {
             ))}
           </select>
         </div>
-        <div className="space-y-1.5">
+        {!hideBill && <div className="space-y-1.5">
           <Label htmlFor="lead-bill">Monthly electricity bill</Label>
           <select id="lead-bill" name="bill" className={selectClass} defaultValue="">
             <option value="">Select</option>
@@ -112,7 +133,7 @@ export function LeadForm({ source, note }: { source: string; note?: string }) {
               <option key={b}>{b}</option>
             ))}
           </select>
-        </div>
+        </div>}
       </div>
       {status === "error" && (
         <p className="text-sm text-destructive" role="alert">
@@ -121,7 +142,7 @@ export function LeadForm({ source, note }: { source: string; note?: string }) {
       )}
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Get my free bill audit"}
+          {status === "sending" ? "Sending…" : submitLabel}
         </Button>
         <Button variant="outline" asChild>
           <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer">

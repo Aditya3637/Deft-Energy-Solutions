@@ -11,6 +11,7 @@ const NAV = [
   { label: "How we charge", href: "/pricing" },
   { label: "Guides", href: "/guides" },
   { label: "Updates", href: "/updates" },
+  { label: "Green power", href: "/green-power/buy" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -98,6 +99,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             <Link href="/solutions" className="hover:text-foreground">Solutions</Link>
             <Link href="/guides" className="hover:text-foreground">Guides</Link>
             <Link href="/updates" className="hover:text-foreground">Power Cost Tracker</Link>
+            <Link href="/green-power/supply-tracker" className="hover:text-foreground">Green power supply tracker</Link>
             <Link href="/#faq" className="hover:text-foreground">FAQ</Link>
             <Link href="/pricing" className="hover:text-foreground">How we charge</Link>
             <Link href="/contact" className="hover:text-foreground">Contact</Link>
