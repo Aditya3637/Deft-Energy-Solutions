@@ -25,11 +25,11 @@ export const metadata: Metadata = {
     other: { "msvalidate.01": "406DC0C2508727F142C66BA34D28AB7A" },
   },
   title: {
-    default: "Deft Power Solutions · Cut your business electricity cost: free bill audit",
+    default: "Deft Power Solutions · Cheaper power for Indian business, from your bill to a signed PPA",
     template: "%s · Deft Power Solutions",
   },
   description:
-    "Independent energy-cost manager for Indian businesses. Free bill audit, cheaper power through open access and solar, and you pay only from savings.",
+    "Independent power deal advisor for Indian businesses and generators: free bill audits, landed-cost modelling, and open access, group captive and solar or wind PPAs. We sell no power; every fee is disclosed.",
 };
 
 // The company's profiles elsewhere (LinkedIn company page etc.). Add URLs here once they exist;
@@ -44,10 +44,10 @@ const ORG_JSONLD = {
   alternateName: "Deft Power",
   url: "https://deftpowersolutions.com",
   description:
-    "Independent electricity manager for Indian businesses: bill audits, cheaper power procurement and consumption automation, paid from verified savings.",
+    "Independent power deal advisor for Indian businesses and generators: bill audits, open access, group captive and renewable PPAs, consumption automation. Sells no power.",
   email: "founder@deftai.in",
   telephone: "+91-98373-73637",
-  areaServed: ["Haryana", "Delhi", "Uttar Pradesh", "Rajasthan", "Punjab"],
+  areaServed: ["Haryana", "Delhi", "Uttar Pradesh", "Rajasthan", "Punjab", "Maharashtra"],
   knowsAbout: [
     "Electricity tariffs for Indian businesses",
     "Green energy open access",

@@ -6,12 +6,12 @@ import { Brand } from "@/components/layout/brand";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 const NAV = [
-  { label: "Services", href: "/#services" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "How we charge", href: "/pricing" },
+  { label: "For businesses", href: "/solutions" },
+  { label: "PPA deals", href: "/ppa" },
+  { label: "For generators", href: "/green-power/sell" },
+  { label: "Data", href: "/green-power" },
   { label: "Guides", href: "/guides" },
-  { label: "Updates", href: "/updates" },
-  { label: "Green power", href: "/green-power/buy" },
+  { label: "How we charge", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -100,6 +100,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
             <Link href="/guides" className="hover:text-foreground">Guides</Link>
             <Link href="/updates" className="hover:text-foreground">Power Cost Tracker</Link>
             <Link href="/green-power/supply-tracker" className="hover:text-foreground">Green power supply tracker</Link>
+            <Link href="/ppa" className="hover:text-foreground">PPA deals</Link>
+            <Link href="/green-power/sell" className="hover:text-foreground">For generators</Link>
             <Link href="/#faq" className="hover:text-foreground">FAQ</Link>
             <Link href="/pricing" className="hover:text-foreground">How we charge</Link>
             <Link href="/contact" className="hover:text-foreground">Contact</Link>
