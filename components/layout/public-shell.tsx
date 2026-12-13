@@ -6,12 +6,12 @@ import { Brand } from "@/components/layout/brand";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 const NAV = [
-  { label: "For businesses", href: "/solutions" },
+  { label: "Businesses", href: "/solutions" },
   { label: "PPA deals", href: "/ppa" },
-  { label: "For generators", href: "/green-power/sell" },
+  { label: "Generators", href: "/green-power/sell" },
   { label: "Data", href: "/green-power" },
   { label: "Guides", href: "/guides" },
-  { label: "How we charge", href: "/pricing" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -25,7 +25,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Brand />
-          <nav className="hidden items-center gap-6 text-sm lg:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
