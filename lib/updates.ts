@@ -129,6 +129,22 @@ const UPDATES_RAW: Update[] = [
     checked: "2026-12-11",
     guideSlug: "haryana",
   },
+  {
+    "id": "almm-list-ii-open-access-deadline",
+    "date": "2026-07-18",
+    "state": "All India",
+    "kind": "Policy",
+    "title": "Open-access and rooftop solar must use Indian-made cells from 1 January 2027",
+    "whatChanged": "MNRE's office memorandum of 18 July 2026 lets net-metering and open-access renewable projects commission with imported solar cells only until 31 December 2026. Projects commissioned after that must use cells from ALMM List-II. MNRE says there will be no blanket extension.",
+    "whoItAffects": "Businesses signing rooftop (net-metered), captive, group captive or third-party open-access solar deals whose plants commission in 2027.",
+    "whatToDo": "Get the developer's expected commissioning date and a written price for both cases, and check who carries the extra cost if commissioning slips past 31 December.",
+    "source": {
+      "label": "MNRE OM No. 283/53/2026-GRID SOLAR, 18 Jul 2026",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2026/07/202607181895863474.pdf"
+    },
+    "checked": "2026-12-14",
+    "guideSlug": "31-december-2026-solar-deadline"
+  },
 ];
 
 export const UPDATES: Update[] = [...UPDATES_RAW].sort((a, b) => b.date.localeCompare(a.date));

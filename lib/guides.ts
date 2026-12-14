@@ -1053,6 +1053,196 @@ export const GUIDES: Guide[] = [
       { label: "UPERC tariff order FY 2026-27 for the UP state DISCOMs: rate schedules LMV-2, LMV-6, HV-1, HV-2 (pp. 423–446)", url: "https://uppcl.org/site/writereaddata/siteContent/202607041714155157Tariff%20ORDER%202026-27.pdf" },
     ],
   },
+  {
+    "slug": "31-december-2026-solar-deadline",
+    "image": "transmission",
+    "metaTitle": "31 December 2026: the solar cell deadline for open access and rooftop, and 5.1 GW due on the grid",
+    "metaDescription": "Open-access and net-metered solar commissioned after 31 Dec 2026 must use Indian-made cells (MNRE OM, 18 Jul 2026). The same day, CTUIL expects 5,137 MW of grid connections to go live. What it means for a business buying solar.",
+    "title": "31 December 2026: the last day for cheaper solar cells, and 5.1 GW due on the grid",
+    "summary": "Open-access and rooftop solar plants commissioned after 31 December must use Indian-made cells. The same day, CTUIL expects 16 grid connections worth 5,137 MW to go live. What the two dates mean for a business signing a solar deal now.",
+    "topic": "Buying power",
+    "checked": "2026-12-14",
+    "sections": [
+      {
+        "heading": "Two dates that land on the same day",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "MNRE's office memorandum of 18 July 2026 (No. 283/53/2026-GRID SOLAR) gave net-metering projects and open-access renewable projects a last window: if they are commissioned by 31 December 2026, they can use modules made with imported solar cells. Projects of these kinds commissioned after 31 December 2026 must use cells from ALMM List-II, the government's approved list of Indian cell makers. The modules themselves must already come from ALMM List-I. The earlier window had closed on 31 May 2026, and the memorandum says plainly that there will be no blanket extension. We found no later order changing the date as of 14 December 2026."
+          },
+          {
+            "kind": "p",
+            "text": "The same day appears 16 times in CTUIL's list of renewable plants waiting for their inter-state grid connection. Those 16 connections add up to 5,137 MW: 3,200 MW solar, 1,180 MW hybrid and 757 MW wind, across six states. Another 8,277 MW is listed for March 2027."
+          },
+          {
+            "kind": "table",
+            "head": [
+              "State",
+              "Developer (as CTUIL lists it)",
+              "Technology",
+              "MW",
+              "Grid substation"
+            ],
+            "rows": [
+              [
+                "Andhra Pradesh",
+                "Amplus Cenedus Solar",
+                "Wind",
+                "350",
+                "Anantapur PS"
+              ],
+              [
+                "Andhra Pradesh",
+                "Amplus Everest Solar",
+                "Hybrid",
+                "130",
+                "Kurnool-III PS"
+              ],
+              [
+                "Andhra Pradesh",
+                "Amplus IIFA Solar",
+                "Hybrid",
+                "130",
+                "Kurnool-III PS"
+              ],
+              [
+                "Andhra Pradesh",
+                "Hero Solar Energy",
+                "Hybrid",
+                "270",
+                "Kurnool-III PS"
+              ],
+              [
+                "Andhra Pradesh",
+                "Indosol Solar (two connections)",
+                "Solar",
+                "1,700",
+                "Kurnool-III PS"
+              ],
+              [
+                "Karnataka",
+                "Hero Solar Energy",
+                "Hybrid",
+                "300",
+                "Bidar PS"
+              ],
+              [
+                "Madhya Pradesh",
+                "Sprng Akshaya Urja",
+                "Wind",
+                "67.2",
+                "Rajgarh SS"
+              ],
+              [
+                "Maharashtra",
+                "Avaada Energy (five connections)",
+                "Wind, hybrid",
+                "390",
+                "Dhule PS, Solapur PS"
+              ],
+              [
+                "Maharashtra",
+                "Ganeko Two Energy",
+                "Hybrid",
+                "300",
+                "Solapur PS"
+              ],
+              [
+                "Rajasthan",
+                "Juniper Green Stellar",
+                "Solar",
+                "300",
+                "Fatehgarh-IV"
+              ],
+              [
+                "Uttar Pradesh",
+                "Bundelkhand Saur Urja",
+                "Solar",
+                "1,200",
+                "Orai"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Read the two dates separately. CTUIL's date is when a plant's grid connection is expected to become effective, not proof that it will start generating that day, and CTUIL does not say who buys the power. The cell deadline applies only to net-metering and open-access projects; plants that sell to DISCOMs under central auctions follow their own bid terms. We are not saying these 16 plants are racing the cell deadline."
+          }
+        ]
+      },
+      {
+        "heading": "What changes for a business on 1 January",
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Rooftop solar on net metering, and solar bought through open access (captive, group captive or a third-party PPA), must use Indian-made cells if the plant is commissioned on or after 1 January 2027.",
+              "Trade price trackers through 2026 have shown modules with Indian-made cells costing more per watt than modules with imported cells. A quote prepared before the deadline may not hold for a plant that commissions after it.",
+              "The deciding date is commissioning, not signing. A project signed in November that commissions in January is on the new rule."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Haryana: what the public data shows, and what it doesn't",
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "No Haryana plant appears in CTUIL's inter-state list. Haryana had about 268 MW of ground-mounted solar and no wind as on 31 October 2026 (MNRE), so a Haryana business buying green power at scale usually buys from a plant in another state, or from rooftop and smaller open-access plants inside Haryana. Plants connected to the state grid are not in CTUIL's list, and we found no public list of Haryana open-access plants due to commission this month, so we don't guess at a number."
+          },
+          {
+            "kind": "p",
+            "text": "Open access did get easier this year: HERC's order of 15 October 2026 lets consumers of 100 kW and above on a shared feeder take green energy open access if they accept the DISCOM's supply restrictions. Applications that were stuck on feeder grounds can be pursued under that order."
+          }
+        ]
+      },
+      {
+        "heading": "What to do in the next two weeks",
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Signing a rooftop or open-access solar deal? Ask the developer for the expected commissioning date and which cells the modules use, and get the price in writing for both cases: commissioned by 31 December, and after.",
+              "Check the contract for who carries the extra cost if commissioning slips into January.",
+              "Already have a plant close to commissioning? The date on the commissioning certificate is what counts. Make sure the DISCOM inspection and paperwork are not the reason it slips.",
+              "Buying from a plant in another state? Our data page shows every developer waiting for an ISTS connection, state by state, with CTUIL's expected date."
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "MNRE office memorandum No. 283/53/2026-GRID SOLAR, 18 July 2026 (ALMM List-II window to 31 Dec 2026)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2026/07/202607181895863474.pdf"
+      },
+      {
+        "label": "CTUIL: status of effectiveness of connectivity granted to RE generators (read in full 14 Dec 2026)",
+        "url": "https://ctuil.in/connectivity-effective-list"
+      },
+      {
+        "label": "MNRE state-wise installed renewable capacity as on 31 Oct 2026",
+        "url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+      },
+      {
+        "label": "HERC order in Petition 53 of 2026, 15 Oct 2026",
+        "url": "http://www.herc.org.in/WriteReadData/Orders/O20261015.pdf"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the 31 December 2026 deadline apply to my rooftop solar?",
+        "a": "If it is on net metering and is commissioned after 31 December 2026, yes: it must use modules made with cells from ALMM List-II (MNRE OM of 18 July 2026). Plants commissioned on or before 31 December can use imported cells."
+      },
+      {
+        "q": "Is it the signing date or the commissioning date that matters?",
+        "a": "The commissioning date. The MNRE memorandum refers to projects commissioned after 31 December 2026."
+      },
+      {
+        "q": "Are the 16 plants in CTUIL's list going live on 31 December?",
+        "a": "CTUIL expects their grid connections to become effective on 31 December 2026. That is a connection date, not a confirmed start of generation, and CTUIL does not say who buys their power."
+      }
+    ]
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
