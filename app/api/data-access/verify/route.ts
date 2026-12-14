@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 
 import { ACCESS_COOKIE, ACCESS_FLAG_COOKIE, ACCESS_TTL_S, type Requester, notifyFounder, sign, verify } from "@/lib/data-access";
 
-export const dynamic = "force-dynamic";
+
 
 export async function GET(req: Request) {
   const url = new URL(req.url);

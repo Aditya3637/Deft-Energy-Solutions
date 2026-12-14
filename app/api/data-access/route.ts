@@ -1,7 +1,7 @@
 /** POST: a visitor asks for the data. Validates, emails a confirmation link, tells the founder. */
 import { LINK_TTL_MS, notifyFounder, parseRequester, sendConfirmation, sign } from "@/lib/data-access";
 
-export const dynamic = "force-dynamic";
+
 
 export async function POST(req: Request) {
   let raw: Record<string, unknown>;

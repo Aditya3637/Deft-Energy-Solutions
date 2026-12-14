@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { ACCESS_COOKIE, verify } from "@/lib/data-access";
 import { isDatasetSlug, sheetFor } from "@/lib/datasets";
 
-export const dynamic = "force-dynamic";
+
 
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

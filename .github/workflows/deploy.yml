@@ -30,7 +30,8 @@ jobs:
         # backend is live to flip client-side actions from demo to the real API.
         env:
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
-        run: npm run build
+        # The data-download API routes need a server; the static mirror leaves them out.
+        run: rm -rf app/api && npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
