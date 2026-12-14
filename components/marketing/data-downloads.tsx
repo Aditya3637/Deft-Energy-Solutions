@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Download } from "lucide-react";
+import { DownloadButton } from "@/components/data/download-button";
 
 import { TARIFFS, TARIFFS_CHECKED } from "@/lib/tariffs";
 import { UPDATES } from "@/lib/updates";
@@ -12,22 +11,22 @@ function fmt(iso: string) {
 
 export const TRACKER_CHECKED = UPDATES.map((u) => u.checked).sort().at(-1)!;
 
-/** The two open datasets, with a ready-to-paste citation for each. Free to reuse with credit. */
+/** The two datasets, with a ready-to-paste citation for each. The Excel files unlock on /data/ after an email check. */
 export function DataDownloads({ only }: { only?: "tracker" | "tariffs" }) {
   const sets = [
     {
       key: "tracker" as const,
       name: "Power Cost Tracker",
-      href: "/data/power-cost-tracker.csv",
+      slug: "power-cost-tracker",
       what: `${UPDATES.length} dated entries: tariff orders, open access rules, policies and incentives, each with its source.`,
       cite: `Deft Power Solutions, "Power Cost Tracker", ${BASE}/updates/ (checked ${fmt(TRACKER_CHECKED)}).`,
     },
     {
       key: "tariffs" as const,
       name: "Business electricity tariffs 2026-27",
-      href: "/data/business-electricity-tariffs-2026-27.csv",
+      slug: "business-tariffs-2026-27",
       what: `${TARIFFS.length} rows for Haryana, Maharashtra and Uttar Pradesh: industrial, commercial, institutional and EV-charging categories by voltage, with fixed, energy and wheeling charges and the page of the order each comes from.`,
-      cite: `Deft Power Solutions, "Business electricity tariffs 2026-27 (Haryana, Maharashtra, Uttar Pradesh)", ${BASE}/data/business-electricity-tariffs-2026-27.csv (checked ${fmt(TARIFFS_CHECKED)}).`,
+      cite: `Deft Power Solutions, "Business electricity tariffs 2026-27 (Haryana, Maharashtra, Uttar Pradesh)", ${BASE}/data/ (checked ${fmt(TARIFFS_CHECKED)}).`,
     },
   ].filter((s) => !only || s.key === only);
 
@@ -35,14 +34,15 @@ export function DataDownloads({ only }: { only?: "tracker" | "tariffs" }) {
     <div className="rounded-md border border-ink/15 bg-white p-6">
       <h2 className="font-semibold">Download the data</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Free to use, including in articles and reports. Please credit Deft Power Solutions and keep the checked date.
+        Excel files with the source on every row. They unlock once you confirm your email; please credit Deft Power Solutions and keep the checked date.
       </p>
       <div className="mt-4 space-y-5">
         {sets.map((s) => (
           <div key={s.key}>
-            <Link href={s.href} prefetch={false} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-              <Download className="h-4 w-4" /> {s.name} (CSV)
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-medium">{s.name}</span>
+              <DownloadButton slug={s.slug} />
+            </div>
             <p className="mt-1 text-xs text-muted-foreground">{s.what}</p>
             <p className="mt-2 text-xs font-medium text-muted-foreground">Cite this</p>
             <p className="mt-1 select-all rounded-md bg-muted px-3 py-2 font-mono text-xs leading-relaxed">{s.cite}</p>
@@ -67,9 +67,8 @@ export function datasetJsonLd(kind: "tracker" | "tariffs") {
       creator: publisher,
       publisher,
       dateModified: TRACKER_CHECKED,
-      isAccessibleForFree: true,
+      isAccessibleForFree: false,
       spatialCoverage: "India",
-      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${BASE}/data/power-cost-tracker.csv` }],
     };
   }
   return {
@@ -83,9 +82,8 @@ export function datasetJsonLd(kind: "tracker" | "tariffs") {
     publisher,
     dateModified: TARIFFS_CHECKED,
     temporalCoverage: "2026-04-01/2027-03-31",
-    isAccessibleForFree: true,
+    isAccessibleForFree: false,
     spatialCoverage: ["Haryana, India", "Maharashtra, India", "Uttar Pradesh, India"],
     keywords: ["electricity tariff", "HT industrial tariff", "commercial electricity rate", "DHBVN", "UHBVN", "MSEDCL", "UPPCL"],
-    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${BASE}/data/business-electricity-tariffs-2026-27.csv` }],
   };
 }

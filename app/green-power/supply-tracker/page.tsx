@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { DownloadButton } from "@/components/data/download-button";
 
 import { PublicShell } from "@/components/layout/public-shell";
 import { CAPACITY_AS_ON, CAPACITY_BY_STATE, CAPACITY_CHECKED, CAPACITY_SOURCE, INDIA_TOTAL, NATIONAL_FACTS } from "@/lib/re-capacity";
 
 const BASE = "https://deftpowersolutions.com";
-const CSV = "/data/india-renewable-capacity-by-state.csv";
 const HR = CAPACITY_BY_STATE.find((r) => r.state === "Haryana")!;
 const FOCUS = new Set(["Haryana", "Maharashtra", "Uttar Pradesh", "Rajasthan", "Delhi"]);
 
@@ -16,7 +15,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "n
 export const metadata = {
   alternates: { canonical: "/green-power/supply-tracker/" },
   title: "Green power supply tracker: renewable capacity by state",
-  description: `Installed solar (ground-mounted and rooftop), wind and total renewable capacity in every Indian state as on ${fmt(CAPACITY_AS_ON)}, from MNRE. Free CSV download.`,
+  description: `Installed solar (ground-mounted and rooftop), wind and total renewable capacity in every Indian state as on ${fmt(CAPACITY_AS_ON)}, from MNRE. Excel download.`,
 };
 
 export default function SupplyTrackerPage() {
@@ -32,8 +31,7 @@ export default function SupplyTrackerPage() {
     dateModified: CAPACITY_CHECKED,
     temporalCoverage: CAPACITY_AS_ON,
     spatialCoverage: "India",
-    isAccessibleForFree: true,
-    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${BASE}${CSV}` }],
+    isAccessibleForFree: false,
   };
   return (
     <PublicShell>
@@ -95,18 +93,16 @@ export default function SupplyTrackerPage() {
           </table>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
-          &ldquo;All solar&rdquo; also includes the solar part of wind-solar hybrids and off-grid / PM-KUSUM (B) solar; the CSV has every column. Rounded to the nearest MW.
+          &ldquo;All solar&rdquo; also includes the solar part of wind-solar hybrids and off-grid / PM-KUSUM (B) solar; the Excel file has every column. Rounded to the nearest MW.
         </p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="rounded-md border border-ink/15 bg-white p-6">
             <h2 className="font-semibold">Download and cite</h2>
-            <Link href={CSV} prefetch={false} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-              <Download className="h-4 w-4" /> Renewable capacity by state (CSV)
-            </Link>
+            <div className="mt-3"><DownloadButton slug="renewable-capacity-by-state" /></div>
             <p className="mt-3 text-xs font-medium text-muted-foreground">Cite this</p>
             <p className="mt-1 select-all rounded-md bg-muted px-3 py-2 font-mono text-xs leading-relaxed">{cite}</p>
-            <p className="mt-3 text-xs text-muted-foreground">Free to use with credit. <Link href="/green-power/methodology/" className="text-primary hover:underline">How we build this</Link>.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Please credit Deft Power Solutions. <Link href="/green-power/methodology/" className="text-primary hover:underline">How we build this</Link>.</p>
           </div>
           <div className="rounded-md border border-ink/15 bg-white p-6">
             <h2 className="font-semibold">Buying power for a business?</h2>

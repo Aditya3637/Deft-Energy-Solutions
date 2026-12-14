@@ -16,7 +16,7 @@ export function PlatformStats({ tone = "light" }: { tone?: "light" | "dark" }) {
   const stats = [
     { value: `${gw(INDIA_TOTAL.totalRE)} GW`, label: `of renewable capacity mapped by state, from MNRE's ${new Date(CAPACITY_AS_ON).toLocaleDateString("en-IN", { month: "long", year: "numeric" })} figures`, href: "/green-power/supply-tracker/" },
     { value: "43.9 GW", label: "awarded by central agencies with no power sale agreement signed (MNRE, Sept 2025)", href: "/green-power/supply-tracker/" },
-    { value: String(TARIFFS.length), label: "business tariff rows for Haryana, Maharashtra and UP, each tied to a page of the order", href: "/data/business-electricity-tariffs-2026-27.csv" },
+    { value: String(TARIFFS.length), label: "business tariff rows for Haryana, Maharashtra and UP, each tied to a page of the order", href: "/data/#downloads" },
     { value: String(TOTAL_CHECKS), label: "checks we run on every bill", href: "/analyze" },
     { value: String(GUIDES.length), label: "sourced guides on tariffs, open access and captive rules", href: "/guides" },
   ];

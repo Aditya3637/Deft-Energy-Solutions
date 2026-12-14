@@ -20,7 +20,8 @@ export default function MethodologyPage() {
             <p className="mt-2">Only government and regulator documents: MNRE, CEA, CTUIL, the central and state electricity regulatory commissions, and DISCOM tariff circulars. Every figure shows its source and the date the source gives (&ldquo;as on&rdquo;). News reports are used to find documents, never as the figure itself.</p>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               <li>State capacity: <a href={CAPACITY_SOURCE.url} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">{CAPACITY_SOURCE.label}</a>.</li>
-              <li>Tariffs: each state regulator&rsquo;s FY 2026-27 tariff order, page by page (<Link href="/data/business-electricity-tariffs-2026-27.csv" prefetch={false} className="text-primary hover:underline">CSV</Link>).</li>
+              <li>Developer pipeline: CTUIL&rsquo;s list of RE connectivity still to be made effective (<a href="https://ctuil.in/connectivity-effective-list" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">ctuil.in</a>), read in full on 14 December 2026; exact duplicate rows removed, nothing else changed.</li>
+              <li>Tariffs: each state regulator&rsquo;s FY 2026-27 tariff order, page by page (<Link href="/data/#downloads" className="text-primary hover:underline">Excel</Link>).</li>
             </ul>
           </section>
           <section>
@@ -29,7 +30,7 @@ export default function MethodologyPage() {
           </section>
           <section>
             <h2 className="text-lg font-semibold">What we leave out</h2>
-            <p className="mt-2">We publish totals by state and technology. We don&rsquo;t publish lists of individual projects or say whether any project&rsquo;s power is for sale. Battery storage and projects under construction are not included yet: we add them only once we can read the figures from the government&rsquo;s own reports.</p>
+            <p className="mt-2">The developer pipeline names companies exactly as CTUIL publishes them, with capacity, technology, grid substation and CTUIL&rsquo;s expected connection date. CTUIL does not say whether a plant has a buyer, so neither do we: we never label a named project as for sale or distressed unless its owner tells us so in writing. CEA&rsquo;s under-construction and battery reports are not included yet; we add them once we can read the figures from the government&rsquo;s own files.</p>
           </section>
           <section>
             <h2 className="text-lg font-semibold">How we are paid</h2>
@@ -37,7 +38,7 @@ export default function MethodologyPage() {
           </section>
           <section>
             <h2 className="text-lg font-semibold">Your details</h2>
-            <p className="mt-2">What you send through a form is used only to reply to you and prepare your audit or proposal, as set out in our <Link href="/privacy" className="text-primary hover:underline">privacy notice</Link>. We don&rsquo;t share a buyer&rsquo;s or a seller&rsquo;s details with anyone without their consent.</p>
+            <p className="mt-2">The Excel downloads ask for your name, email (which you confirm), mobile, company and designation, so that we can follow up if we can help; we never sell or share these. What you send through a form is used only to reply to you and prepare your audit or proposal, as set out in our <Link href="/privacy" className="text-primary hover:underline">privacy notice</Link>. We don&rsquo;t share a buyer&rsquo;s or a seller&rsquo;s details with anyone without their consent.</p>
           </section>
           <section>
             <h2 className="text-lg font-semibold">Corrections</h2>

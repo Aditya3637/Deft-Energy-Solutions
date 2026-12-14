@@ -39,6 +39,7 @@ import { UPDATES } from "@/lib/updates";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { AnnotatedBill } from "@/components/marketing/annotated-bill";
 import { PlatformStats } from "@/components/marketing/platform-stats";
+import { MarketSnapshot } from "@/components/marketing/market-snapshot";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 
@@ -136,26 +137,18 @@ export default function HomePage() {
       </section>
 
       {/* Our promises: the things we commit to, in writing */}
-      <section id="promises" className="scroll-mt-16 border-b bg-muted/30">
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          {PROMISES.map((p, i) => {
-            const Icon = p.icon;
-            return (
-              <Reveal key={p.title} delay={i * 80}>
-                <div className="flex gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-semibold">{p.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{p.body}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+      <section id="promises" className="scroll-mt-16 border-b border-ink/10">
+        <dl className="mx-auto grid w-full max-w-6xl px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+          {PROMISES.map((p, i) => (
+            <div key={p.title} className={"border-ink/10 py-7 sm:px-6 " + (i ? "border-t sm:border-t-0 sm:border-l" : "sm:pl-0")}>
+              <dt className="font-display text-lg font-semibold">{p.title}</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
+
+      <MarketSnapshot />
 
       {/* Capability: the three ways we cut cost */}
       <section id="services" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
@@ -287,7 +280,7 @@ export default function HomePage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <Link href="/ppa/" className="font-medium text-[hsl(152_45%_62%)] hover:underline">How a PPA deal works, step by step</Link>
-            <Link href="/green-power/supply-tracker/" className="font-medium text-[hsl(152_45%_62%)] hover:underline">Green power supply tracker</Link>
+            <Link href="/data/" className="font-medium text-[hsl(152_45%_62%)] hover:underline">Developer pipeline by state</Link>
           </div>
           <div className="mt-14 border-t border-background/20 pt-8"><PlatformStats tone="dark" /></div>
         </div>
@@ -375,13 +368,11 @@ export default function HomePage() {
           <p className="mt-2 text-muted-foreground">
             58 checks across 10 categories, on 42 fields read from your bill.
           </p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <ul className="mt-8 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-5">
             {categories.map((c) => (
-              <Badge key={c} variant="secondary" className="px-3 py-1.5 text-sm">
-                {c}
-              </Badge>
+              <li key={c} className="border-b border-ink/10 py-3 pr-4 text-sm font-medium">{c}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -429,7 +420,7 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <Newsletter source="Home page" />
+          <div className="self-start"><Newsletter source="Home page" /></div>
         </div>
       </section>
 
@@ -459,17 +450,39 @@ export default function HomePage() {
       </section>
 
       {/* Closing lead form */}
-      <section id="audit" className="scroll-mt-20 border-t bg-primary/5">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+      <section id="audit" className="scroll-mt-20 bg-ink text-background">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.25fr]">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Get your free bill audit</h2>
-            <p className="mt-3 text-muted-foreground">
-              Leave your number and we&rsquo;ll call within one working day. Send the bill on
-              WhatsApp and the audit starts today.
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Send us one bill. We&rsquo;ll show you the money.</h2>
+            <p className="mt-4 text-lg text-background/75">
+              The audit is free. You get every overcharge with its rupee figure and the line of the tariff order behind it.
+              You pay nothing unless we save you money.
             </p>
+            <ol className="mt-8 space-y-0 border-t border-background/20">
+              {[
+                ["WhatsApp a photo or PDF of your latest bill", "the fastest way; a person replies, not a bot"],
+                ["We read it against your state's tariff order", "58 checks, each with a rupee figure"],
+                ["The report comes back on WhatsApp within one working day", "keep it, act on it yourself, or have us fix it"],
+              ].map(([a, b], i) => (
+                <li key={a} className="flex gap-4 border-b border-background/15 py-4">
+                  <span className="font-display text-2xl font-semibold text-meter tabular-nums">{i + 1}</span>
+                  <span><span className="block font-medium">{a}</span><span className="text-sm text-background/65">{b}</span></span>
+                </li>
+              ))}
+            </ol>
+            <a
+              href={whatsappLink(WHATSAPP_BILL_TEXT)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 font-medium text-ink hover:bg-[#25D366]/90"
+            >
+              <MessageCircle className="h-5 w-5" /> WhatsApp your bill now
+            </a>
           </div>
-          <div className="rounded-md border border-ink/15 bg-white p-6">
-            <LeadForm source="Home page" />
+          <div className="rounded-md bg-background p-6 text-foreground sm:p-8">
+            <p className="text-lg font-semibold">Or leave your number</p>
+            <p className="mt-1 text-sm text-muted-foreground">We call within one working day.</p>
+            <div className="mt-5"><LeadForm source="Home page" /></div>
           </div>
         </div>
       </section>

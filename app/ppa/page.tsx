@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { istsTotals } from "@/lib/ists-summary";
 import { Check } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
@@ -91,6 +93,16 @@ export default function PpaPage() {
             <Button size="lg" asChild><Link href="/green-power/buy/?src=ppa">I buy power</Link></Button>
             <Button size="lg" variant="outline" asChild><Link href="/green-power/sell/?src=ppa">I have power to sell</Link></Button>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-ink text-background">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6">
+          <p className="max-w-2xl">
+            <span className="font-display text-2xl font-semibold tabular-nums">{Math.round(istsTotals().mw / 1000)} GW</span>{" "}
+            <span className="text-background/75">of renewable and storage plants are waiting for an inter-state grid connection, from {istsTotals().developers} developers. We track every one.</span>
+          </p>
+          <Link href="/data/" className="rounded-md bg-background px-4 py-2 text-sm font-medium text-ink hover:bg-background/90">See who is building, by state</Link>
         </div>
       </section>
 
