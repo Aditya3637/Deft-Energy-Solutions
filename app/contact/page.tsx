@@ -39,7 +39,7 @@ export default function ContactPage() {
             </li>
           </ul>
         </div>
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-md border border-ink/15 bg-white p-6">
           <LeadForm source="Contact page" />
         </div>
       </section>

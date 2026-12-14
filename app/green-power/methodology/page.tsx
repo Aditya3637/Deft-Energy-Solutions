@@ -13,7 +13,6 @@ export default function MethodologyPage() {
   return (
     <PublicShell>
       <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-medium text-primary">Green power</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">How we build these pages</h1>
         <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
           <section>

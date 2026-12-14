@@ -19,7 +19,7 @@ export function Newsletter({ source }: { source: string }) {
   }
 
   return (
-    <div className="rounded-xl border bg-card p-6">
+    <div className="rounded-md border border-ink/15 bg-white p-6">
       <h2 className="text-lg font-semibold">The Power Cost Brief</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         One email a month: tariff orders, open access rules and policy changes that move your power

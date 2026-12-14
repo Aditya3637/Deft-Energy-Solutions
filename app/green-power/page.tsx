@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Database, Download, FileSearch, Handshake, LineChart, ScrollText, Zap } from "lucide-react";
+import { Database, Download, FileSearch, Handshake, LineChart, ScrollText, Zap } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
 import { PlatformStats } from "@/components/marketing/platform-stats";
@@ -29,24 +29,25 @@ export default function GreenPowerHub() {
   return (
     <PublicShell>
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-medium text-primary">Green power</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Data and deals, for both sides of the market</h1>
         <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
           Businesses use these tools to see what they should pay and what green power would cost at their gate. Generators use
           them to see where demand is. Every figure comes from a regulator or ministry document, with its date.
         </p>
         <div className="mt-10"><PlatformStats /></div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
-            <Link key={t.href} href={t.href} className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary">
-              <t.icon className="h-5 w-5 text-primary" />
-              <div className="mt-3 font-semibold">{t.title}</div>
-              <p className="mt-1 text-sm text-muted-foreground">{t.body}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
-            </Link>
+            <li key={t.href} className="border-t-2 border-ink">
+              <Link href={t.href} className="group block py-5">
+                <span className="flex items-center gap-2 font-display text-xl font-semibold decoration-primary/50 underline-offset-4 group-hover:underline">
+                  <t.icon className="h-5 w-5 text-primary" /> {t.title}
+                </span>
+                <span className="mt-1 block text-sm text-muted-foreground">{t.body}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-        <div className="mt-10 rounded-xl border bg-card p-6">
+        </ul>
+        <div className="mt-10 rounded-md border border-ink/15 bg-white p-6">
           <h2 className="font-semibold">Open data</h2>
           <p className="mt-1 text-sm text-muted-foreground">Free to use, including in articles and reports. Please credit Deft Power Solutions and keep the date.</p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">

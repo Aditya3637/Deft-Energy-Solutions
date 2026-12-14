@@ -37,7 +37,7 @@ import { ENGAGEMENT, FAQ } from "@/lib/offers";
 import { GUIDES } from "@/lib/guides";
 import { UPDATES } from "@/lib/updates";
 import { Newsletter } from "@/components/marketing/newsletter";
-import { DealFlow } from "@/components/marketing/deal-flow";
+import { AnnotatedBill } from "@/components/marketing/annotated-bill";
 import { PlatformStats } from "@/components/marketing/platform-stats";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
@@ -103,125 +103,35 @@ const categories = [
 export default function HomePage() {
   return (
     <PublicShell>
-      {/* Hero: two sides of the market */}
-      <section className="relative overflow-hidden border-b">
-        <div aria-hidden className="hero-grid absolute inset-0" />
-        <div aria-hidden className="absolute -top-40 right-0 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-            <div>
-              <Badge variant="secondary" className="mb-5">
-                For businesses that buy power, and generators that sell it
-              </Badge>
-              <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-                Cheaper power for Indian business, from your bill to a signed PPA.
-              </h1>
-              <p className="mt-5 text-lg text-muted-foreground sm:text-xl">
-                We fix what you pay the DISCOM, then model, negotiate and carry through open access, group captive
-                and solar, wind or hybrid PPAs. Generators come to us for business buyers whose bills we&rsquo;ve already read.
-                We sell no power ourselves, so the numbers stay honest.
-              </p>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                <Link href="/green-power/buy/" className="group rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-primary">I buy power</div>
-                  <div className="mt-1 font-semibold">Cut my bill or plan a PPA</div>
-                  <div className="mt-1 text-sm text-muted-foreground">Free bill audit, then a landed-cost comparison of every structure.</div>
-                  <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">Start with my bill <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></div>
-                </Link>
-                <Link href="/green-power/sell/" className="group rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-primary">I have power to sell</div>
-                  <div className="mt-1 font-semibold">Find business buyers</div>
-                  <div className="mt-1 text-sm text-muted-foreground">Solar, wind, hybrid or storage capacity that isn&rsquo;t fully contracted.</div>
-                  <div className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary">Tell us about the plant <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></div>
-                </Link>
-              </div>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                {["We don't sell power", "Buyers pay only from savings", "Every fee disclosed"].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-primary" /> {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Reveal>
-              <DealFlow />
-            </Reveal>
-          </div>
-          <div className="mt-12">
-            <PlatformStats />
-          </div>
-        </div>
-      </section>
-
-      {/* Start with the bill: the audit is still the front door for buyers */}
-      <section className="border-b">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {/* Hero: the bill, read the way we read it */}
+      <section className="relative overflow-hidden border-b border-ink/10">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <p className="text-sm font-medium text-primary">For buyers · step one</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Every deal starts with your bill</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Before anyone quotes you a PPA, we find what you are overpaying the DISCOM today: contract demand, power
-              factor, tariff category, time-of-day and billing errors. That fix often pays for itself, and it gives the
-              baseline every green power offer is measured against.
+            <h1 className="text-[2.75rem] font-semibold sm:text-6xl lg:text-[3.9rem]">
+              Your independent electricity manager.
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
+              We read your electricity bill line by line, fix what you&rsquo;re overpaying, then get you cheaper power,
+              all the way to a signed PPA. We don&rsquo;t sell power, so our only interest is your saving.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild><a href="#audit">Get a free bill audit <ArrowRight className="h-4 w-4" /></a></Button>
-              <Button variant="outline" asChild>
-                <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" /> WhatsApp your bill</a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <a href="#audit">Get a free bill audit</a>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" /> WhatsApp your bill
+                </a>
               </Button>
             </div>
-          </div>
-          <Reveal>
-            <AuditPreview />
-            <p className="mt-4 text-center text-sm text-muted-foreground">
-              This is what you receive.{" "}
-              <Link href="/analyze" className="font-medium text-primary hover:underline">Open the full sample report</Link>
+            <p className="mt-6 text-sm text-muted-foreground">
+              You pay only from what we save. Generating solar or wind power?{" "}
+              <Link href="/green-power/sell/" className="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+                We find business buyers for it.
+              </Link>
             </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Both sides of a power deal */}
-      <section id="deals" className="scroll-mt-16 border-b bg-muted/30">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-medium text-primary">PPA deals</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">We work both sides of the deal, in the open</h2>
-          <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-            A power purchase agreement only works if the buyer saves money and the generator gets a buyer it can bank on.
-            We prepare both sides, so the deal closes faster and the numbers hold after the switch.
-          </p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border bg-card p-6">
-              <h3 className="font-semibold">For businesses buying power</h3>
-              <ul className="mt-4 space-y-2 text-sm">
-                {[
-                  "Landed cost of every option at your gate: open access, group captive, third-party PPA, rooftop, exchange",
-                  "Shortlist of plants that can actually reach you, with their grid connection and start date",
-                  "Term sheet review: tenure, tariff and escalation, change in law, curtailment, payment security, exit",
-                  "Open access and captive paperwork with your DISCOM and the state nodal agency",
-                  "Every bill checked after the switch, so the saving you were promised is the saving you get",
-                ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</li>)}
-              </ul>
-              <Link href="/green-power/buy/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Check your tariff and send your bill <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-            <div className="rounded-xl border bg-card p-6">
-              <h3 className="font-semibold">For developers and plant owners</h3>
-              <ul className="mt-4 space-y-2 text-sm">
-                {[
-                  "Business buyers whose bills, load and tariff we have already read",
-                  "A landed-cost case for each buyer, built on the regulator's own charges",
-                  "Group captive structuring: the 26% ownership and 51% consumption tests, buyer by buyer",
-                  "Help with the buyer's open access application and approvals",
-                  "Your project details stay private: nothing is published without your consent",
-                ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</li>)}
-              </ul>
-              <Link href="/green-power/sell/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Tell us about your plant <ArrowRight className="h-4 w-4" /></Link>
-            </div>
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link href="/ppa/" className="font-medium text-primary hover:underline">How a PPA deal works, step by step →</Link>
-            <Link href="/green-power/supply-tracker/" className="font-medium text-primary hover:underline">Green power supply tracker →</Link>
-          </div>
+          <AnnotatedBill />
         </div>
       </section>
 
@@ -250,7 +160,6 @@ export default function HomePage() {
       {/* Capability: the three ways we cut cost */}
       <section id="services" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="max-w-3xl">
-          <div className="text-xs font-medium uppercase tracking-wide text-primary">What an electricity manager does</div>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Three ways we cut your power cost</h2>
           <p className="mt-3 text-lg text-muted-foreground">
             Inside your bill, outside your plant, and across your operations. Our audit engine runs{" "}
@@ -265,11 +174,11 @@ export default function HomePage() {
 
       {/* IT/ITeS and GCC: state benefits on electricity */}
       <section id="gcc" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
-        <div className="overflow-hidden rounded-2xl border bg-foreground text-background">
+        <div className="overflow-hidden rounded-md border border-ink/15 bg-foreground text-background">
           <Figure name="gurugramNight" dark className="h-40 sm:h-56" imgClassName="opacity-80" sizes="(min-width: 1152px) 1152px, 100vw" />
           <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <div>
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-primary">
+              <div className="flex items-center gap-2 text-xs font-medium text-primary">
                 <Landmark className="h-4 w-4" /> IT/ITeS offices and GCCs
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -292,8 +201,8 @@ export default function HomePage() {
             </div>
             <ul className="grid gap-4 sm:grid-cols-2">
               {GCC_BENEFITS.map((b) => (
-                <li key={b.title} className="rounded-xl border border-background/15 bg-background/5 p-4">
-                  <div className="text-xs font-medium uppercase tracking-wide text-background/60">{b.state}</div>
+                <li key={b.title} className="rounded-md border border-ink/15 border-background/15 bg-background/5 p-4">
+                  <div className="text-xs font-medium text-background/60">{b.state}</div>
                   <div className="mt-1 font-semibold">{b.title}</div>
                   <p className="mt-1 text-sm text-background/70">{b.body}</p>
                 </li>
@@ -304,26 +213,21 @@ export default function HomePage() {
       </section>
 
       {/* How an engagement works: curated per site */}
-      <section id="how" className="scroll-mt-16 border-y bg-muted/30">
+      <section id="how" className="scroll-mt-16 border-y border-ink/10 bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Every engagement is built for your site</h2>
+          <h2 className="text-3xl font-semibold sm:text-4xl">Every engagement is built for your site</h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">
             No two plants have the same load, tariff or DISCOM, so there&rsquo;s no package to pick. We
             start from your bill and scope the plan around it.
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ENGAGEMENT.map((step, i) => (
-              <Reveal key={step.title} delay={i * 80}>
-                <div className="h-full rounded-xl border bg-card p-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                    {i + 1}
-                  </div>
-                  <h3 className="mt-4 font-semibold">{step.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
-                </div>
-              </Reveal>
+          <dl className="mt-10 grid gap-x-10 gap-y-8 border-t border-ink/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {ENGAGEMENT.map((step) => (
+              <div key={step.title}>
+                <dt className="font-display text-xl font-semibold">{step.title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -345,6 +249,50 @@ export default function HomePage() {
         </Reveal>
       </section>
 
+      {/* Both sides of a power deal */}
+      <section id="deals" className="scroll-mt-16 bg-ink text-background">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">When cheaper power means a new contract, we run the deal</h2>
+          <p className="mt-3 max-w-3xl text-lg text-background/70">
+            A power purchase agreement only works if the buyer saves money and the generator gets a buyer it can bank on.
+            We prepare both sides, so the deal closes faster and the numbers hold after the switch.
+          </p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="border-t border-background/20 pt-6">
+              <h3 className="font-semibold">For businesses buying power</h3>
+              <ul className="mt-4 space-y-2 text-sm">
+                {[
+                  "Landed cost of every option at your gate: open access, group captive, third-party PPA, rooftop, exchange",
+                  "Shortlist of plants that can actually reach you, with their grid connection and start date",
+                  "Term sheet review: tenure, tariff and escalation, change in law, curtailment, payment security, exit",
+                  "Open access and captive paperwork with your DISCOM and the state nodal agency",
+                  "Every bill checked after the switch, so the saving you were promised is the saving you get",
+                ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(152_45%_62%)]" />{t}</li>)}
+              </ul>
+              <Link href="/green-power/buy/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[hsl(152_45%_62%)] hover:underline">Check your tariff and send your bill</Link>
+            </div>
+            <div className="border-t border-background/20 pt-6">
+              <h3 className="font-semibold">For developers and plant owners</h3>
+              <ul className="mt-4 space-y-2 text-sm">
+                {[
+                  "Business buyers whose bills, load and tariff we have already read",
+                  "A landed-cost case for each buyer, built on the regulator's own charges",
+                  "Group captive structuring: the 26% ownership and 51% consumption tests, buyer by buyer",
+                  "Help with the buyer's open access application and approvals",
+                  "Your project details stay private: nothing is published without your consent",
+                ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(152_45%_62%)]" />{t}</li>)}
+              </ul>
+              <Link href="/green-power/sell/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[hsl(152_45%_62%)] hover:underline">Tell us about your plant</Link>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href="/ppa/" className="font-medium text-[hsl(152_45%_62%)] hover:underline">How a PPA deal works, step by step</Link>
+            <Link href="/green-power/supply-tracker/" className="font-medium text-[hsl(152_45%_62%)] hover:underline">Green power supply tracker</Link>
+          </div>
+          <div className="mt-14 border-t border-background/20 pt-8"><PlatformStats tone="dark" /></div>
+        </div>
+      </section>
+
       {/* Why us vs traders / developers */}
       <section id="why" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Why an independent electricity manager</h2>
@@ -358,7 +306,7 @@ export default function HomePage() {
         {/* Phone: one card per row, all three answers visible */}
         <div className="mt-8 space-y-3 sm:hidden">
           {compare.map((r) => (
-            <div key={r.row} className="rounded-xl border p-4">
+            <div key={r.row} className="rounded-md border border-ink/15 p-4">
               <div className="font-medium">{r.row}</div>
               <dl className="mt-2 space-y-1 text-sm">
                 {[
@@ -383,7 +331,7 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 hidden overflow-x-auto rounded-xl border sm:block">
+        <div className="mt-8 hidden overflow-x-auto rounded-md border border-ink/15 sm:block">
           <table className="w-full min-w-[560px] text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>
@@ -471,7 +419,7 @@ export default function HomePage() {
                 All guides <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Latest from the Power Cost Tracker</h3>
+            <h3 className="mt-10 text-sm font-semibold text-muted-foreground">Latest from the Power Cost Tracker</h3>
             <ul className="mt-3 space-y-3">
               {UPDATES.slice(0, 3).map((u) => (
                 <li key={u.id} className="text-sm">
@@ -498,7 +446,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section id="faq" className="scroll-mt-16 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight">Questions</h2>
-        <div className="mt-6 divide-y rounded-xl border">
+        <div className="mt-6 divide-y rounded-md border border-ink/15">
           {FAQ.map((f) => (
             <details key={f.q} className="group p-4">
               <summary className="cursor-pointer list-none font-medium marker:hidden">
@@ -520,7 +468,7 @@ export default function HomePage() {
               WhatsApp and the audit starts today.
             </p>
           </div>
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-md border border-ink/15 bg-white p-6">
             <LeadForm source="Home page" />
           </div>
         </div>

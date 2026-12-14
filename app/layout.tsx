@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-brand", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-brand", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand", display: "swap" });
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { ToastProvider } from "@/components/ui/toast";
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
     other: { "msvalidate.01": "406DC0C2508727F142C66BA34D28AB7A" },
   },
   title: {
-    default: "Deft Power Solutions · Cheaper power for Indian business, from your bill to a signed PPA",
+    default: "Deft Power Solutions · Your independent electricity manager",
     template: "%s · Deft Power Solutions",
   },
   description:
@@ -76,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+    <html lang="en" className={`${plex.variable} ${bricolage.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body className="font-sans">
         <a
           href="#main-content"

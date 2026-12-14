@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,6 @@ export default function PpaPage() {
     <PublicShell>
       <section className="border-b bg-muted/30">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-medium text-primary">PPA deals</p>
           <h1 className="mt-2 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">From your bill to a signed power purchase agreement</h1>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
             In India the structure of a green power deal decides the saving more than the power price does. We model every
@@ -89,7 +88,7 @@ export default function PpaPage() {
             with buyers and generators, and we sell no power ourselves.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" asChild><Link href="/green-power/buy/?src=ppa">I buy power <ArrowRight className="h-4 w-4" /></Link></Button>
+            <Button size="lg" asChild><Link href="/green-power/buy/?src=ppa">I buy power</Link></Button>
             <Button size="lg" variant="outline" asChild><Link href="/green-power/sell/?src=ppa">I have power to sell</Link></Button>
           </div>
         </div>
@@ -97,7 +96,7 @@ export default function PpaPage() {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Five ways to buy green power</h2>
-        <div className="mt-6 overflow-x-auto rounded-xl border">
+        <div className="mt-6 overflow-x-auto rounded-md border border-ink/15">
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>{["Structure", "What it is", "Charges", "Fits"].map((h) => <th key={h} className="px-4 py-2 font-medium">{h}</th>)}</tr>
@@ -151,13 +150,13 @@ export default function PpaPage() {
             {TERMS.map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</li>)}
           </ul>
         </div>
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-md border border-ink/15 bg-white p-6">
           <h2 className="font-semibold">How we are paid</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             We are independent: we don&rsquo;t own plants or sell units. Traders and developers sign directly with you.
             Any fee they pay us is shown in your proposal. For bill fixes, you pay only from verified savings.
           </p>
-          <Link href="/pricing" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">How we charge →</Link>
+          <Link href="/pricing" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">How we charge</Link>
           <h2 className="mt-6 font-semibold">Where we work</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Business buyers in Haryana, Delhi NCR, Maharashtra and Uttar Pradesh, where we track every tariff row; generators anywhere

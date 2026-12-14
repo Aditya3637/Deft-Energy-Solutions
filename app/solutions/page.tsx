@@ -197,27 +197,24 @@ export default function SolutionsPage() {
         <div className="mt-12 space-y-14">
           {GROUPS.map((g, gi) => (
             <div key={g.title} id={g.id} className="scroll-mt-20">
-              <div className="text-xs font-medium uppercase tracking-wide text-primary">Step {gi + 1}</div>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{g.title}</h2>
+              <div className="font-display text-sm font-semibold text-primary">Step {gi + 1}</div>
+              <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">{g.title}</h2>
               <p className="mt-1 text-muted-foreground">{g.intro}</p>
-              {GROUP_PHOTOS[g.id] && <Figure name={GROUP_PHOTOS[g.id]} className="mt-5 aspect-[3/1] rounded-xl sm:aspect-[4/1]" sizes="(min-width: 1152px) 1152px, 100vw" />}
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {GROUP_PHOTOS[g.id] && <Figure name={GROUP_PHOTOS[g.id]} className="mt-6 aspect-[3/1] rounded-sm sm:aspect-[5/1]" sizes="(min-width: 1152px) 1152px, 100vw" />}
+              <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((s) => {
                   const Icon = s.icon;
                   return (
-                    <div key={s.name} className="flex flex-col rounded-xl border bg-card p-5">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <h3 className="mt-4 font-semibold">{s.name}</h3>
+                    <div key={s.name} className="flex flex-col border-t-2 border-ink pt-4">
+                      <h3 className="flex items-center gap-2 text-xl font-semibold"><Icon className="h-5 w-5 text-primary" />{s.name}</h3>
                       <p className="mt-1 text-sm text-muted-foreground">{s.what}</p>
                       <dl className="mt-4 space-y-2 border-t pt-4 text-sm">
                         <div>
-                          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Fits</dt>
+                          <dt className="text-xs font-medium text-muted-foreground">Fits</dt>
                           <dd>{s.fits}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Watch out for</dt>
+                          <dt className="text-xs font-medium text-muted-foreground">Watch out for</dt>
                           <dd>{s.watch}</dd>
                         </div>
                       </dl>
@@ -226,7 +223,7 @@ export default function SolutionsPage() {
                 })}
               </div>
               {g.id === "cheaper-power" && (
-                <div className="mt-6 rounded-xl border bg-muted/40 p-6">
+                <div className="mt-6 rounded-md border border-ink/15 bg-muted/40 p-6">
                   <h3 className="font-semibold">How we buy power for clients</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
                     When open access beats your DISCOM tariff, we run a competitive quote. We invite several licensed
@@ -241,7 +238,7 @@ export default function SolutionsPage() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col items-start gap-4 rounded-xl border border-primary/30 bg-primary/5 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col items-start gap-4 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold">Not sure which mix fits?</h2>
             <p className="text-sm text-muted-foreground">

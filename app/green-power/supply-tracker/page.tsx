@@ -39,7 +39,6 @@ export default function SupplyTrackerPage() {
     <PublicShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-medium text-primary">Green power</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Green power supply tracker</h1>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           Where India&rsquo;s renewable plants are, state by state. Every figure is from a government source, with its date.
@@ -54,7 +53,7 @@ export default function SupplyTrackerPage() {
             ["of which ground-mounted", INDIA_TOTAL.ground],
             ["Wind", INDIA_TOTAL.wind],
           ].map(([l, v]) => (
-            <div key={l as string} className="rounded-xl border bg-card p-4">
+            <div key={l as string} className="rounded-md border border-ink/15 bg-white p-4">
               <div className="text-xs text-muted-foreground">{l}</div>
               <div className="mt-1 text-2xl font-semibold tabular-nums">{gw(v as number)} GW</div>
             </div>
@@ -63,7 +62,7 @@ export default function SupplyTrackerPage() {
         <p className="mt-2 text-xs text-muted-foreground">India, as on {fmt(CAPACITY_AS_ON)}. Includes large hydro in the total. Source: <a href={CAPACITY_SOURCE.url} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">{CAPACITY_SOURCE.label}</a>.</p>
 
         {NATIONAL_FACTS.map((f) => (
-          <div key={f.label} className="mt-8 rounded-xl border bg-card p-6">
+          <div key={f.label} className="mt-8 rounded-md border border-ink/15 bg-white p-6">
             <div className="text-sm text-muted-foreground">{f.label}</div>
             <div className="mt-1 text-2xl font-semibold">{f.value} <span className="text-sm font-normal text-muted-foreground">as on {fmt(f.asOn)}</span></div>
             <p className="mt-2 text-sm text-muted-foreground">{f.note}</p>
@@ -72,7 +71,7 @@ export default function SupplyTrackerPage() {
         ))}
 
         <h2 className="mt-12 text-xl font-semibold">Installed capacity by state (MW)</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border">
+        <div className="mt-4 overflow-x-auto rounded-md border border-ink/15">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>
@@ -100,21 +99,21 @@ export default function SupplyTrackerPage() {
         </p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-md border border-ink/15 bg-white p-6">
             <h2 className="font-semibold">Download and cite</h2>
             <Link href={CSV} prefetch={false} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
               <Download className="h-4 w-4" /> Renewable capacity by state (CSV)
             </Link>
-            <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">Cite this</p>
+            <p className="mt-3 text-xs font-medium text-muted-foreground">Cite this</p>
             <p className="mt-1 select-all rounded-md bg-muted px-3 py-2 font-mono text-xs leading-relaxed">{cite}</p>
             <p className="mt-3 text-xs text-muted-foreground">Free to use with credit. <Link href="/green-power/methodology/" className="text-primary hover:underline">How we build this</Link>.</p>
           </div>
-          <div className="rounded-xl border bg-card p-6">
+          <div className="rounded-md border border-ink/15 bg-white p-6">
             <h2 className="font-semibold">Buying power for a business?</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Capacity on a map doesn&rsquo;t tell you what it costs at your gate. That depends on your tariff, your voltage and the deal structure.
             </p>
-            <Link href="/green-power/buy/?src=gp-tracker" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">Check your tariff and send your bill →</Link>
+            <Link href="/green-power/buy/?src=gp-tracker" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">Check your tariff and send your bill</Link>
           </div>
         </div>
       </section>

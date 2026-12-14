@@ -53,7 +53,7 @@ export function Qualifier() {
   const result = conn && band ? verdict(conn, band) : null;
 
   return (
-    <div className="grid gap-6 rounded-xl border bg-card p-6 lg:grid-cols-[1fr_1.2fr]">
+    <div className="grid gap-6 rounded-md border border-ink/15 bg-white p-6 lg:grid-cols-[1fr_1.2fr]">
       <div className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="q-conn">Connection type</Label>
@@ -77,7 +77,7 @@ export function Qualifier() {
       <div className="flex flex-col justify-center rounded-lg bg-muted/40 p-5">
         {result ? (
           <>
-            <div className="text-xs font-medium uppercase tracking-wide text-primary">What fits you</div>
+            <div className="text-xs font-medium text-primary">What fits you</div>
             <h3 className="mt-1 text-lg font-semibold">{result.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{result.body}</p>
             <div className="mt-4">

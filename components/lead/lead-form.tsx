@@ -66,14 +66,14 @@ export function LeadForm({
 
   if (status === "sent" && sentText) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 p-6 font-semibold">
+      <div className="flex items-center gap-2 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6 font-semibold">
         <CheckCircle2 className="h-5 w-5 text-primary" /> {sentText}
       </div>
     );
   }
   if (status === "sent") {
     return (
-      <div className="space-y-4 rounded-xl border border-primary/30 bg-primary/5 p-6">
+      <div className="space-y-4 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6">
         <div className="flex items-center gap-2 font-semibold">
           <CheckCircle2 className="h-5 w-5 text-primary" /> Got it. We&rsquo;ll call you within one working day.
         </div>

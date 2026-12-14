@@ -19,7 +19,7 @@ export function AuditPreview() {
   return (
     <div className="relative">
       <div aria-hidden className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/20 via-primary/5 to-transparent blur-2xl" />
-      <div className="relative rounded-2xl border bg-card shadow-xl">
+      <div className="relative rounded-md border border-ink/15 bg-white shadow-xl">
         <div className="flex items-center justify-between border-b px-5 py-3">
           <div className="flex items-center gap-2 text-sm font-medium">
             <FileText className="h-4 w-4 text-primary" /> Bill audit

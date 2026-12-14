@@ -41,7 +41,7 @@ export function BillEstimator() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
-      <div className="space-y-4 rounded-xl border bg-card p-6">
+      <div className="space-y-4 rounded-md border border-ink/15 bg-white p-6">
         <h2 className="font-semibold">1. What the tariff says you should pay</h2>
         <div className="space-y-1.5">
           <Label htmlFor="be-state">State</Label>
@@ -78,7 +78,7 @@ export function BillEstimator() {
           If your bill is well above this, something on it is worth checking. For green power, we work out your open-access cost from your bill.
         </p>
       </div>
-      <div className="rounded-xl border bg-card p-6">
+      <div className="rounded-md border border-ink/15 bg-white p-6">
         <h2 className="font-semibold">2. Send your bill for a free audit</h2>
         <p className="mt-1 mb-4 text-sm text-muted-foreground">
           We read it line by line, then show what you could pay through open access or group captive, with every charge.

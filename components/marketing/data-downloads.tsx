@@ -32,7 +32,7 @@ export function DataDownloads({ only }: { only?: "tracker" | "tariffs" }) {
   ].filter((s) => !only || s.key === only);
 
   return (
-    <div className="rounded-xl border bg-card p-6">
+    <div className="rounded-md border border-ink/15 bg-white p-6">
       <h2 className="font-semibold">Download the data</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Free to use, including in articles and reports. Please credit Deft Power Solutions and keep the checked date.
@@ -44,7 +44,7 @@ export function DataDownloads({ only }: { only?: "tracker" | "tariffs" }) {
               <Download className="h-4 w-4" /> {s.name} (CSV)
             </Link>
             <p className="mt-1 text-xs text-muted-foreground">{s.what}</p>
-            <p className="mt-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Cite this</p>
+            <p className="mt-2 text-xs font-medium text-muted-foreground">Cite this</p>
             <p className="mt-1 select-all rounded-md bg-muted px-3 py-2 font-mono text-xs leading-relaxed">{s.cite}</p>
           </div>
         ))}

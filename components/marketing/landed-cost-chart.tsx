@@ -15,8 +15,8 @@ const MAX = 8;
 
 export function LandedCostChart() {
   return (
-    <div className="rounded-2xl border bg-card p-6 sm:p-8">
-      <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+    <div className="rounded-md border border-ink/15 bg-white p-6 sm:p-8">
+      <div className="text-xs font-medium text-muted-foreground">
         Haryana, 2026-27 · ₹ per unit, before losses and banking
       </div>
       <ul className="mt-5 space-y-4">

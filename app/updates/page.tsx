@@ -48,7 +48,7 @@ export default function UpdatesPage() {
           <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <DataDownloads />
             <Newsletter source="Power Cost Tracker" />
-            <div className="rounded-xl border border-primary/30 bg-primary/5 p-6">
+            <div className="rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6">
               <h2 className="font-semibold">Which of these affect your bill?</h2>
               <p className="mt-1 text-sm text-muted-foreground">Send one bill and we&rsquo;ll tell you, in rupees.</p>
               <Button className="mt-4" asChild>

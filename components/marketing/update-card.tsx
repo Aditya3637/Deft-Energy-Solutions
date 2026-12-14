@@ -11,7 +11,7 @@ function fmt(iso: string) {
 /** One tracker entry: what changed, who it affects, what to do, the source. */
 export function UpdateCard({ u }: { u: Update }) {
   return (
-    <article id={u.id} className="scroll-mt-20 rounded-xl border bg-card p-5">
+    <article id={u.id} className="scroll-mt-20 rounded-md border border-ink/15 bg-white p-5">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <span>{fmt(u.date)}</span>
         <Badge variant="secondary">{u.state}</Badge>
@@ -21,11 +21,11 @@ export function UpdateCard({ u }: { u: Update }) {
       <p className="mt-1 text-sm text-muted-foreground">{u.whatChanged}</p>
       <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Who it affects</dt>
+          <dt className="text-xs font-medium text-muted-foreground">Who it affects</dt>
           <dd>{u.whoItAffects}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">What to do</dt>
+          <dt className="text-xs font-medium text-muted-foreground">What to do</dt>
           <dd>{u.whatToDo}</dd>
         </div>
       </dl>

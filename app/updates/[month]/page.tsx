@@ -36,7 +36,7 @@ export default async function MonthPage({ params }: { params: Promise<{ month: s
             <UpdateCard key={u.id} u={u} />
           ))}
         </div>
-        <div className="mt-10 rounded-xl border border-primary/30 bg-primary/5 p-6">
+        <div className="mt-10 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6">
           <h2 className="font-semibold">Which of these affect your bill?</h2>
           <Button className="mt-4" asChild>
             <Link href={`/contact/?src=updates-${month}`}>

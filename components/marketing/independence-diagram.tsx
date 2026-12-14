@@ -14,7 +14,7 @@ const SOURCES = [
  */
 export function IndependenceDiagram() {
   return (
-    <div className="grid items-center gap-6 rounded-2xl border bg-card p-6 sm:grid-cols-[1fr_auto_1fr] sm:p-8">
+    <div className="grid items-center gap-6 rounded-md border border-ink/15 bg-white p-6 sm:grid-cols-[1fr_auto_1fr] sm:p-8">
       <div className="flex flex-col items-center text-center">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
           <Factory className="h-7 w-7" />

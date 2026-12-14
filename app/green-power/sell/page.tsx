@@ -15,7 +15,6 @@ export default function SellGreenPowerPage() {
     <PublicShell>
       <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-sm font-medium text-primary">Green power</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Have power to sell?</h1>
           <p className="mt-3 text-muted-foreground">
             We work with businesses that want cheaper, cleaner power, mostly HT industrial and commercial sites. If you
@@ -37,13 +36,13 @@ export default function SellGreenPowerPage() {
             <li>Operating, or expected start date</li>
             <li>The deal types you can offer: group captive, third-party open access, other</li>
           </ul>
-          <p className="mt-6 text-sm"><Link href="/ppa/" className="font-medium text-primary hover:underline">How a PPA deal works →</Link></p>
+          <p className="mt-6 text-sm"><Link href="/ppa/" className="font-medium text-primary hover:underline">How a PPA deal works</Link></p>
           <p className="mt-6 text-sm text-muted-foreground">
             We don&rsquo;t publish anything about your project. Businesses sign directly with you. Any fee you pay us is
             agreed in writing first and shown to the buyer in their proposal.
           </p>
         </div>
-        <div className="rounded-xl border bg-card p-6">
+        <div className="rounded-md border border-ink/15 bg-white p-6">
           <LeadForm
             source="gp-sell: Green power, sell page"
             note="Seller enquiry: plant details to follow by phone or email."

@@ -53,7 +53,7 @@ function Block({ b }: { b: GuideBlock }) {
       return <p className="rounded-lg border-l-4 border-primary/40 bg-muted/40 p-4 text-sm text-muted-foreground">{b.text}</p>;
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border">
+        <div className="overflow-x-auto rounded-md border border-ink/15">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-left">
               <tr>
@@ -142,7 +142,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <h2 className="text-xl font-semibold">Quick answers</h2>
             <dl className="space-y-4">
               {g.faq.map((f) => (
-                <div key={f.q} className="rounded-xl border p-4">
+                <div key={f.q} className="rounded-md border border-ink/15 p-4">
                   <dt className="font-medium">{f.q}</dt>
                   <dd className="mt-1 text-muted-foreground">{f.a}</dd>
                 </div>
@@ -161,7 +161,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         ) : null}
 
-        <div className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-6">
+        <div className="mt-12 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6">
           <h2 className="text-lg font-semibold">What does this mean for your bill?</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Send us one bill. We work out, in rupees, which of these rules you can use.
@@ -174,7 +174,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </div>
 
         <section className="mt-12">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Sources</h2>
+          <h2 className="text-sm font-semibold text-muted-foreground">Sources</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             {g.sources.map((s) => (
               <li key={s.url}>
