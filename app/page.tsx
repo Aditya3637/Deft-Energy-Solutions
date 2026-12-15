@@ -13,6 +13,7 @@ import { fullDiagnose } from "@/lib/diagnosis";
 import { FAQ } from "@/lib/offers";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 import { billfetch } from "@/lib/api/billfetch";
+import { AUDIENCES, Audience, type Who } from "@/components/site/kit";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -94,10 +95,43 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Path picker: which sections are for you */}
+      <section aria-labelledby="paths" className="border-b border-ink/10 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+          <h2 id="paths" className="text-2xl font-medium sm:text-3xl">Which of these are you?</h2>
+          <p className="mt-2 text-muted-foreground">Every section on this site is tagged with who it is for. Start with yours.</p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {([
+              ["owners", "#sample", "See what an audit is worth", ["The money, in rupees", "How fees work", "Why we are independent"]],
+              ["managers", "#leaks", "See how we read the bill", ["Where bills leak, with the tariff clause", "A full sample audit", "What data we need"]],
+              ["developers", "#generators", "Find business buyers", ["Who is building what, by state", "Send your plant details", "Check our plant lists"]],
+            ] as [Who, string, string, string[]][]).map(([w, href, cta, pts]) => {
+              const a = AUDIENCES[w];
+              return (
+                <li key={w}>
+                  <a href={href} className="group flex h-full flex-col rounded-md border border-ink/15 bg-background p-6 transition-colors hover:border-ink/40 hover:bg-white">
+                    <span className="flex items-center gap-3">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"><a.icon className="h-5 w-5" aria-hidden /></span>
+                      <span className="font-display text-xl font-medium">{a.short}</span>
+                    </span>
+                    <span className="mt-4 text-sm leading-relaxed text-muted-foreground">{a.lead}</span>
+                    <ul className="mt-4 flex-1 space-y-1.5 text-sm">
+                      {pts.map((t) => <li key={t} className="flex gap-2"><span aria-hidden className={"mt-1.5 h-2 w-2 shrink-0 rounded-full " + a.dot} />{t}</li>)}
+                    </ul>
+                    <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">{cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* 2. Where bills leak: interactive, navy */}
       <section id="leaks" className="blueprint scroll-mt-16 bg-ink text-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="max-w-2xl">
+            <Audience who="managers" dark className="mb-5" />
             <h2 className="text-4xl font-medium sm:text-5xl">Four places a business power bill leaks money.</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
               None of them shows up as a line called &ldquo;overcharge&rdquo;. Pick one to see how it works, with the real rates behind it.
@@ -145,6 +179,7 @@ export default async function HomePage() {
       <section id="faq" className="scroll-mt-16 bg-background">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
           <div>
+            <Audience who={["owners", "managers", "developers"]} className="mb-5" />
             <h2 className="text-4xl font-medium sm:text-5xl">Questions we get asked.</h2>
             <p className="mt-5 max-w-xs text-muted-foreground">
               Anything else, ask on{" "}
@@ -169,6 +204,7 @@ export default async function HomePage() {
       <section id="audit" className="scroll-mt-20 bg-ink text-white">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div>
+            <Audience who={["owners", "managers"]} dark className="mb-5" />
             <h2 className="text-4xl font-medium sm:text-5xl">Send us one bill. We&rsquo;ll show you the money.</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
               The audit is free and the report comes back on WhatsApp within one working day. You pay nothing unless we save you money.

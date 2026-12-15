@@ -102,7 +102,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which states do you work in?",
-    a: "We audit bills from any Indian DISCOM. For open access and solar deals we currently focus on North India: Haryana, Delhi NCR, Uttar Pradesh, Rajasthan and Punjab.",
+    a: "We work across India: bill audits for any DISCOM, and open access and solar deals in any state. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read the tariff order for any other state when your bill arrives.",
   },
   {
     q: "What happens to my bill and data?",

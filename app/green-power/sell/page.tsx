@@ -3,6 +3,8 @@ import { Check } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
 import { LeadForm } from "@/components/lead/lead-form";
+import { Figure } from "@/components/marketing/figure";
+import { Audience, PageHero, btn } from "@/components/site/kit";
 
 export const metadata = {
   alternates: { canonical: "/green-power/sell/" },
@@ -13,14 +15,20 @@ export const metadata = {
 export default function SellGreenPowerPage() {
   return (
     <PublicShell>
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+      <PageHero
+        who="developers"
+        title="Have power to sell? We bring the business buyers."
+        intro="We work with businesses that want cheaper, cleaner power, mostly HT industrial and commercial sites. If you develop or own solar, wind, hybrid or storage capacity that isn't fully contracted, tell us the basics."
+        actions={<>
+          <a href="#plant" className={btn.light}>Send plant details</a>
+          <Link href="/data/" className={btn.ghostDark}>Check our plant lists</Link>
+        </>}
+        visual={<Figure name="wind" dark className="duotone duotone-soft aspect-[4/3] rounded-md" sizes="(min-width: 1024px) 45vw, 100vw" />}
+      />
+      <section id="plant" className="mx-auto grid w-full max-w-6xl scroll-mt-16 gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Have power to sell?</h1>
-          <p className="mt-3 text-muted-foreground">
-            We work with businesses that want cheaper, cleaner power, mostly HT industrial and commercial sites. If you
-            develop or own solar, wind, hybrid or storage capacity that isn&rsquo;t fully contracted, tell us the basics.
-          </p>
-          <h2 className="mt-8 font-semibold">What you get</h2>
+          <Audience who="developers" className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">What you get.</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {[
               "Business buyers whose bills, load and tariff we have already read",
@@ -43,7 +51,8 @@ export default function SellGreenPowerPage() {
             agreed in writing first and shown to the buyer in their proposal.
           </p>
         </div>
-        <div className="rounded-md border border-ink/15 bg-white p-6">
+        <div className="self-start rounded-md border border-ink/15 bg-white p-6 shadow-[0_30px_60px_-40px_hsl(var(--ink)/0.5)] sm:p-8">
+          <p className="mb-5 font-display text-2xl font-medium">Your plant, in two minutes</p>
           <LeadForm
             source="gp-sell: Green power, sell page"
             note="Seller enquiry"

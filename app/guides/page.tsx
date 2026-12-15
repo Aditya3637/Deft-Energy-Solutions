@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Audience, Band, PageHero, type Who } from "@/components/site/kit";
+import { ClosingCta } from "@/components/site/closing-cta";
 import { Figure } from "@/components/marketing/figure";
 import { Newsletter } from "@/components/marketing/newsletter";
-import { Badge } from "@/components/ui/badge";
 import { GUIDES } from "@/lib/guides";
 
 export const metadata = {
@@ -14,40 +15,49 @@ export const metadata = {
     "Plain-English guides to open access, ISTS charges, group captive, tariff categories and state power policies for Indian businesses.",
 };
 
+const TOPIC_WHO: Record<string, Who> = { Tariff: "managers", "State guide": "managers", Policy: "owners", "Buying power": "owners" };
+
 export default function GuidesPage() {
+  const [lead, ...rest] = GUIDES;
   return (
     <PublicShell>
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Guides</h1>
-          <p className="mt-3 text-muted-foreground">
-            The rules that decide what your business pays for power, explained without jargon. Each guide
-            lists its sources and the date we last checked them.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-          <ul className="border-b border-ink/15">
-            {GUIDES.map((g) => (
-              <li key={g.slug}>
-                <Link href={`/guides/${g.slug}`} className="group flex gap-5 border-t border-ink/15 py-6">
-                  {g.image && <Figure name={g.image} className="hidden h-24 w-36 shrink-0 rounded-sm sm:block" sizes="128px" hideCredit />}
-                  <div className="min-w-0">
-                  <Badge variant="secondary">{g.topic}</Badge>
-                  <h2 className="mt-2 text-xl font-semibold decoration-primary/50 underline-offset-4 group-hover:underline">{g.title}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{g.summary}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    Read <ArrowRight className="h-4 w-4" />
-                  </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <PageHero
+        who={["managers", "owners"]}
+        title="Know the rules before you sign."
+        intro="The rules that decide what your business pays for power, explained without jargon. Each guide lists its sources and the date we last checked them."
+      />
+      <Band>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div>
+            <Link href={`/guides/${lead.slug}`} className="group block overflow-hidden rounded-md border border-ink/15 bg-white">
+              {lead.image && <Figure name={lead.image} dark className="duotone duotone-soft aspect-[2/1]" sizes="(min-width: 1024px) 60vw, 100vw" hideCredit />}
+              <div className="p-6 sm:p-8">
+                <Audience who={TOPIC_WHO[lead.topic] ?? "owners"} className="mb-3" />
+                <p className="text-sm text-muted-foreground">{lead.topic}</p>
+                <h2 className="mt-1 text-3xl font-medium decoration-primary/40 underline-offset-4 group-hover:underline">{lead.title}</h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{lead.summary}</p>
+              </div>
+            </Link>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {rest.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} className="group flex h-full flex-col rounded-md border border-ink/15 bg-white p-6 transition-colors hover:border-ink/40">
+                    <Audience who={TOPIC_WHO[g.topic] ?? "owners"} className="mb-3" />
+                    <p className="text-xs text-muted-foreground">{g.topic}</p>
+                    <h2 className="mt-1 text-xl font-medium decoration-primary/40 underline-offset-4 group-hover:underline">{g.title}</h2>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{g.summary}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">Read <ArrowRight className="h-4 w-4" /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <Newsletter source="Guides index" />
           </div>
         </div>
-      </section>
+      </Band>
+      <ClosingCta />
     </PublicShell>
   );
 }

@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Audience, type Who } from "@/components/site/kit";
+import { ClosingCta } from "@/components/site/closing-cta";
+
+const TOPIC_WHO: Record<string, Who> = { Tariff: "managers", "State guide": "managers", Policy: "owners", "Buying power": "owners" };
 import { Figure } from "@/components/marketing/figure";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { DataDownloads } from "@/components/marketing/data-downloads";
@@ -116,20 +120,25 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           }),
         }}
       />
-      <article className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
-        <Link href="/guides" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" /> All guides
-        </Link>
-        <Badge variant="secondary" className="mt-6">{g.topic}</Badge>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{g.title}</h1>
-        <p className="mt-3 text-lg text-muted-foreground">{g.summary}</p>
-        <p className="mt-2 text-xs text-muted-foreground">Facts last checked {formatChecked(g.checked)}</p>
-        {g.image && <Figure name={g.image} priority className="mt-8 aspect-[21/9] rounded-xl" sizes="(min-width: 768px) 768px, 100vw" />}
+      <section className="blueprint bg-ink text-white">
+        <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+          <Link href="/guides" className="flex w-fit items-center gap-1 text-sm text-white/60 hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> All guides
+          </Link>
+          <Audience who={TOPIC_WHO[g.topic] ?? "owners"} dark className="mt-8" />
+          <p className="mt-4 text-sm text-white/60">{g.topic}</p>
+          <h1 className="mt-2 text-4xl font-medium leading-[1.1] sm:text-5xl">{g.title}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-white/75">{g.summary}</p>
+          <p className="mt-4 text-xs text-white/55">Facts last checked {formatChecked(g.checked)}</p>
+        </div>
+      </section>
+      <article className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+        {g.image && <Figure name={g.image} priority dark className="duotone duotone-soft aspect-[21/9] rounded-md" sizes="(min-width: 768px) 768px, 100vw" />}
 
-        <div className="mt-10 space-y-10">
+        <div className="mt-12 space-y-12">
           {g.sections.map((s) => (
             <section key={s.heading} className="space-y-4">
-              <h2 className="text-xl font-semibold">{s.heading}</h2>
+              <h2 className="border-b-2 border-ink pb-2 text-2xl font-medium sm:text-3xl">{s.heading}</h2>
               {s.blocks.map((b, i) => (
                 <Block key={i} b={b} />
               ))}
@@ -139,7 +148,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         {g.faq?.length ? (
           <section className="mt-10 space-y-4">
-            <h2 className="text-xl font-semibold">Quick answers</h2>
+            <h2 className="border-b-2 border-ink pb-2 text-2xl font-medium sm:text-3xl">Quick answers</h2>
             <dl className="space-y-4">
               {g.faq.map((f) => (
                 <div key={f.q} className="rounded-md border border-ink/15 p-4">
@@ -213,6 +222,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         )}
       </article>
+      <ClosingCta />
     </PublicShell>
   );
 }

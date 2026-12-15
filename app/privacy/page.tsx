@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <PublicShell>
       <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-        <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
+        <h1 className="text-4xl font-medium sm:text-5xl">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Aligned with India&apos;s Digital Personal Data Protection (DPDP) Act, 2023.
         </p>

@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { AUDIENCES, Audience, PageHero, type Who } from "@/components/site/kit";
 import { LeadForm } from "@/components/lead/lead-form";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
@@ -13,13 +14,35 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <PublicShell>
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+      <PageHero
+        title="Talk to us. A person replies, not a bot."
+        intro="Pick the line that describes you and we'll take it from there."
+      >
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {([
+            ["owners", "Send one bill", "We tell you, in rupees, what you are overpaying. Free.", whatsappLink(WHATSAPP_BILL_TEXT), "WhatsApp your bill"],
+            ["managers", "Send the data", "Bills, meter data and the single-line diagram. We sign your NDA first.", "#what-to-send", "See what we need"],
+            ["developers", "Send your plant", "Technology, MW and grid connection. We match business buyers.", "/green-power/sell/", "Send plant details"],
+          ] as [Who, string, string, string, string][]).map(([w, t, b, href, cta]) => {
+            const a = AUDIENCES[w];
+            return (
+              <li key={w} className="flex flex-col rounded-md border border-white/15 bg-white/[0.06] p-6">
+                <span className="flex items-center gap-2 text-sm text-white/70"><span aria-hidden className={"h-2 w-2 rounded-full " + a.dot} />{a.label}</span>
+                <p className="mt-3 font-display text-2xl font-medium">{t}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{b}</p>
+                <a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-5 inline-flex w-fit rounded-md bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-white/90">{cta}</a>
+              </li>
+            );
+          })}
+        </ul>
+      </PageHero>
+      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Talk to an advisor</h1>
-          <p className="mt-3 text-muted-foreground">
-            Send us one electricity bill. We review it line by line and tell you, in
-            rupees, what you are overpaying and how to stop it. The audit is free; if you want us to
-            fix it, you pay only from the savings.
+          <Audience who={["owners", "managers"]} className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">Send one bill.</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            We review it line by line and tell you, in rupees, what you are overpaying and how to stop it. The audit is
+            free; if you want us to fix it, you pay only from the savings.
           </p>
           <a
             href={whatsappLink(WHATSAPP_BILL_TEXT)}

@@ -1,7 +1,6 @@
-import { ServicesSection, AuditChecksSection, QualifierSection, GccSection, WhyIndependentSection, GuidesSection } from "@/components/marketing/home-sections";
+import { AuditChecksSection, QualifierSection, GccSection, WhyIndependentSection, GuidesSection } from "@/components/marketing/home-sections";
 import Link from "next/link";
 import {
-  ArrowRight,
   BatteryCharging,
   Building2,
   Clock,
@@ -22,7 +21,8 @@ import {
 import { PublicShell } from "@/components/layout/public-shell";
 import { Figure } from "@/components/marketing/figure";
 import type { ImageKey } from "@/lib/images";
-import { Button } from "@/components/ui/button";
+import { Audience, PageHero, btn, type Who } from "@/components/site/kit";
+import { ClosingCta } from "@/components/site/closing-cta";
 
 export const metadata = {
   alternates: { canonical: "/solutions/" },
@@ -183,50 +183,97 @@ const GROUPS: { id: string; title: string; intro: string; items: Solution[] }[] 
   },
 ];
 
+const GROUP_WHO: Record<string, Who | Who[]> = {
+  "fix-the-bill": ["managers", "owners"],
+  "cheaper-power": "owners",
+  "use-less": "managers",
+  "firm-it-up": "owners",
+};
+const LADDER = [
+  { id: "fix-the-bill", label: "Fix the bill", sub: "No capex. Weeks." },
+  { id: "cheaper-power", label: "Buy cheaper power", sub: "New contract. Months." },
+  { id: "use-less", label: "Use less", sub: "Small capex, metered." },
+  { id: "firm-it-up", label: "Firm it up", sub: "Storage or RTC." },
+];
+
+function PaybackLadder() {
+  return (
+    <figure aria-label="The four ways, cheapest money first">
+      <ol className="flex h-64 items-end gap-2 sm:gap-3">
+        {LADDER.map((l, i) => (
+          <li key={l.id} className="flex-1">
+            <a
+              href={`#${l.id}`}
+              className="group flex flex-col justify-end rounded-t-md border border-white/15 bg-white/[0.07] p-3 transition-colors hover:bg-white/[0.14]"
+              style={{ height: `${40 + i * 20}%`, minHeight: "6.5rem" }}
+            >
+              <span className="font-display text-2xl text-meter">{i + 1}</span>
+              <span className="mt-1 text-sm font-medium leading-tight">{l.label}</span>
+              <span className="mt-1 text-xs text-white/55">{l.sub}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="mt-3 text-xs text-white/55">Ordered by payback: the cheapest money comes first. Pick a step to jump to it.</figcaption>
+    </figure>
+  );
+}
+
 export default function SolutionsPage() {
   return (
     <PublicShell>
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Every way to cut your power cost</h1>
-          <p className="mt-3 text-muted-foreground">
-            We don&rsquo;t sell any one of these. We start from your bills and meter data and recommend the
-            mix that gives the lowest landed cost for the hours you actually run.
-          </p>
-        </div>
+      <PageHero
+        who={["owners", "managers"]}
+        title="Every way to cut your power cost, in the order that pays."
+        intro="We don't sell any one of these. We start from your bills and meter data and recommend the mix with the lowest landed cost for the hours you actually run."
+        actions={<>
+          <Link href="/contact/" className={btn.light}>Get a free bill audit</Link>
+          <Link href="/guides/which-clean-power-deal-fits" className={btn.ghostDark}>Compare the options</Link>
+        </>}
+        visual={<PaybackLadder />}
+      />
 
-        <div className="mt-12 space-y-14">
-          {GROUPS.map((g, gi) => (
-            <div key={g.title} id={g.id} className="scroll-mt-20">
-              <div className="font-display text-sm font-semibold text-primary">Step {gi + 1}</div>
-              <h2 className="mt-1 text-3xl font-semibold sm:text-4xl">{g.title}</h2>
-              <p className="mt-1 text-muted-foreground">{g.intro}</p>
-              {GROUP_PHOTOS[g.id] && <Figure name={GROUP_PHOTOS[g.id]} className="mt-6 aspect-[3/1] rounded-sm sm:aspect-[5/1]" sizes="(min-width: 1152px) 1152px, 100vw" />}
-              <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                {g.items.map((s) => {
-                  const Icon = s.icon;
+      {GROUPS.map((g, gi) => (
+        <section key={g.id} id={g.id} className={"scroll-mt-16 " + (gi % 2 ? "border-y border-ink/10 bg-white" : "bg-background")}>
+          <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <Audience who={GROUP_WHO[g.id]} className="mb-5" />
+              <p className="font-display text-sm text-muted-foreground">Step {gi + 1} of {GROUPS.length}</p>
+              <h2 className="mt-1 text-4xl font-medium sm:text-5xl">{g.title}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{g.intro}</p>
+              {GROUP_PHOTOS[g.id] && (
+                <Figure name={GROUP_PHOTOS[g.id]} dark className="duotone duotone-soft mt-8 aspect-[4/3] rounded-md" sizes="(min-width: 1024px) 40vw, 100vw" />
+              )}
+            </div>
+            <div>
+              <ul className="divide-y divide-ink/10 border-y-2 border-y-ink">
+                {g.items.map((it) => {
+                  const Icon = it.icon;
                   return (
-                    <div key={s.name} className="flex flex-col border-t-2 border-ink pt-4">
-                      <h3 className="flex items-center gap-2 text-xl font-semibold"><Icon className="h-5 w-5 text-primary" />{s.name}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{s.what}</p>
-                      <dl className="mt-4 space-y-2 border-t pt-4 text-sm">
-                        <div>
-                          <dt className="text-xs font-medium text-muted-foreground">Fits</dt>
-                          <dd>{s.fits}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs font-medium text-muted-foreground">Watch out for</dt>
-                          <dd>{s.watch}</dd>
-                        </div>
-                      </dl>
-                    </div>
+                    <li key={it.name} className="grid gap-4 py-7 sm:grid-cols-[3rem_1fr]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white"><Icon className="h-5 w-5" aria-hidden /></span>
+                      <div>
+                        <h3 className="text-2xl font-medium">{it.name}</h3>
+                        <p className="mt-2 leading-relaxed text-muted-foreground">{it.what}</p>
+                        <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+                          <div className="rounded-md bg-[hsl(158_40%_94%)] p-3">
+                            <dt className="text-xs font-medium text-primary">Fits</dt>
+                            <dd className="mt-1">{it.fits}</dd>
+                          </div>
+                          <div className="rounded-md bg-[hsl(38_80%_94%)] p-3">
+                            <dt className="text-xs font-medium text-[hsl(38_70%_30%)]">Watch out for</dt>
+                            <dd className="mt-1">{it.watch}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
               {g.id === "cheaper-power" && (
-                <div className="mt-6 rounded-md border border-ink/15 bg-muted/40 p-6">
-                  <h3 className="font-semibold">How we buy power for clients</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
+                <div className="mt-8 rounded-md bg-ink p-6 text-white sm:p-8">
+                  <h3 className="text-xl font-medium">How we buy power for clients</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">
                     When open access beats your DISCOM tariff, we run a competitive quote. We invite several licensed
                     traders and developers to quote on the same terms, compare them on landed cost for your site, and
                     show you every quote. We check each supplier&rsquo;s licences and references before its quote reaches
@@ -236,34 +283,16 @@ export default function SolutionsPage() {
                 </div>
               )}
             </div>
-          ))}
-        </div>
+          </div>
+        </section>
+      ))}
 
-        <div className="mt-16 flex flex-col items-start gap-4 rounded-md border border-ink/15 border-primary/30 bg-primary/5 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold">Not sure which mix fits?</h2>
-            <p className="text-sm text-muted-foreground">
-              Read the comparison, or send a bill and we&rsquo;ll price the options for your plant.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button variant="outline" asChild>
-              <Link href="/guides/which-clean-power-deal-fits">Compare the options</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/contact">
-                Get my free bill audit <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      <ServicesSection />
       <AuditChecksSection />
       <QualifierSection />
       <GccSection />
       <WhyIndependentSection />
       <GuidesSection />
+      <ClosingCta who={["owners", "managers"]} />
     </PublicShell>
   );
 }

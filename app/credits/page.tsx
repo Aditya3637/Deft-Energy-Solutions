@@ -9,7 +9,7 @@ export default function CreditsPage() {
   return (
     <PublicShell>
       <section className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
-        <h1 className="text-3xl font-semibold tracking-tight">Photo credits</h1>
+        <h1 className="text-4xl font-medium sm:text-5xl">Photo credits</h1>
         <p className="mt-3 text-muted-foreground">
           Photos on this site come from Wikimedia Commons under the licences below, or are our own. We show no other
           company&rsquo;s logos or projects, and no photo implies that anyone pictured endorses us.

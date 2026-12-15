@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { PageHero } from "@/components/site/kit";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { UpdateCard } from "@/components/marketing/update-card";
 import { DataDownloads, datasetJsonLd } from "@/components/marketing/data-downloads";
@@ -22,19 +23,23 @@ export default function UpdatesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetJsonLd("tracker"), datasetJsonLd("tariffs")]) }}
       />
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Power Cost Tracker</h1>
-          <p className="mt-3 text-muted-foreground">
-            Every change that moves a business power bill: tariff orders, open access rules, new policies and
-            incentives. Each entry says who it affects, what to do, and links the source.
-          </p>
+      <PageHero
+        who={["managers", "owners"]}
+        title="Power Cost Tracker."
+        intro="Every change that moves a business power bill: tariff orders, open access rules, new policies and incentives. Each entry says who it affects, what to do, and links the source."
+      >
+        <div className="mt-10 rounded-md border border-white/15 bg-white/[0.06] p-6">
+          <p className="text-xs text-white/60">Latest, {new Date(UPDATES[0].date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}, {UPDATES[0].state}</p>
+          <a href={`#${UPDATES[0].id}`} className="mt-2 block font-display text-2xl font-medium hover:text-[hsl(152_45%_62%)]">{UPDATES[0].title}</a>
+          <p className="mt-2 text-sm text-white/70">{UPDATES[0].whatToDo}</p>
         </div>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      </PageHero>
+      <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="space-y-10">
             {MONTHS.map((m) => (
               <section key={m}>
-                <h2 className="text-lg font-semibold">
+                <h2 className="border-b-2 border-ink pb-2 text-3xl font-medium">
                   <Link href={`/updates/${m}/`} className="hover:text-primary">{monthLabel(m)}</Link>
                 </h2>
                 <div className="mt-4 space-y-4">

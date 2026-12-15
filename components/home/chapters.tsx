@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, BookOpenCheck, FileSearch, Handshake, MessageCircle, Scale, ShieldCheck, Receipt } from "lucide-react";
 
 import { InView } from "@/components/home/in-view";
+import { Audience } from "@/components/site/kit";
 import { Figure } from "@/components/marketing/figure";
 import { ISTS_SOURCE } from "@/lib/ists-pipeline";
 import { istsByState, istsTotals } from "@/lib/ists-summary";
@@ -23,6 +24,7 @@ export function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-16 border-y border-ink/10 bg-white">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <Audience who={["owners", "managers"]} className="mb-5" />
         <h2 className="max-w-2xl text-4xl font-medium sm:text-5xl">From one bill to a lower bill, in four steps.</h2>
         <InView as="div" className="relative mt-14">
           <svg aria-hidden className="absolute left-0 top-7 hidden h-2 w-full lg:block" preserveAspectRatio="none" viewBox="0 0 1000 8">
@@ -61,6 +63,7 @@ export function Independence() {
     <section id="independent" className="relative scroll-mt-16 overflow-hidden text-white">
       <div className="absolute inset-0"><Figure name="transmission" dark className="duotone h-full w-full" imgClassName="h-full w-full object-cover" sizes="100vw" /></div>
       <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+        <Audience who="owners" dark className="mb-5" />
         <h2 className="max-w-3xl text-4xl font-medium leading-[1.1] sm:text-6xl">We own no plant and sell no units.</h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
           So we can tell you the cheapest option, even when it is the one that pays us least. Our team checks every report before it reaches you.
@@ -92,6 +95,7 @@ export function Promises() {
     <section id="promises" className="scroll-mt-16 bg-background">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div>
+          <Audience who="owners" className="mb-5" />
           <h2 className="text-4xl font-medium sm:text-5xl">How we charge, in four promises.</h2>
           <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">Agreed in writing before any work starts, so none of it is a matter of opinion later.</p>
           <Link href="/pricing/" className="mt-6 inline-block text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Read how fees work</Link>
@@ -121,6 +125,7 @@ export function DataDesk() {
     <section id="data" className="blueprint scroll-mt-16 bg-ink text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-14 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <div>
+          <Audience who={["developers", "owners"]} dark className="mb-5" />
           <h2 className="text-4xl font-medium sm:text-5xl">{Math.round(t.mw / 1000)} GW of clean power is being built. We know who is building it.</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
             {t.developers} developers and {t.plants} grid connections from the grid operator&rsquo;s own list, plus {sg} plants on state grids from
@@ -173,6 +178,7 @@ export function ForGenerators() {
       <div className="grid lg:grid-cols-2">
         <Figure name="wind" className="duotone duotone-soft h-72 lg:h-full lg:min-h-[30rem]" imgClassName="h-full w-full object-cover" sizes="(min-width: 1024px) 50vw, 100vw" dark />
         <div className="px-4 py-16 sm:px-10 lg:px-16 lg:py-24">
+          <Audience who="developers" className="mb-5" />
           <h2 className="max-w-md text-4xl font-medium sm:text-5xl">Have power to sell?</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
             We bring solar, wind, hybrid and storage developers business buyers whose bills, load and tariff we have already read,

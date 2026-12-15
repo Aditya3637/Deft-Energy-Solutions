@@ -3,6 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 
+import { Audience } from "@/components/site/kit";
+
 export type ReportData = {
   key: string;
   state: string;
@@ -45,6 +47,7 @@ export function SampleReport({ reports }: { reports: ReportData[] }) {
   return (
     <div ref={ref} className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       <div>
+        <Audience who={["owners", "managers"]} className="mb-5" />
         <h2 className="text-4xl font-medium sm:text-5xl">This is what you get back.</h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
           A written audit of one month&rsquo;s bill: every overcharge in rupees, the clause of the tariff order behind it, and what to do first.

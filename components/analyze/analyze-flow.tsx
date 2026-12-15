@@ -31,6 +31,7 @@ import { billfetch, type Biller } from "@/lib/api/billfetch";
 import { corrections } from "@/lib/api/corrections";
 import { isApiConfigured } from "@/lib/api/client";
 import { LeadForm } from "@/components/lead/lead-form";
+import { Audience } from "@/components/site/kit";
 import { CONTACT, whatsappLink } from "@/lib/contact";
 import { arithmeticChecks, type BillCheck } from "@/lib/bill-checks";
 import { useToast } from "@/components/ui/toast";
@@ -213,7 +214,10 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <div className="mb-8 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Analyze a bill</h1>
+        <div>
+          <Audience who={["managers", "owners"]} className="mb-3" />
+          <h1 className="text-3xl font-medium sm:text-4xl">Analyze a bill</h1>
+        </div>
         <Stepper current={stepIndex as 0 | 1 | 2} />
       </div>
 

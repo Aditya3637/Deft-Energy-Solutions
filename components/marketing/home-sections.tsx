@@ -3,6 +3,7 @@
  * and now live on /solutions and /ppa. Moved, not rewritten.
  */
 import Link from "next/link";
+import { Audience } from "@/components/site/kit";
 import {
   ArrowRight,
   BadgeIndianRupee,
@@ -106,7 +107,7 @@ export function GccSection() {
   return (
     <>
       {/* IT/ITeS and GCC: state benefits on electricity */}
-      <section id="gcc" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      <section id="gcc" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
         <div className="overflow-hidden rounded-md border border-ink/15 bg-foreground text-background">
           <Figure name="gurugramNight" dark className="h-40 sm:h-56" imgClassName="opacity-80" sizes="(min-width: 1152px) 1152px, 100vw" />
           <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -114,7 +115,8 @@ export function GccSection() {
               <div className="flex items-center gap-2 text-xs font-medium text-primary">
                 <Landmark className="h-4 w-4" /> IT/ITeS offices and GCCs
               </div>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              <Audience who="owners" dark className="mt-4" />
+              <h2 className="mt-4 text-3xl font-medium sm:text-4xl">
                 Your state may pay part of your power bill. Are you claiming it?
               </h2>
               <p className="mt-3 text-background/70">
@@ -153,9 +155,10 @@ export function DealStructureSection() {
   return (
     <>
       {/* Proof from real tariff data */}
-      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <section id="proof" className="scroll-mt-16 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">The deal structure matters more than the price</h2>
+          <Audience who="owners" className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">The deal structure matters more than the price.</h2>
           <p className="mt-3 text-muted-foreground">
             A supplier quotes you a per-unit price. What you actually pay depends on wheeling,
             surcharges and how the deal is set up. Here is the same solar power, landed in
@@ -178,9 +181,10 @@ export function PowerDealsSection() {
   return (
     <>
       {/* Both sides of a power deal */}
-      <section id="deals" className="scroll-mt-16 bg-ink text-background">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">When cheaper power means a new contract, we run the deal</h2>
+      <section id="deals" className="blueprint scroll-mt-16 bg-ink text-background">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <Audience who={["owners", "developers"]} dark className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">When cheaper power means a new contract, we run the deal.</h2>
           <p className="mt-3 max-w-3xl text-lg text-background/70">
             A power purchase agreement only works if the buyer saves money and the generator gets a buyer it can bank on.
             We prepare both sides, so the deal closes faster and the numbers hold after the switch.
@@ -229,8 +233,9 @@ export function WhyIndependentSection() {
   return (
     <>
       {/* Why us vs traders / developers */}
-      <section id="why" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Why an independent electricity manager</h2>
+      <section id="why" className="scroll-mt-16 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <Audience who="owners" className="mb-5" />
+        <h2 className="text-4xl font-medium sm:text-5xl">Why an independent adviser.</h2>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Traders earn on the units they sell and developers earn on the plants they build.
           We earn only when your bill goes down, so we recommend whatever saves you the most.
@@ -309,9 +314,10 @@ export function AuditChecksSection() {
   return (
     <>
       {/* Depth of the Recover rung — the 10 diagnosis categories */}
-      <section id="diagnosis" className="scroll-mt-16 border-t bg-muted/30">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">
+      <section id="diagnosis" className="scroll-mt-16 border-y border-ink/10 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <Audience who="managers" className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">
             What the free audit checks
           </h2>
           <p className="mt-2 text-muted-foreground">
@@ -333,9 +339,10 @@ export function QualifierSection() {
   return (
     <>
       {/* Quick qualifier */}
-      <section id="check" className="scroll-mt-16 border-t bg-muted/30">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">Which services fit your plant?</h2>
+      <section id="check" className="scroll-mt-16 bg-background">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <Audience who="owners" className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">Which services fit your plant?</h2>
           <p className="mt-2 text-muted-foreground">A 10-second check. The free audit gives you the exact figure.</p>
           <div className="mt-8">
             <Qualifier />
@@ -351,10 +358,11 @@ export function GuidesSection() {
   return (
     <>
       {/* Guides + newsletter: the inbound engine */}
-      <section id="guides" className="scroll-mt-16 border-t bg-muted/30">
+      <section id="guides" className="scroll-mt-16 border-y border-ink/10 bg-white">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Know the rules before you sign</h2>
+            <Audience who={["managers", "owners"]} className="mb-5" />
+            <h2 className="text-4xl font-medium sm:text-5xl">Know the rules before you sign.</h2>
             <p className="mt-2 text-muted-foreground">
               Open access charges, the ISTS phase-out, group captive and tariff categories differ by
               state. Our guides explain them in plain English, with sources.

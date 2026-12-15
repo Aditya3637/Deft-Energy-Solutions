@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Figure } from "@/components/marketing/figure";
+import { Audience } from "@/components/site/kit";
+import { ClosingCta } from "@/components/site/closing-cta";
 import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 
 export const metadata = {
@@ -41,23 +44,28 @@ const FACTS: [string, string][] = [
 export default function AboutPage() {
   return (
     <PublicShell>
-      <section className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">About Deft Power Solutions</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          An independent electricity cost advisory for Indian businesses. We find what your bill is overcharging, in rupees,
-          and we are paid only from what we save you.
-        </p>
-        <dl className="mt-10 divide-y divide-ink/10 border-y border-ink/15">
+      <section className="relative overflow-hidden text-white">
+        <div className="absolute inset-0"><Figure name="transmission" dark className="duotone h-full w-full" imgClassName="h-full w-full object-cover" sizes="100vw" /></div>
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+          <Audience who={["owners", "managers", "developers"]} dark className="mb-5" />
+          <h1 className="max-w-3xl text-[2.5rem] font-medium leading-[1.05] sm:text-6xl">An independent electricity cost advisory for Indian businesses.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
+            We find what your bill is overcharging, in rupees, and we are paid only from what we save you.
+          </p>
+        </div>
+      </section>
+      <section className="mx-auto w-full max-w-4xl px-4 py-20 sm:px-6">
+        <dl className="divide-y divide-ink/10 border-y-2 border-y-ink">
           {FACTS.map(([t, b]) => (
             <div key={t} className="grid gap-2 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8">
-              <dt className="font-display text-lg font-semibold">{t}</dt>
+              <dt className="font-display text-xl font-medium">{t}</dt>
               <dd className="leading-relaxed text-muted-foreground">{b}</dd>
             </div>
           ))}
         </dl>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           <div>
-            <h2 className="font-semibold">Talk to us</h2>
+            <h2 className="font-display text-xl font-medium">Talk to us</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a href={whatsappLink(WHATSAPP_BILL_TEXT)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-primary">
@@ -77,7 +85,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div>
-            <h2 className="font-semibold">See the work first</h2>
+            <h2 className="font-display text-xl font-medium">See the work first</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/analyze/?sample=haryana" className="text-primary hover:underline">Sample audit: Haryana (DHBVN)</Link></li>
               <li><Link href="/analyze/?sample=maharashtra" className="text-primary hover:underline">Sample audit: Maharashtra (MSEDCL)</Link></li>
@@ -87,6 +95,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <ClosingCta />
     </PublicShell>
   );
 }

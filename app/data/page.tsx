@@ -6,6 +6,7 @@ import { DownloadButton } from "@/components/data/download-button";
 import { StateExplorer } from "@/components/data/state-explorer";
 import { StateGridExplorer } from "@/components/data/state-grid-explorer";
 import { PublicShell } from "@/components/layout/public-shell";
+import { Audience, type Who } from "@/components/site/kit";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { whatsappLink } from "@/lib/contact";
 import { DATASETS } from "@/lib/datasets";
@@ -47,10 +48,11 @@ export default function DataPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero: the numbers, up front */}
-      <section className="bg-ink text-background">
-        <div className="mx-auto w-full max-w-6xl px-4 pb-14 pt-16 sm:px-6">
-          <p className="text-sm text-background/70">Deft Power data desk · updated {fmt(ISTS_SOURCE.read)}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+      <section className="blueprint bg-ink text-background">
+        <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pt-24">
+          <Audience who={["developers", "owners"]} dark className="mb-5" />
+          <p className="text-sm text-background/70">Deft Power data desk, updated {fmt(ISTS_SOURCE.read)}</p>
+          <h1 className="mt-3 max-w-3xl text-[2.5rem] font-medium leading-[1.05] sm:text-6xl">
             Who is building India&rsquo;s next {Math.round(t.mw / 1000)} GW of clean power, and where.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-background/80">
@@ -88,10 +90,11 @@ export default function DataPage() {
 
       {/* Explorer */}
       <section id="explorer" className="scroll-mt-16 border-b border-ink/10">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-primary">List 1 of 2 · inter-state grid (ISTS)</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">ISTS plants, state by state</h2>
+            <Audience who={["developers", "owners"]} className="mb-5" />
+            <p className="text-sm font-medium text-primary">List 1 of 2: inter-state grid (ISTS)</p>
+            <h2 className="mt-2 text-4xl font-medium sm:text-5xl">ISTS plants, state by state.</h2>
             <p className="mt-3 text-muted-foreground">
               These plants connect to the inter-state grid run by CTUIL, so their power can be sold to a buyer in any state. Plants on a
               state&rsquo;s own grid are in the second list below. Pick a state to see who is building there, how much, and when each plant expects to connect. Rajasthan and Gujarat
@@ -111,11 +114,12 @@ export default function DataPage() {
       </section>
 
       {/* State grid */}
-      <section id="state-grid" className="scroll-mt-16 border-b border-ink/10">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <section id="state-grid" className="scroll-mt-16 border-b border-ink/10 bg-white">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
           <div className="max-w-3xl">
-            <p className="text-sm font-medium text-primary">List 2 of 2 · state grid (intra-state)</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Plants on the state&rsquo;s own grid</h2>
+            <Audience who={["developers", "owners"]} className="mb-5" />
+            <p className="text-sm font-medium text-primary">List 2 of 2: state grid (intra-state)</p>
+            <h2 className="mt-2 text-4xl font-medium sm:text-5xl">Plants on the state&rsquo;s own grid.</h2>
             <p className="mt-3 text-muted-foreground">
               Solar parks connected to the state transmission company (HVPNL in Haryana, UPPTCL in UP) never appear in CTUIL&rsquo;s list.
               Most of Haryana&rsquo;s open access and captive parks are here, in Sirsa, Bhiwani, Hisar and Rewari. No state publishes one
@@ -136,29 +140,34 @@ export default function DataPage() {
 
       {/* What it means */}
       <section className="bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-20 sm:px-6"><h2 className="text-4xl font-medium sm:text-5xl">What to do with this data.</h2></div>
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-3">
           {[
             {
+              who: "owners" as Who,
               h: "Buying power for a plant or campus",
               p: "MNRE counted 43,942 MW awarded in central auctions with no buyer agreement signed. That is leverage for a buyer who knows the market. We shortlist developers in the right states, compare offers and run the PPA.",
               href: "/ppa/",
               cta: "How a PPA deal works",
             },
             {
+              who: "developers" as Who,
               h: "Developing or selling a plant",
-              p: "Capacity without a buyer is costly to carry. We bring vetted business buyers in Haryana, NCR, Maharashtra and UP, with their real load profiles and bills.",
+              p: "Capacity without a buyer is costly to carry. We bring business buyers from across India, with their real load profiles and bills.",
               href: "/green-power/sell/",
               cta: "Find buyers for your power",
             },
             {
+              who: "managers" as Who,
               h: "Just want a lower bill",
               p: "Most businesses save first on the bill they already pay: contract demand, power factor, time-of-day and category errors. Our audit is free.",
               href: "/contact/",
               cta: "Get a free bill audit",
             },
           ].map((c) => (
-            <div key={c.h} className="border-t-2 border-ink pt-5">
-              <h3 className="text-xl font-semibold">{c.h}</h3>
+            <div key={c.h} className="flex flex-col rounded-md bg-background p-6">
+              <Audience who={c.who} className="mb-4" />
+              <h3 className="text-2xl font-medium">{c.h}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.p}</p>
               <Link href={c.href} className="mt-3 inline-block text-sm font-medium text-primary hover:underline">{c.cta}</Link>
             </div>
@@ -168,8 +177,9 @@ export default function DataPage() {
 
       {/* Downloads */}
       <section id="downloads" className="scroll-mt-16">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Download the data</h2>
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+          <Audience who={["managers", "developers"]} className="mb-5" />
+          <h2 className="text-4xl font-medium sm:text-5xl">Download the data.</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             Four Excel files, each with its source and date on the first rows. Confirm your email once and all four unlock in this browser.
           </p>
@@ -193,9 +203,9 @@ export default function DataPage() {
 
       {/* Access form */}
       <section id="get-access" className="scroll-mt-16 border-t border-ink/10 bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Unlock the Excel files</h2>
+            <h2 className="text-4xl font-medium">Unlock the Excel files.</h2>
             <p className="mt-3 text-muted-foreground">
               Tell us who you are and confirm your email. We read every request: if your company could save on power or needs supply, a
               person from Deft Power may call you once. No list selling, no newsletters you didn&rsquo;t ask for.
@@ -220,9 +230,9 @@ export default function DataPage() {
 
       {/* Context + subscribe */}
       <section className="border-t border-ink/10">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-semibold">Already built: {gw(INDIA_TOTAL.totalRE)} GW</h2>
+            <h2 className="text-3xl font-medium">Already built: {gw(INDIA_TOTAL.totalRE)} GW</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               India&rsquo;s installed renewable capacity as on {fmt(CAPACITY_AS_ON)}, including large hydro, from{" "}
               <a href={CAPACITY_SOURCE.url} target="_blank" rel="noopener noreferrer" className="underline">MNRE</a>. Solar is{" "}

@@ -1,4 +1,5 @@
 import { PublicShell } from "@/components/layout/public-shell";
+import { PageHero } from "@/components/site/kit";
 import { RoiCalculator } from "@/components/app/roi-calculator";
 
 export const metadata = {
@@ -10,14 +11,12 @@ export const metadata = {
 export default function PublicRoiPage() {
   return (
     <PublicShell>
-      <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6">
-        <div className="mb-8 max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight">ROI calculator</h1>
-          <p className="mt-3 text-muted-foreground">
-            See the payback, IRR and NPV of any efficiency measure. Prefill a recommended retrofit, or enter
-            your own numbers — no signup needed.
-          </p>
-        </div>
+      <PageHero
+        who={["owners", "managers"]}
+        title="Will it pay back? Work it out in a minute."
+        intro="See the payback, IRR and NPV of any efficiency measure. Prefill a recommended retrofit, or enter your own numbers. No signup needed."
+      />
+      <section className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
         <RoiCalculator />
       </section>
     </PublicShell>

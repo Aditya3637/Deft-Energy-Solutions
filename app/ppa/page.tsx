@@ -2,10 +2,11 @@ import { DealStructureSection, PowerDealsSection } from "@/components/marketing/
 import Link from "next/link";
 
 import { istsTotals } from "@/lib/ists-summary";
-import { Check } from "lucide-react";
+import { Check, Factory, Wind } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
-import { Button } from "@/components/ui/button";
+import { Audience, Band, BandHead, PageHero, btn, type Who } from "@/components/site/kit";
+import { ClosingCta } from "@/components/site/closing-cta";
 
 export const metadata = {
   alternates: { canonical: "/ppa/" },
@@ -79,107 +80,136 @@ const GENERATOR_STEPS = [
   ["Term sheet to approvals", "We carry the buyer through structure, terms and open access paperwork."],
 ];
 
+function DealDiagram() {
+  const t = istsTotals();
+  return (
+    <figure aria-label="How a PPA connects a generator to your plant" className="rounded-md border border-white/15 bg-white/[0.05] p-6">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+        <div className="rounded-md bg-white/10 p-4">
+          <Wind className="mx-auto h-7 w-7 text-[hsl(199_65%_60%)]" aria-hidden />
+          <p className="mt-2 text-sm font-medium">The generator</p>
+          <p className="text-xs text-white/55">solar, wind, storage</p>
+        </div>
+        <div className="flex flex-col items-center gap-1 text-[11px] text-white/60">
+          <span>power price</span>
+          <svg width="70" height="14" aria-hidden><line x1="0" x2="62" y1="7" y2="7" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" /><path d="M62 2 L70 7 L62 12 Z" fill="currentColor" /></svg>
+          <span>+ grid charges</span>
+        </div>
+        <div className="rounded-md bg-white/10 p-4">
+          <Factory className="mx-auto h-7 w-7 text-[hsl(152_45%_62%)]" aria-hidden />
+          <p className="mt-2 text-sm font-medium">Your plant</p>
+          <p className="text-xs text-white/55">landed cost at your gate</p>
+        </div>
+      </div>
+      <div className="mx-auto mt-4 h-6 w-px bg-white/25" />
+      <div className="rounded-md bg-primary px-4 py-3 text-center text-sm">
+        We model every structure for both sides, run the terms and the approvals, and sell no power ourselves.
+      </div>
+      <p className="mt-5 text-sm text-white/70">
+        <span className="font-display text-2xl text-white">{Math.round(t.mw / 1000)} GW</span> of plants from {t.developers} developers are
+        waiting for an inter-state connection. <Link href="/data/" className="text-[hsl(152_45%_62%)] underline underline-offset-4">See who, by state</Link>
+      </p>
+    </figure>
+  );
+}
+
+function Track({ who, title, steps }: { who: Who; title: string; steps: string[][] }) {
+  return (
+    <div>
+      <Audience who={who} className="mb-4" />
+      <h3 className="text-3xl font-medium">{title}</h3>
+      <ol className="relative mt-8 space-y-7 border-l-2 border-ink/15 pl-8">
+        {steps.map(([t, b], i) => (
+          <li key={t} className="relative">
+            <span className={"absolute -left-[2.85rem] flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium " + (who === "developers" ? "bg-[hsl(199_65%_42%)] text-white" : "bg-ink text-white")}>{i + 1}</span>
+            <p className="font-display text-lg font-medium">{t}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function PpaPage() {
   return (
     <PublicShell>
-      <section className="border-b bg-muted/30">
-        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <h1 className="mt-2 max-w-4xl text-3xl font-semibold tracking-tight sm:text-5xl">From your bill to a signed power purchase agreement</h1>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-            In India the structure of a green power deal decides the saving more than the power price does. We model every
-            structure at your gate, find plants that can reach you, and carry the deal through terms and approvals. We work
-            with buyers and generators, and we sell no power ourselves.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" asChild><Link href="/green-power/buy/?src=ppa">I buy power</Link></Button>
-            <Button size="lg" variant="outline" asChild><Link href="/green-power/sell/?src=ppa">I have power to sell</Link></Button>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        who={["owners", "developers"]}
+        title="From your bill to a signed power purchase agreement."
+        intro="In India the structure of a green power deal decides the saving more than the power price does. We model every structure at your gate, find plants that can reach you, and carry the deal through terms and approvals."
+        actions={<>
+          <Link href="/green-power/buy/?src=ppa" className={btn.light}>I buy power</Link>
+          <Link href="/green-power/sell/?src=ppa" className={btn.ghostDark}>I have power to sell</Link>
+        </>}
+        visual={<DealDiagram />}
+      />
 
-      <section className="bg-ink text-background">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6">
-          <p className="max-w-2xl">
-            <span className="font-display text-2xl font-semibold tabular-nums">{Math.round(istsTotals().mw / 1000)} GW</span>{" "}
-            <span className="text-background/75">of renewable and storage plants are waiting for an inter-state grid connection, from {istsTotals().developers} developers. We track every one.</span>
-          </p>
-          <Link href="/data/" className="rounded-md bg-background px-4 py-2 text-sm font-medium text-ink hover:bg-background/90">See who is building, by state</Link>
-        </div>
-      </section>
+      <Band id="structures" tone="white">
+        <BandHead who="owners" title="Five ways to buy green power." intro="Each one costs differently at your gate. The cheapest power price is often not the cheapest deal." />
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-md border border-ink/15 bg-ink/15 md:grid-cols-2 lg:grid-cols-3">
+          {STRUCTURES.map((st, i) => (
+            <li key={st.name} className="flex flex-col bg-white p-6">
+              <span className="font-display text-sm text-muted-foreground">{String.fromCharCode(65 + i)}</span>
+              <h3 className="mt-1 text-2xl font-medium">{st.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed">{st.what}</p>
+              <dl className="mt-4 flex-1 space-y-3 text-sm">
+                <div><dt className="text-xs font-medium text-[hsl(38_70%_30%)]">Charges</dt><dd className="mt-0.5 text-muted-foreground">{st.cost}</dd></div>
+                <div><dt className="text-xs font-medium text-primary">Fits</dt><dd className="mt-0.5 text-muted-foreground">{st.fits}</dd></div>
+              </dl>
+              <Link href={`/guides/${st.guide}/`} className="mt-5 text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Read the guide</Link>
+            </li>
+          ))}
+          <li className="flex flex-col justify-center bg-ink p-6 text-white">
+            <p className="font-display text-2xl font-medium">Not sure which fits?</p>
+            <p className="mt-2 text-sm text-white/70">Send one bill and we&rsquo;ll price each structure for your plant.</p>
+            <Link href="/contact/" className="mt-5 inline-flex w-fit rounded-md bg-white px-4 py-2 text-sm font-medium text-ink">Get the comparison</Link>
+          </li>
+        </ul>
+        <p className="mt-3 text-xs text-muted-foreground">Rules and charges differ by state and change with each tariff order. Each structure links to a sourced guide.</p>
+      </Band>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Five ways to buy green power</h2>
-        <div className="mt-6 overflow-x-auto rounded-md border border-ink/15">
-          <table className="w-full min-w-[760px] text-sm">
-            <thead className="bg-muted/50 text-left">
-              <tr>{["Structure", "What it is", "Charges", "Fits"].map((h) => <th key={h} className="px-4 py-2 font-medium">{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {STRUCTURES.map((s) => (
-                <tr key={s.name} className="border-t align-top">
-                  <td className="px-4 py-3 font-medium"><Link href={`/guides/${s.guide}/`} className="hover:text-primary">{s.name}</Link></td>
-                  <td className="px-4 py-3 text-muted-foreground">{s.what}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{s.cost}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{s.fits}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <Band id="steps">
+        <BandHead title="Two sides of the same deal." intro="Find your side. Buyers and generators go through different steps, and we run both." />
+        <div className="mt-14 grid gap-16 lg:grid-cols-2">
+          <Track who="owners" title="If you buy power: six steps" steps={BUYER_STEPS} />
+          <Track who="developers" title="If you sell power: four steps" steps={GENERATOR_STEPS} />
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Rules and charges differ by state and change with each tariff order. Each structure links to a sourced guide.</p>
-      </section>
-
-      <section className="border-y bg-muted/30">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">For buyers: six steps</h2>
-            <ol className="mt-6 space-y-4">
-              {BUYER_STEPS.map(([t, b], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span>
-                  <div><div className="font-medium">{t}</div><p className="text-sm text-muted-foreground">{b}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">For generators: four steps</h2>
-            <ol className="mt-6 space-y-4">
-              {GENERATOR_STEPS.map(([t, b], i) => (
-                <li key={t} className="flex gap-4">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary text-xs font-semibold text-primary">{i + 1}</span>
-                  <div><div className="font-medium">{t}</div><p className="text-sm text-muted-foreground">{b}</p></div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
+      </Band>
 
       <DealStructureSection />
       <PowerDealsSection />
 
-      <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight">The terms we check before anyone signs</h2>
-          <ul className="mt-6 space-y-2 text-sm">
-            {TERMS.map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</li>)}
-          </ul>
+      <Band id="terms" tone="white">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div>
+            <BandHead who={["owners", "managers"]} title="The terms we check before anyone signs." />
+            <ul className="mt-10 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
+              {TERMS.map((t) => <li key={t} className="flex gap-3 border-t border-ink/10 pt-4"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{t}</li>)}
+            </ul>
+          </div>
+          <div className="space-y-6 self-start rounded-md bg-background p-6 sm:p-8">
+            <div>
+              <h3 className="text-xl font-medium">How we are paid</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                We are independent: we don&rsquo;t own plants or sell units. Traders and developers sign directly with you.
+                Any fee they pay us is shown in your proposal. For bill fixes, you pay only from verified savings.
+              </p>
+              <Link href="/pricing/" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">How we charge</Link>
+            </div>
+            <div className="border-t border-ink/10 pt-6">
+              <h3 className="text-xl font-medium">Where we work</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Business buyers across India. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read
+                the order for any other state when your bill arrives. Generators anywhere that can deliver to them.{" "}
+                <Link href="/green-power/supply-tracker/" className="text-primary hover:underline">See capacity by state</Link>.
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="rounded-md border border-ink/15 bg-white p-6">
-          <h2 className="font-semibold">How we are paid</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            We are independent: we don&rsquo;t own plants or sell units. Traders and developers sign directly with you.
-            Any fee they pay us is shown in your proposal. For bill fixes, you pay only from verified savings.
-          </p>
-          <Link href="/pricing" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">How we charge</Link>
-          <h2 className="mt-6 font-semibold">Where we work</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Business buyers across India. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read
-            the order for any other state when your bill arrives. Generators anywhere that can deliver to them. <Link href="/green-power/supply-tracker/" className="text-primary hover:underline">See capacity by state</Link>.
-          </p>
-        </div>
-      </section>
+      </Band>
+
+      <ClosingCta who={["owners", "developers"]} />
     </PublicShell>
   );
 }

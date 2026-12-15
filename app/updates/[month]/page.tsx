@@ -30,7 +30,7 @@ export default async function MonthPage({ params }: { params: Promise<{ month: s
         <Link href="/updates/" className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> All updates
         </Link>
-        <h1 className="mt-6 text-3xl font-semibold tracking-tight">Power Cost Tracker: {monthLabel(month)}</h1>
+        <h1 className="mt-6 text-4xl font-medium sm:text-5xl">Power Cost Tracker: {monthLabel(month)}</h1>
         <div className="mt-8 space-y-4">
           {items.map((u) => (
             <UpdateCard key={u.id} u={u} />

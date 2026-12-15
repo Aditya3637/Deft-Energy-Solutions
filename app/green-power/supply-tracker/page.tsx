@@ -2,6 +2,8 @@ import Link from "next/link";
 import { DownloadButton } from "@/components/data/download-button";
 
 import { PublicShell } from "@/components/layout/public-shell";
+import { Audience, PageHero } from "@/components/site/kit";
+import { InView } from "@/components/home/in-view";
 import { CAPACITY_AS_ON, CAPACITY_BY_STATE, CAPACITY_CHECKED, CAPACITY_SOURCE, INDIA_TOTAL, NATIONAL_FACTS } from "@/lib/re-capacity";
 
 const BASE = "https://deftpowersolutions.com";
@@ -17,6 +19,25 @@ export const metadata = {
   title: "Green power supply tracker: renewable capacity by state",
   description: `Installed solar (ground-mounted and rooftop), wind and total renewable capacity in every Indian state as on ${fmt(CAPACITY_AS_ON)}, from MNRE. Excel download.`,
 };
+
+function TopStates() {
+  const top = [...CAPACITY_BY_STATE].sort((a, b) => b.totalRE - a.totalRE).slice(0, 8);
+  const max = top[0].totalRE;
+  return (
+    <InView as="figure" className="rounded-md border border-white/15 bg-white/[0.05] p-6">
+      <figcaption className="mb-4 flex justify-between text-xs text-white/60"><span>Top states by installed renewable capacity</span><span>GW</span></figcaption>
+      <ul className="space-y-3">
+        {top.map((r, i) => (
+          <li key={r.state} className="grid grid-cols-[7.5rem_1fr_3rem] items-center gap-3 text-sm">
+            <span className="truncate text-white/80">{r.state}</span>
+            <span className="h-3.5 bg-white/10"><span className="grow-x block h-full rounded-r-[4px] bg-[hsl(199_65%_55%)]" style={{ width: `${(r.totalRE / max) * 100}%`, transitionDelay: `${i * 70}ms` }} /></span>
+            <span className="text-right font-medium tabular-nums">{gw(r.totalRE)}</span>
+          </li>
+        ))}
+      </ul>
+    </InView>
+  );
+}
 
 export default function SupplyTrackerPage() {
   const cite = `Deft Power Solutions, "Green power supply tracker: renewable capacity by state" (MNRE data as on ${fmt(CAPACITY_AS_ON)}), ${BASE}/green-power/supply-tracker/ (checked ${fmt(CAPACITY_CHECKED)}).`;
@@ -36,29 +57,28 @@ export default function SupplyTrackerPage() {
   return (
     <PublicShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Green power supply tracker</h1>
-        <p className="mt-3 max-w-3xl text-muted-foreground">
-          Where India&rsquo;s renewable plants are, state by state. Every figure is from a government source, with its date.
-          Haryana itself has little large-scale capacity (about {mw(HR.ground)} MW of ground-mounted solar and no wind), so a large
-          green power deal for a Haryana business will often need a plant in another state.
-        </p>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-4">
+      <PageHero
+        who={["developers", "owners"]}
+        title="Where India's renewable plants are, state by state."
+        intro={`Every figure is from a government source, with its date. Haryana itself has little large-scale capacity (about ${mw(HR.ground)} MW of ground-mounted solar and no wind), so a large green power deal for a Haryana business will often need a plant in another state.`}
+        visual={<TopStates />}
+      >
+        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-white/15 sm:grid-cols-4">
           {[
-            ["Total renewable capacity", INDIA_TOTAL.totalRE],
+            ["Total renewable", INDIA_TOTAL.totalRE],
             ["Solar", INDIA_TOTAL.solarTotal],
-            ["of which ground-mounted", INDIA_TOTAL.ground],
+            ["Ground-mounted solar", INDIA_TOTAL.ground],
             ["Wind", INDIA_TOTAL.wind],
           ].map(([l, v]) => (
-            <div key={l as string} className="rounded-md border border-ink/15 bg-white p-4">
-              <div className="text-xs text-muted-foreground">{l}</div>
-              <div className="mt-1 text-2xl font-semibold tabular-nums">{gw(v as number)} GW</div>
+            <div key={l as string} className="bg-ink/80 p-4">
+              <dt className="text-xs text-white/60">{l}</dt>
+              <dd className="mt-1 font-display text-2xl tabular-nums">{gw(v as number)} GW</dd>
             </div>
           ))}
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">India, as on {fmt(CAPACITY_AS_ON)}. Includes large hydro in the total. Source: <a href={CAPACITY_SOURCE.url} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">{CAPACITY_SOURCE.label}</a>.</p>
-
+        </dl>
+        <p className="mt-3 text-xs text-white/55">India, as on {fmt(CAPACITY_AS_ON)}. Includes large hydro in the total. Source: <a href={CAPACITY_SOURCE.url} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">{CAPACITY_SOURCE.label}</a>.</p>
+      </PageHero>
+      <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
         {NATIONAL_FACTS.map((f) => (
           <div key={f.label} className="mt-8 rounded-md border border-ink/15 bg-white p-6">
             <div className="text-sm text-muted-foreground">{f.label}</div>
@@ -68,7 +88,9 @@ export default function SupplyTrackerPage() {
           </div>
         ))}
 
-        <h2 className="mt-12 text-xl font-semibold">Installed capacity by state (MW)</h2>
+        <Audience who={["developers", "managers"]} className="mb-4 mt-16" />
+        <h2 className="text-4xl font-medium sm:text-5xl">Installed capacity by state.</h2>
+        <p className="mt-3 text-muted-foreground">In MW. Highlighted rows are the states we track tariffs for.</p>
         <div className="mt-4 overflow-x-auto rounded-md border border-ink/15">
           <table className="w-full text-sm">
             <thead className="bg-muted/50 text-left">

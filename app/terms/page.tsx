@@ -6,7 +6,7 @@ export default function TermsPage() {
   return (
     <PublicShell>
       <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-        <h1 className="text-3xl font-semibold tracking-tight">Terms of Service</h1>
+        <h1 className="text-4xl font-medium sm:text-5xl">Terms of Service</h1>
         <p className="mt-2 text-sm text-muted-foreground">The agreement for using Deft Power Solutions.</p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
