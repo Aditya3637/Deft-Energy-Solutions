@@ -34,7 +34,7 @@ const FACTS: [string, string][] = [
   ],
   [
     "Who you'll deal with",
-    "Aditya Singh, founder: 11 years running operations and costs for large businesses. Every audit report is checked and sent by Aditya, and WhatsApp and email reach Aditya directly. Power is sold by licensed traders and developers who sign with you directly.",
+    "A small, founder-led team. Every audit report is checked and sent by the founder, and WhatsApp and email go straight to the founder. Power is sold by licensed traders and developers who sign with you directly.",
   ],
 ];
 
