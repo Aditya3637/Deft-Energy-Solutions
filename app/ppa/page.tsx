@@ -75,7 +75,7 @@ const TERMS = [
 
 const GENERATOR_STEPS = [
   ["Tell us the plant", "Technology, MW free, state, grid connection and start date. Nothing is published."],
-  ["We match buyers", "Businesses whose bills, load and tariff we have already read, where your power lands cheaper."],
+  ["We match buyers", "Businesses that come through our bill audit, where your power lands cheaper than their DISCOM tariff."],
   ["A case per buyer", "Landed cost at the buyer's gate, built on the regulator's own charges."],
   ["Term sheet to approvals", "We carry the buyer through structure, terms and open access paperwork."],
 ];

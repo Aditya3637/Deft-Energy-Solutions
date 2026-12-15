@@ -31,7 +31,7 @@ export default function SellGreenPowerPage() {
           <h2 className="text-4xl font-medium sm:text-5xl">What you get.</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {[
-              "Business buyers whose bills, load and tariff we have already read",
+              "Buyers who come through our bill audit first: bills, load and tariff read before any introduction",
               "A landed-cost case for each buyer, built on the regulator's own charges",
               "Group captive structuring: the 26% ownership and 51% consumption tests, buyer by buyer",
               "Help with the buyer's open access application and approvals",

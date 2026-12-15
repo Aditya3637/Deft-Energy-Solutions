@@ -7,7 +7,8 @@ import { LeadForm } from "@/components/lead/lead-form";
 import { AnnotatedBill } from "@/components/marketing/annotated-bill";
 import { LeakExplorer } from "@/components/home/leak-explorer";
 import { SampleReport, type ReportData } from "@/components/home/sample-report";
-import { DataDesk, ForGenerators, HowItWorks, Independence, Promises } from "@/components/home/chapters";
+import { ForDevelopers, HowAndFees } from "@/components/home/chapters";
+import { QuickCheck } from "@/components/home/quick-check";
 import { SAMPLES, type SampleKey } from "@/lib/mock/bill";
 import { fullDiagnose } from "@/lib/diagnosis";
 import { FAQ } from "@/lib/offers";
@@ -63,10 +64,10 @@ export default async function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Button size="lg" asChild className="h-12 px-6 text-base">
-                <a href="#audit">Get a free bill audit</a>
+                <a href="#check">Check my bill in 30 seconds</a>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-12 bg-white px-6 text-base">
-                <Link href="/analyze/?sample=haryana">See a sample audit</Link>
+                <a href="#audit">Get the free full audit</a>
               </Button>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
@@ -76,7 +77,7 @@ export default async function HomePage() {
               </Link>
             </p>
           </div>
-          <AnnotatedBill />
+          <div className="hidden sm:block"><AnnotatedBill /></div>
         </div>
         <div className="relative border-t border-ink/10 bg-white/80 backdrop-blur">
           <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
@@ -95,9 +96,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 30-second check: their own numbers before we ask for the bill */}
+      <section id="check" aria-labelledby="check-h" className="scroll-mt-16 border-b border-ink/10 bg-background">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <Audience who={["owners", "managers"]} className="mb-5" />
+          <h2 id="check-h" className="max-w-3xl text-4xl font-medium sm:text-5xl">Check your own bill in 30 seconds.</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Four numbers from one bill. We size two of the commonest leaks with your state regulator&rsquo;s own rates.
+          </p>
+          <div className="mt-10"><QuickCheck /></div>
+        </div>
+      </section>
+
       {/* Path picker: which sections are for you */}
       <section aria-labelledby="paths" className="border-b border-ink/10 bg-white">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
           <h2 id="paths" className="text-2xl font-medium sm:text-3xl">Which of these are you?</h2>
           <p className="mt-2 text-muted-foreground">Every section on this site is tagged with who it is for. Start with yours.</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -109,13 +122,13 @@ export default async function HomePage() {
               const a = AUDIENCES[w];
               return (
                 <li key={w}>
-                  <a href={href} className="group flex h-full flex-col rounded-md border border-ink/15 bg-background p-6 transition-colors hover:border-ink/40 hover:bg-white">
+                  <a href={href} className="group flex h-full flex-col rounded-md border border-ink/15 bg-background p-5 sm:p-6 transition-colors hover:border-ink/40 hover:bg-white">
                     <span className="flex items-center gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"><a.icon className="h-5 w-5" aria-hidden /></span>
                       <span className="font-display text-xl font-medium">{a.short}</span>
                     </span>
-                    <span className="mt-4 text-sm leading-relaxed text-muted-foreground">{a.lead}</span>
-                    <ul className="mt-4 flex-1 space-y-1.5 text-sm">
+                    <span className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground sm:flex-none">{a.lead}</span>
+                    <ul className="mt-4 hidden flex-1 space-y-1.5 text-sm sm:block">
                       {pts.map((t) => <li key={t} className="flex gap-2"><span aria-hidden className={"mt-1.5 h-2 w-2 shrink-0 rounded-full " + a.dot} />{t}</li>)}
                     </ul>
                     <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">{cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
@@ -150,20 +163,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Steps */}
-      <HowItWorks />
+      {/* 4. Steps, independence and fees in one band */}
+      <HowAndFees />
 
-      {/* 5. Independence, over a photo */}
-      <Independence />
-
-      {/* 6. Fees */}
-      <Promises />
-
-      {/* 7. Data desk */}
-      <DataDesk />
-
-      {/* 8. Generators */}
-      <ForGenerators />
+      {/* 5. Developers: the data desk and the sell side together */}
+      <ForDevelopers />
 
       {/* 9. Questions */}
       <script
@@ -217,8 +221,12 @@ export default async function HomePage() {
             >
               <MessageCircle className="h-5 w-5" /> WhatsApp your bill
             </a>
-            <div id="what-to-send" className="mt-12 border-t border-white/20 pt-6 text-sm">
-              <p className="font-medium">What to send</p>
+            <p className="mt-4 text-sm text-white/70">Need an NDA first? Send yours and we&rsquo;ll sign it before you share anything.</p>
+            <details id="what-to-send" className="group mt-12 border-t border-white/20 pt-6 text-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-medium marker:hidden">
+                What to send, and how we keep it
+                <span aria-hidden className="text-xl font-light transition-transform group-open:rotate-45">+</span>
+              </summary>
               <p className="mt-1 text-white/65">One recent bill is enough for the free audit. For the full plan, we ask for:</p>
               <ul className="mt-3 space-y-1.5">
                 {[
@@ -229,9 +237,9 @@ export default async function HomePage() {
                 ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(152_45%_62%)]" />{t}</li>)}
               </ul>
               <p className="mt-3 text-white/65">
-                Used only for your audit, never shared or sold, deleted on request. Need an NDA first? Send yours and we&rsquo;ll sign it before you share anything.
+                Used only for your audit, never shared or sold, deleted on request.
               </p>
-            </div>
+            </details>
           </div>
           <div className="self-start rounded-md bg-white p-6 text-foreground sm:p-8">
             <p className="font-display text-2xl font-medium">Or leave your number</p>

@@ -207,7 +207,7 @@ export function PowerDealsSection() {
               <h3 className="font-semibold">For developers and plant owners</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {[
-                  "Business buyers whose bills, load and tariff we have already read",
+                  "Buyers who come through our bill audit first: bills, load and tariff read before any introduction",
                   "A landed-cost case for each buyer, built on the regulator's own charges",
                   "Group captive structuring: the 26% ownership and 51% consumption tests, buyer by buyer",
                   "Help with the buyer's open access application and approvals",
