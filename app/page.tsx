@@ -135,7 +135,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Who you&rsquo;ll deal with</h2>
             <p className="mt-3 text-muted-foreground">
-              A small, founder-led advisory. No call centre, no sales team working a quota.
+              A small advisory. No call centre, no sales team working a quota.
             </p>
             <Link href="/about/" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
               About Deft Power Solutions <ArrowRight className="h-4 w-4" />
@@ -143,7 +143,7 @@ export default function HomePage() {
           </div>
           <dl className="grid gap-6 sm:grid-cols-3">
             {[
-              ["A person reads your bill", "Every report is checked and sent by the founder. Your WhatsApp and email go straight to the founder."],
+              ["A person reads your bill", "Every report is checked and sent by our team. Your WhatsApp and email go straight to our team."],
               ["Any state, any DISCOM", "We read the tariff order for your state and DISCOM. Haryana, Maharashtra and UP tables are already on this site; for other states we read the order when your bill arrives."],
               ["Licensed partners where the law needs them", "Power is sold by licensed traders and developers who sign with you directly. We advise and run the process; we never hold your money."],
             ].map(([t, b]) => (

@@ -8,7 +8,7 @@ export const metadata = {
   alternates: { canonical: "/about/" },
   title: "About Deft Power Solutions",
   description:
-    "An independent, founder-led electricity cost advisory for Indian businesses. We own no plant and sell no power; we are paid from the savings we find.",
+    "An independent electricity cost advisory for Indian businesses. We own no plant and sell no power; we are paid from the savings we find.",
 };
 
 const FACTS: [string, string][] = [
@@ -34,7 +34,7 @@ const FACTS: [string, string][] = [
   ],
   [
     "Who you'll deal with",
-    "A small, founder-led team. Every audit report is checked and sent by the founder, and WhatsApp and email go straight to the founder. Power is sold by licensed traders and developers who sign with you directly.",
+    "A small team. Every audit report is checked and sent by our team, and WhatsApp and email go straight to our team. Power is sold by licensed traders and developers who sign with you directly.",
   ],
 ];
 
