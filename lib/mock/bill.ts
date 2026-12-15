@@ -87,5 +87,71 @@ export const SAMPLE_FIELDS: ExtractedField[] = [
   { key: "meterNumber", label: "Meter number & multiplying factor", group: "Meter & dates", value: "MH29-7741203 (MF 1)", confidence: 0.79 },
 ];
 
+/**
+ * An illustrative DHBVN (Haryana) HT industrial bill, Nov 2026. The tariff
+ * figures are the real FY 2026-27 ones (HERC order of 25 Mar 2026: HT Supply at
+ * 11 kV ₹6.95/kVAh, fixed charge ₹290/kVA of contract demand). The plant,
+ * meter readings and amounts are made up. Taxes and fuel adjustment are left
+ * at zero because they vary by month and district.
+ */
+const HR_ROWS: [string, string][] = [
+  ["consumerNumber", "HR-0000-4821"],
+  ["consumerName", "Acme Auto Components Pvt Ltd"],
+  ["address", "Sector 8, IMT Manesar, Gurugram 122051"],
+  ["discom", "DHBVN"],
+  ["tariffCategory", "HT Supply (above 50 kW)"],
+  ["supplyVoltage", "HT (11 kV)"],
+  ["sanctionedLoadKw", "900"],
+  ["contractDemandKva", "1000"],
+  ["billingDemandKva", "1000"],
+  ["maxDemandKva", "640"],
+  ["mdDateTime", "14-11-2026 19:45"],
+  ["energyKwh", "260000"],
+  ["reactiveKvarh", "94400"],
+  ["apparentKvah", "276600"],
+  ["powerFactor", "0.94"],
+  ["loadFactorPct", "60"],
+  ["fixedDemandCharges", "290000"],
+  ["energyCharges", "1922370"],
+  ["wheelingCharges", "0"],
+  ["crossSubsidySurcharge", "0"],
+  ["additionalSurcharge", "0"],
+  ["pfPenaltyAmt", "0"],
+  ["pfPenaltyRatePct", "0"],
+  ["todPeakKwh", "0"],
+  ["todOffPeakKwh", "0"],
+  ["todNormalKwh", "0"],
+  ["todPeakRate", "0"],
+  ["todOffPeakRate", "0"],
+  ["todShoulderRate", "0"],
+  ["facFppca", "0"],
+  ["electricityDuty", "0"],
+  ["meterRent", "0"],
+  ["transformerLossPct", "0"],
+  ["arrears", "0"],
+  ["latePaymentSurcharge", "0"],
+  ["earlyPaymentRebate", "0"],
+  ["netMeteringCredit", "0"],
+  ["totalAmountDue", "2212370"],
+  ["billDate", "05-12-2026"],
+  ["dueDate", "20-12-2026"],
+  ["billingPeriodDays", "30"],
+  ["meterNumber", "HR-11-0000 (MF 2)"],
+];
+const HR_VALUES = new Map(HR_ROWS);
+export const HARYANA_SAMPLE_FIELDS: ExtractedField[] = SAMPLE_FIELDS.map((f) => ({
+  ...f,
+  value: HR_VALUES.get(f.key) ?? f.value,
+}));
+
+export type SampleKey = "haryana" | "maharashtra";
+export const SAMPLES: Record<SampleKey, { label: string; discom: string; fields: ExtractedField[] }> = {
+  haryana: { label: "Haryana", discom: "DHBVN, Gurugram", fields: HARYANA_SAMPLE_FIELDS },
+  maharashtra: { label: "Maharashtra", discom: "MSEDCL, Pune", fields: SAMPLE_FIELDS },
+};
+export function isSampleKey(v: string | null | undefined): v is SampleKey {
+  return v === "haryana" || v === "maharashtra";
+}
+
 // The diagnosis engine now lives in lib/diagnosis.ts (the full 58-check
 // taxonomy). This module only provides the sample bill + field definitions.

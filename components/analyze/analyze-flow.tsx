@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { SAMPLES, isSampleKey, type SampleKey } from "@/lib/mock/bill";
 import { GROUP_ORDER, bills, type ExtractedField, type PlanLimit } from "@/lib/api/bills";
 import { UpgradePrompt } from "@/components/app/upgrade-prompt";
 import { tasks } from "@/lib/api/tasks";
@@ -30,6 +31,7 @@ import { billfetch, type Biller } from "@/lib/api/billfetch";
 import { corrections } from "@/lib/api/corrections";
 import { isApiConfigured } from "@/lib/api/client";
 import { LeadForm } from "@/components/lead/lead-form";
+import { CONTACT, whatsappLink } from "@/lib/contact";
 import { arithmeticChecks, type BillCheck } from "@/lib/bill-checks";
 import { useToast } from "@/components/ui/toast";
 import { fullDiagnose } from "@/lib/diagnosis";
@@ -68,8 +70,10 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
   );
   // Set when extraction fell back to the sample (no backend / unreadable file).
   const [notice, setNotice] = React.useState<string | null>(null);
+  // Which illustrative sample is showing (Haryana or Maharashtra), if any.
+  const [sampleKey, setSampleKey] = React.useState<SampleKey | null>(null);
   // Name of a real bill we could not read automatically; it goes to a human.
-  const [manualFile, setManualFile] = React.useState<string | null>(null);
+  const [manualFile, setManualFile] = React.useState<File | null>(null);
   // Pristine extracted values + context, for the corrections-capture loop.
   const origin = React.useRef<{
     originalFields: ExtractedField[];
@@ -89,7 +93,7 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
       // A real bill we couldn't read must never be swapped for the sample:
       // route it to an engineer instead.
       if (file && !out.live) {
-        setManualFile(file.name);
+        setManualFile(file);
         setStep("manual");
         return;
       }
@@ -114,6 +118,27 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
     [],
   );
 
+  // Open an illustrative sample straight on the result screen.
+  const openSample = React.useCallback((key: SampleKey) => {
+    const f = SAMPLES[key].fields;
+    setFields(f.map((x) => ({ ...x })));
+    origin.current = { originalFields: f.map((x) => ({ ...x })), provider: "sample", model: "", source: "sample", templateApplied: "" };
+    setNotice(null);
+    setSampleKey(key);
+    setStep("result");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("sample", key);
+      window.history.replaceState(null, "", url.toString());
+    }
+  }, []);
+
+  // /analyze/?sample=haryana|maharashtra opens that sample directly.
+  React.useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("sample");
+    if (isSampleKey(q)) openSample(q);
+  }, [openSample]);
+
   // BBPS / DISCOM-portal fetch (Stage G). Lands on the same review screen; the
   // panel handles its own loading/errors and only calls this on success.
   const onFetched = React.useCallback(
@@ -137,6 +162,10 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
     setNotice(null);
     setManualFile(null);
     origin.current = null;
+    setSampleKey(null);
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
     setStep("upload");
   }, [sampleFields]);
 
@@ -190,12 +219,12 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
 
       {step === "upload" && (
         <div className="space-y-6">
-          <UploadStep onPick={runExtract} />
+          <UploadStep onPick={runExtract} onSample={openSample} />
           {isApiConfigured() && <FetchPanel onFetched={onFetched} />}
         </div>
       )}
       {step === "extracting" && <ExtractingStep />}
-      {step === "manual" && <ManualStep fileName={manualFile} onReset={reset} />}
+      {step === "manual" && <ManualStep file={manualFile} onReset={reset} />}
       {step === "review" && (
         <ReviewStep
           fields={fields}
@@ -209,6 +238,8 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
         <ResultStep
           fields={fields}
           sample={origin.current?.source === "sample"}
+          sampleKey={sampleKey}
+          onSample={openSample}
           onBack={() => setStep("review")}
           onReset={reset}
         />
@@ -221,8 +252,10 @@ export function AnalyzeFlow({ sampleFields }: { sampleFields: ExtractedField[] }
 
 function UploadStep({
   onPick,
+  onSample,
 }: {
   onPick: (file: File | null, discomHint?: string) => void;
+  onSample: (key: SampleKey) => void;
 }) {
   const [dragging, setDragging] = React.useState(false);
   const [hint, setHint] = React.useState("");
@@ -261,8 +294,9 @@ function UploadStep({
         </div>
         <h2 className="text-lg font-semibold">Drop your electricity bill here</h2>
         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-          PDF or photo. We extract the 42 fields, flag anything uncertain for you to
-          confirm, and never need a signup to show you the result.
+          {isApiConfigured()
+            ? "PDF or photo. We extract the 42 fields, flag anything uncertain for you to confirm, and never need a signup to show you the result."
+            : "PDF or photo. A person reads it line by line against your state's tariff and sends the report on WhatsApp within one working day. Want to see what you get first? Open the sample audit below."}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Button onClick={() => inputRef.current?.click()}>
@@ -294,18 +328,29 @@ function UploadStep({
           className="h-9 w-full max-w-xs rounded-md border border-input bg-background px-3 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <option value="">Auto-detect</option>
-          {billers?.map((b) => (
-            <option key={b.id} value={b.id}>
-              {b.discom}
-            </option>
-          ))}
+          {billers &&
+            [...new Set(billers.map((b) => b.state))].map((st) => (
+              <optgroup key={st} label={st}>
+                {billers
+                  .filter((b) => b.state === st)
+                  .map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.discom}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
         </select>
       </div>
 
-      <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-        <span>No bill handy?</span>
-        <Button variant="link" className="h-auto p-0" onClick={() => onPick(null)}>
-          Try it with a sample bill
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        <span>No bill handy? See a sample audit:</span>
+        <Button variant="link" className="h-auto p-0" onClick={() => onSample("haryana")}>
+          Haryana (DHBVN)
+        </Button>
+        <span aria-hidden>·</span>
+        <Button variant="link" className="h-auto p-0" onClick={() => onSample("maharashtra")}>
+          Maharashtra (MSEDCL)
         </Button>
       </div>
       <p className="text-center text-xs text-muted-foreground">
@@ -317,19 +362,72 @@ function UploadStep({
 
 /* ------------------------------------------------------ Manual review */
 
-function ManualStep({ fileName, onReset }: { fileName: string | null; onReset: () => void }) {
+function ManualStep({ file, onReset }: { file: File | null; onReset: () => void }) {
+  const [canShare, setCanShare] = React.useState(false);
+  const [shared, setShared] = React.useState(false);
+  const name = file?.name ?? "your bill";
+  const waText = `Hi Deft Power Solutions, I'd like a free audit of my electricity bill. Sending it here (${name}).`;
+
+  React.useEffect(() => {
+    try {
+      setCanShare(!!file && typeof navigator !== "undefined" && !!navigator.canShare?.({ files: [file] }));
+    } catch {
+      setCanShare(false);
+    }
+  }, [file]);
+
+  async function shareFile() {
+    if (!file) return;
+    try {
+      await navigator.share({ files: [file], text: waText });
+      setShared(true);
+    } catch {
+      /* cancelled: the WhatsApp link below still works */
+    }
+  }
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Thanks, we'll review this bill</CardTitle>
+        <CardTitle>One more step: send us the bill</CardTitle>
         <CardDescription>
-          We couldn&rsquo;t read {fileName ? <strong>{fileName}</strong> : "this bill"} automatically, so a
-          person will check it line by line. Leave your details and we&rsquo;ll send your savings
-          report on WhatsApp within one working day.
+          We couldn&rsquo;t read <strong>{name}</strong> automatically. It is still only on your device, so it has not reached us
+          yet. Send it on WhatsApp and a person will check it line by line; the report comes back on WhatsApp within one working day.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        <LeadForm source="Bill upload (manual review)" note={fileName ? `Uploaded file: ${fileName}` : undefined} />
+        <div className="space-y-3">
+          {canShare && (
+            <Button size="lg" className="w-full sm:w-auto" onClick={shareFile}>
+              <FileText className="h-4 w-4" /> Send this bill (choose WhatsApp)
+            </Button>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size={canShare ? "default" : "lg"} variant={canShare ? "outline" : "default"}>
+              <a href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
+                Open WhatsApp {canShare ? "" : "and attach the bill"}
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Bill for a free audit")}&body=${encodeURIComponent(`Please find my electricity bill attached (${name}).`)}`}>
+                Email it instead
+              </a>
+            </Button>
+          </div>
+          {shared && <p className="text-sm text-primary">Sent. We&rsquo;ll reply on WhatsApp.</p>}
+          {!canShare && (
+            <p className="text-xs text-muted-foreground">
+              In the chat, tap the paperclip and attach {name}. WhatsApp: {CONTACT.phoneDisplay} · Email: {CONTACT.email}
+            </p>
+          )}
+        </div>
+        <div className="border-t pt-6">
+          <p className="mb-4 text-sm font-medium">Can&rsquo;t send it now? Leave your number and we&rsquo;ll ask for it.</p>
+          <LeadForm
+            source="Bill upload (not read automatically)"
+            note={`Visitor tried to upload ${name}. The file did NOT reach us: ask them for it on WhatsApp.`}
+          />
+        </div>
         <Button variant="ghost" onClick={onReset}>
           <ArrowLeft className="h-4 w-4" /> Back, or try the sample bill
         </Button>
@@ -650,11 +748,15 @@ function ReviewStep({
 function ResultStep({
   fields,
   sample,
+  sampleKey,
+  onSample,
   onBack,
   onReset,
 }: {
   fields: ExtractedField[];
   sample: boolean;
+  sampleKey: SampleKey | null;
+  onSample: (key: SampleKey) => void;
   onBack: () => void;
   onReset: () => void;
 }) {
@@ -711,13 +813,37 @@ function ResultStep({
     <div className="space-y-6">
       {sample && (
         <div className="flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
-          <p>
-            <strong>Sample report.</strong> This is an illustrative factory bill, not yours.
-            Send us your own bill for a free audit.
-          </p>
-          <Button size="sm" asChild>
-            <Link href="/contact">Get my free audit</Link>
-          </Button>
+          <div className="space-y-2">
+            <p>
+              <strong>Sample audit, illustrative.</strong> The plant and its readings are made up; the tariff
+              rates are the real FY 2026-27 ones for {sampleKey === "haryana" ? "DHBVN (HERC order, 25 Mar 2026)" : "MSEDCL (MERC order, 25 Mar 2026)"}.
+              We work in every state; send your own bill for a free audit.
+            </p>
+            <div className="flex flex-wrap gap-2 print:hidden" role="group" aria-label="Choose a sample">
+              {(Object.keys(SAMPLES) as SampleKey[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => onSample(k)}
+                  aria-pressed={sampleKey === k}
+                  className={cn(
+                    "rounded-full border px-3 py-1 text-xs font-medium",
+                    sampleKey === k ? "border-amber-900 bg-amber-900 text-amber-50" : "border-amber-400 bg-white/60 hover:bg-white",
+                  )}
+                >
+                  {SAMPLES[k].label} · {SAMPLES[k].discom}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2 print:hidden">
+            <Button size="sm" variant="outline" className="bg-white" onClick={() => window.print()}>
+              Save as PDF
+            </Button>
+            <Button size="sm" asChild>
+              <Link href="/contact">Get my free audit</Link>
+            </Button>
+          </div>
         </div>
       )}
       {/* Headline — what you're overpaying NOW (recoverable) */}

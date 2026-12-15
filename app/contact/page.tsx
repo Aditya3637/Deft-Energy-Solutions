@@ -58,11 +58,25 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+          <div id="what-to-send" className="mt-10 rounded-md border border-ink/15 bg-white p-5 text-sm">
+            <p className="font-semibold">For energy managers: what we&rsquo;ll ask for</p>
+            <p className="mt-1 text-muted-foreground">One bill is enough for the free audit. For the full plan:</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5">
+              <li>12 months of bills</li>
+              <li>15-minute meter data (your DISCOM or meter vendor can export it)</li>
+              <li>Your contract demand sanction letter</li>
+              <li>The single-line diagram of your electrical network</li>
+            </ul>
+            <p className="mt-3 text-muted-foreground">
+              Used only for your audit, never shared or sold, deleted on request, in line with India&rsquo;s DPDP Act.
+              Need an NDA first? Send yours and we&rsquo;ll sign it before you share anything.
+            </p>
+          </div>
         </div>
         <div className="self-start rounded-md border border-ink/15 bg-white p-6 sm:p-8 lg:sticky lg:top-24">
           <p className="text-lg font-semibold">Or leave your number</p>
           <p className="mt-1 text-sm text-muted-foreground">We call within one working day.</p>
-          <div className="mt-5"><LeadForm source="Contact page" /></div>
+          <div className="mt-5"><LeadForm source="Contact page" variant="short" /></div>
         </div>
       </section>
     </PublicShell>

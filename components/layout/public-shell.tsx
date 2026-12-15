@@ -16,10 +16,10 @@ const NAV = [
 ];
 
 const FOOTER: { h: string; links: [string, string][] }[] = [
-  { h: "Businesses", links: [["Free bill audit", "/contact"], ["Solutions", "/solutions"], ["Sample report", "/analyze"], ["ROI calculator", "/roi-calculator"], ["How we charge", "/pricing"]] },
+  { h: "Businesses", links: [["Free bill audit", "/contact"], ["Solutions", "/solutions"], ["See a sample audit", "/analyze/?sample=haryana"], ["ROI calculator", "/roi-calculator"], ["How we charge", "/pricing"]] },
   { h: "Power deals", links: [["How a PPA deal works", "/ppa"], ["Buy green power", "/green-power/buy"], ["For generators", "/green-power/sell"], ["Green power hub", "/green-power"]] },
   { h: "Data", links: [["Developer pipeline", "/data"], ["Capacity by state", "/green-power/supply-tracker"], ["Power Cost Tracker", "/updates"], ["Methodology", "/green-power/methodology"]] },
-  { h: "Learn", links: [["Guides", "/guides"], ["FAQ", "/#faq"], ["Contact", "/contact"]] },
+  { h: "Learn", links: [["About us", "/about"], ["Guides", "/guides"], ["FAQ", "/#faq"], ["Contact", "/contact"]] },
 ];
 
 /**
@@ -29,7 +29,7 @@ const FOOTER: { h: string; links: [string, string][] }[] = [
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="print:hidden sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Brand />
           <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex">
@@ -89,13 +89,13 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp us"
-        className="fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-[#25D366] text-ink shadow-lg transition-transform hover:-translate-y-0.5 sm:h-12 sm:w-auto sm:px-5"
+        className="print:hidden fixed bottom-4 right-4 z-40 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-[#25D366] text-ink shadow-lg transition-transform hover:-translate-y-0.5 sm:h-12 sm:w-auto sm:px-5"
       >
         <MessageCircle className="h-6 w-6 sm:h-5 sm:w-5" />
         <span className="hidden text-sm font-medium sm:inline">WhatsApp your bill</span>
       </a>
 
-      <footer className="bg-ink text-background">
+      <footer className="print:hidden bg-ink text-background">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <p className="font-display text-xl font-semibold">Deft Power Solutions</p>

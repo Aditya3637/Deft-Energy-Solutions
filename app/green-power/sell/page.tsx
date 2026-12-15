@@ -29,13 +29,14 @@ export default function SellGreenPowerPage() {
               "Help with the buyer's open access application and approvals",
             ].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{t}</li>)}
           </ul>
-          <h2 className="mt-8 font-semibold">What to send</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-            <li>Technology, MW free and the state the plant is in</li>
-            <li>Connected to the inter-state (ISTS) or state grid</li>
-            <li>Operating, or expected start date</li>
-            <li>The deal types you can offer: group captive, third-party open access, other</li>
-          </ul>
+          <div className="mt-8 rounded-md border border-ink/15 bg-muted/30 p-4 text-sm">
+            <p className="font-semibold">Is your plant already in our list?</p>
+            <p className="mt-1 text-muted-foreground">
+              Our data desk tracks plants on the inter-state grid (from CTUIL) and on state grids (from HERC, UPERC and
+              KREDL orders), company-level only. Check what we already know before you fill this in.
+            </p>
+            <Link href="/data/" className="mt-2 inline-block font-medium text-primary hover:underline">See the plant lists</Link>
+          </div>
           <p className="mt-6 text-sm"><Link href="/ppa/" className="font-medium text-primary hover:underline">How a PPA deal works</Link></p>
           <p className="mt-6 text-sm text-muted-foreground">
             We don&rsquo;t publish anything about your project. Businesses sign directly with you. Any fee you pay us is
@@ -45,9 +46,10 @@ export default function SellGreenPowerPage() {
         <div className="rounded-md border border-ink/15 bg-white p-6">
           <LeadForm
             source="gp-sell: Green power, sell page"
-            note="Seller enquiry: plant details to follow by phone or email."
-            submitLabel="Send"
+            note="Seller enquiry"
+            submitLabel="Send plant details"
             hideBill
+            variant="seller"
             sentText="Thanks. We'll be in touch within two working days."
           />
         </div>

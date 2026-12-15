@@ -1,3 +1,4 @@
+import { ServicesSection, AuditChecksSection, QualifierSection, GccSection, WhyIndependentSection, GuidesSection } from "@/components/marketing/home-sections";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -257,6 +258,12 @@ export default function SolutionsPage() {
           </div>
         </div>
       </section>
+      <ServicesSection />
+      <AuditChecksSection />
+      <QualifierSection />
+      <GccSection />
+      <WhyIndependentSection />
+      <GuidesSection />
     </PublicShell>
   );
 }

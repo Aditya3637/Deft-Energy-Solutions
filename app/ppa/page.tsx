@@ -1,3 +1,4 @@
+import { DealStructureSection, PowerDealsSection } from "@/components/marketing/home-sections";
 import Link from "next/link";
 
 import { istsTotals } from "@/lib/ists-summary";
@@ -155,6 +156,9 @@ export default function PpaPage() {
         </div>
       </section>
 
+      <DealStructureSection />
+      <PowerDealsSection />
+
       <section className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">The terms we check before anyone signs</h2>
@@ -171,8 +175,8 @@ export default function PpaPage() {
           <Link href="/pricing" className="mt-3 inline-block text-sm font-medium text-primary hover:underline">How we charge</Link>
           <h2 className="mt-6 font-semibold">Where we work</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Business buyers in Haryana, Delhi NCR, Maharashtra and Uttar Pradesh, where we track every tariff row; generators anywhere
-            that can deliver to them. <Link href="/green-power/supply-tracker/" className="text-primary hover:underline">See capacity by state</Link>.
+            Business buyers across India. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read
+            the order for any other state when your bill arrives. Generators anywhere that can deliver to them. <Link href="/green-power/supply-tracker/" className="text-primary hover:underline">See capacity by state</Link>.
           </p>
         </div>
       </section>

@@ -6,7 +6,7 @@ export const metadata = {
   alternates: { canonical: "/analyze/" },
   title: "Analyze a bill",
   description:
-    "Upload an electricity bill and get an instant diagnosis with quantified savings — no signup.",
+    "Send an electricity bill for a free audit, or open a sample audit for Haryana (DHBVN) or Maharashtra (MSEDCL).",
 };
 
 export default async function AnalyzePage() {

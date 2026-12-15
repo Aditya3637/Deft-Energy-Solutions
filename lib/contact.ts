@@ -32,7 +32,7 @@ export type Lead = {
 /** Sends a lead; resolves true when the founder inbox accepted it. */
 export async function submitLead(lead: Lead): Promise<boolean> {
   const message = [
-    `Company: ${lead.company}`,
+    `Company: ${lead.company || "(not given)"}`,
     lead.state ? `State: ${lead.state}` : "",
     lead.monthlyBill ? `Monthly bill: ${lead.monthlyBill}` : "",
     `Came from: ${lead.source}`,
@@ -46,7 +46,7 @@ export async function submitLead(lead: Lead): Promise<boolean> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         form_type: "energy",
-        name: lead.name,
+        name: lead.name || "(name not given)",
         email: lead.email ?? "",
         phone: lead.phone,
         company_or_firm: lead.company,

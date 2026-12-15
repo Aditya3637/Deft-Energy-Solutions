@@ -80,6 +80,13 @@ function pf01(n: (k: string) => number): number {
   return p > 1.5 ? p / 100 : p;
 }
 
+/** Haryana (DHBVN/UHBVN) bills fixed charges on the full contract demand and
+ *  energy on kVAh, so some checks read differently there. */
+function isHaryana(fields: ExtractedField[]): boolean {
+  const d = str(fields, "discom");
+  return d.includes("DHBVN") || d.includes("UHBVN");
+}
+
 /** Demand charge rate read from THIS bill (₹/kVA/month); falls back if absent. */
 function ratePerKva(n: (k: string) => number): number {
   const bd = n("billingDemandKva");
@@ -122,7 +129,10 @@ const detectors: Record<string, Det> = {
   // demand exceeds both recorded MD and the tariff's contract-demand floor
   // (~75% of CD). Without CD we can't tell an error from a legitimate floor, so
   // we don't flag it (avoids false-positives on normal floor-based billing).
-  "1.3": (n) => {
+  "1.3": (n, fields) => {
+    // In Haryana the fixed charge is on the full contract demand by tariff
+    // design, so billed demand above recorded demand is not an error there.
+    if (isHaryana(fields)) return { status: "healthy", note: "Fixed charge is on contract demand in Haryana" };
     const bd = n("billingDemandKva");
     const md = n("maxDemandKva");
     const cd = n("contractDemandKva");
@@ -156,8 +166,15 @@ const detectors: Record<string, Det> = {
     const kwh = n("energyKwh");
     const ec = n("energyCharges");
     if (pf > 0 && pf < 0.95 && kwh > 0 && kvah > kwh && ec > 0) {
-      const rate = ec / kwh;
-      return { status: "loss", annualINR: Math.round((kvah - kwh) * rate * 12), note: "kVAh billed above kWh used" };
+      // Realistic target: 0.99 with capacitor banks, not unity.
+      const target = kwh / 0.99;
+      if (kvah <= target) return { status: "healthy" };
+      const rate = ec / kvah;
+      return {
+        status: "loss",
+        annualINR: Math.round((kvah - target) * rate * 12),
+        note: `Power factor ${pf.toFixed(2)}: you are billed on kVAh, so every unit costs more. Raising it to 0.99 cuts about ${Math.round(kvah - target).toLocaleString("en-IN")} kVAh a month`,
+      };
     }
     return { status: "healthy" };
   },
@@ -185,6 +202,23 @@ const detectors: Record<string, Det> = {
     const anyTod = n("todPeakKwh") + n("todOffPeakKwh") + n("todNormalKwh");
     const ec = n("energyCharges");
     const eligible = str(fields, "supplyVoltage").includes("HT") || n("sanctionedLoadKw") >= 100;
+    if (isHaryana(fields)) {
+      // Haryana's lever is the winter night concession (DHBVN D-13/2026):
+      // Nov–Mar, 10 pm–5:30 am, extra units over the same month last year at
+      // ₹4.25/kVAh (11/33 kV) instead of the normal HT rate. Assumes 10% of
+      // monthly use moves to night for the 5 months; needs a ToD-capable meter.
+      const kvah = n("apparentKvah");
+      const rate = kvah > 0 ? ec / kvah : 0;
+      const v = str(fields, "supplyVoltage");
+      const night = v.includes("66") || v.includes("132") || v.includes("220") ? 3.75 : 4.25;
+      return anyTod === 0 && eligible && kvah > 0 && rate > night
+        ? {
+            status: "loss",
+            annualINR: Math.round(kvah * 0.1 * (rate - night) * 5),
+            note: `Winter night concession not used: extra units from 10 pm to 5:30 am (Nov–Mar) cost ₹${night}/kVAh instead of ₹${rate.toFixed(2)}. Figure assumes 10% of monthly use moves to night; needs a time-of-day meter`,
+          }
+        : { status: "healthy" };
+    }
     return anyTod === 0 && ec > 0 && n("maxDemandKva") > 0 && eligible
       ? { status: "loss", annualINR: Math.round(ec * 0.05 * 12), note: "No ToD slabs shown — if eligible, ToD-aware scheduling can cut energy cost" }
       : { status: "healthy" };

@@ -29,6 +29,7 @@ export function LeadForm({
   submitLabel = "Get my free bill audit",
   sentText,
   hideBill = false,
+  variant = "full",
 }: {
   source: string;
   note?: string;
@@ -37,7 +38,11 @@ export function LeadForm({
   sentText?: string;
   /** Hide the monthly-bill question (seller forms). */
   hideBill?: boolean;
+  /** short: phone + state only, the rest optional. seller: adds plant details. */
+  variant?: "full" | "short" | "seller";
 }) {
+  const short = variant === "short";
+  const seller = variant === "seller";
   const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "error">("idle");
   // ?src=<channel> on the page URL tags the lead (outreach, guide, tracker), so we can count leads per channel.
   const [src, setSrc] = React.useState<string | null>(null);
@@ -59,7 +64,16 @@ export function LeadForm({
       state: get("state") || undefined,
       monthlyBill: get("bill") || undefined,
       source: src ? `${source} (src=${src})` : source,
-      note,
+      note: seller
+        ? [
+            note,
+            `Technology: ${get("tech") || "-"}`,
+            `MW available: ${get("mw") || "-"}`,
+            `Grid: ${get("grid") || "-"}`,
+            `Status: ${get("cod_status") || "-"}${get("cod") ? ` (start ${get("cod")})` : ""}`,
+            `Deal types: ${f.getAll("deals").map(String).join(", ") || "-"}`,
+          ].filter(Boolean).join(" | ")
+        : note,
     });
     setStatus(ok ? "sent" : "error");
   }
@@ -92,15 +106,15 @@ export function LeadForm({
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor="lead-name">Your name</Label>
-          <Input id="lead-name" name="name" required autoComplete="name" />
+        <div className={"space-y-1.5 " + (short ? "order-2" : "")}>
+          <Label htmlFor="lead-name">Your name{short && " (optional)"}</Label>
+          <Input id="lead-name" name="name" required={!short} autoComplete="name" />
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="lead-company">Company</Label>
-          <Input id="lead-company" name="company" required autoComplete="organization" />
+        <div className={"space-y-1.5 " + (short ? "order-2" : "")}>
+          <Label htmlFor="lead-company">Company{short && " (optional)"}</Label>
+          <Input id="lead-company" name="company" required={!short} autoComplete="organization" />
         </div>
-        <div className="space-y-1.5">
+        <div className={"space-y-1.5 " + (short ? "order-1" : "")}>
           <Label htmlFor="lead-phone">Phone / WhatsApp</Label>
           <Input
             id="lead-phone"
@@ -112,21 +126,21 @@ export function LeadForm({
             autoComplete="tel"
           />
         </div>
-        <div className="space-y-1.5">
+        <div className={"space-y-1.5 " + (short ? "order-2" : "")}>
           <Label htmlFor="lead-email">Email (optional)</Label>
           <Input id="lead-email" name="email" type="email" autoComplete="email" />
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="lead-state">State</Label>
-          <select id="lead-state" name="state" className={selectClass} defaultValue="">
+        <div className={"space-y-1.5 " + (short ? "order-1" : "")}>
+          <Label htmlFor="lead-state">{seller ? "State the plant is in" : "State"}</Label>
+          <select id="lead-state" name="state" className={selectClass} defaultValue="" required={short || seller}>
             <option value="">Select</option>
             {STATES.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
         </div>
-        {!hideBill && <div className="space-y-1.5">
-          <Label htmlFor="lead-bill">Monthly electricity bill</Label>
+        {!hideBill && <div className={"space-y-1.5 " + (short ? "order-2" : "")}>
+          <Label htmlFor="lead-bill">Monthly electricity bill{short && " (optional)"}</Label>
           <select id="lead-bill" name="bill" className={selectClass} defaultValue="">
             <option value="">Select</option>
             {BILL_BANDS.map((b) => (
@@ -135,6 +149,55 @@ export function LeadForm({
           </select>
         </div>}
       </div>
+      {seller && (
+        <fieldset className="grid gap-4 border-t border-ink/10 pt-4 sm:grid-cols-2">
+          <legend className="sr-only">Plant details</legend>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-tech">Technology</Label>
+            <select id="lead-tech" name="tech" className={selectClass} defaultValue="" required>
+              <option value="">Select</option>
+              {["Solar", "Wind", "Wind-solar hybrid", "Storage (BESS)", "Solar + storage", "Other"].map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-mw">MW free to contract</Label>
+            <Input id="lead-mw" name="mw" type="number" min="0" step="0.1" inputMode="decimal" required />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-grid">Connected to</Label>
+            <select id="lead-grid" name="grid" className={selectClass} defaultValue="" required>
+              <option value="">Select</option>
+              <option>Inter-state grid (ISTS)</option>
+              <option>State grid (intra-state)</option>
+              <option>Not decided yet</option>
+            </select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-status">Where it stands</Label>
+            <select id="lead-status" name="cod_status" className={selectClass} defaultValue="" required>
+              <option value="">Select</option>
+              <option>Operating</option>
+              <option>Under construction</option>
+              <option>Connectivity granted, not started</option>
+              <option>Early development</option>
+            </select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lead-cod">Start date, if not operating (optional)</Label>
+            <Input id="lead-cod" name="cod" type="month" />
+          </div>
+          <div className="space-y-1.5 sm:col-span-2">
+            <span className="text-sm font-medium">Deal types you can offer</span>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm">
+              {["Group captive", "Third-party open access PPA", "Through a licensed trader", "Other"].map((d) => (
+                <label key={d} className="inline-flex items-center gap-2">
+                  <input type="checkbox" name="deals" value={d} className="h-4 w-4 accent-[hsl(var(--primary))]" /> {d}
+                </label>
+              ))}
+            </div>
+          </div>
+        </fieldset>
+      )}
       {status === "error" && (
         <p className="text-sm text-destructive" role="alert">
           That didn&rsquo;t go through. Please WhatsApp or call us on {CONTACT.phoneDisplay}.
@@ -154,7 +217,7 @@ export function LeadForm({
         </a>
       </div>
       <p className="text-xs text-muted-foreground">
-        We use these details only to contact you about your bill. No spam, no sharing.
+        We use these details only to contact you about {seller ? "your project" : "your bill"}. No spam, no sharing.
       </p>
     </form>
   );
