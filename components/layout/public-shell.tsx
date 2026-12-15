@@ -29,7 +29,7 @@ const FOOTER: { h: string; links: [string, string][] }[] = [
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="print:hidden sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="print:hidden sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
           <Brand />
           <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex">

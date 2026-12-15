@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, IBM_Plex_Sans } from "next/font/google";
+import { Caveat, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-brand", display: "swap" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const plexSerif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-display", display: "swap" });
 const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand", display: "swap" });
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { SiteAnalytics } from "@/components/site-analytics";
@@ -78,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plex.variable} ${bricolage.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${plex.variable} ${plexSerif.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body className="font-sans">
         <a
           href="#main-content"

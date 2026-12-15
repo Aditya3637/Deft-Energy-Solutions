@@ -208,3 +208,27 @@
     .marker-note { animation: none; opacity: 1; }
   }
 }
+
+/* ── Home redesign (Dec 2026): photo duotone, blueprint, chart motion ───── */
+.duotone { position: relative; background: hsl(var(--ink)); }
+.duotone img { filter: grayscale(1) contrast(1.15) brightness(0.9); mix-blend-mode: luminosity; opacity: 0.55; }
+.duotone::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, hsl(var(--ink) / 0.92) 0%, hsl(var(--ink) / 0.55) 55%, hsl(158 64% 25% / 0.35) 100%); }
+.blueprint {
+  background-image:
+    linear-gradient(to right, hsl(0 0% 100% / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(0 0% 100% / 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grow-x { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+  .grow-y { transform-box: fill-box; transform-origin: center bottom; transform: scaleY(0); transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+  [data-inview="true"] .grow-x { transform: scaleX(1); }
+  [data-inview="true"] .grow-y { transform: scaleY(1); }
+  .draw-line { stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 1.6s ease-out; }
+  [data-inview="true"] .draw-line { stroke-dashoffset: 0; }
+  .fade-swap { animation: fade-swap 0.45s ease-out; }
+  @keyframes fade-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+.duotone-soft img { opacity: 0.85; filter: grayscale(1) contrast(1.25) brightness(1.05); }
+.duotone-soft::after { background: linear-gradient(180deg, hsl(var(--ink) / 0.15) 0%, hsl(158 64% 25% / 0.45) 100%); }
