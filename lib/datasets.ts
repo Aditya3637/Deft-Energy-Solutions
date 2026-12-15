@@ -1,16 +1,17 @@
 /**
- * The four downloadable datasets. Public pages show summaries; the full files
+ * The downloadable datasets. Public pages show summaries; the full files
  * (Excel) unlock after a visitor confirms their email (see lib/data-access.ts).
  * Kept free of server-only imports so client components can read the catalogue.
  */
 import { ISTS_PLANTS, ISTS_SOURCE } from "@/lib/ists-pipeline";
+import { KARNATAKA_INSTS, STATE_GRID_PLANTS, STATE_GRID_READ, STATE_GRID_SCHEMES, sourceById } from "@/lib/state-grid-plants";
 import { CAPACITY_AS_ON, CAPACITY_BY_STATE, CAPACITY_SOURCE, INDIA_TOTAL } from "@/lib/re-capacity";
 import { TARIFFS, TARIFFS_CHECKED } from "@/lib/tariffs";
 import { UPDATES } from "@/lib/updates";
 
 const BASE = "https://deftpowersolutions.com";
 
-export type DatasetSlug = "ists-developer-pipeline" | "business-tariffs-2026-27" | "renewable-capacity-by-state" | "power-cost-tracker";
+export type DatasetSlug = "ists-developer-pipeline" | "state-grid-plants" | "business-tariffs-2026-27" | "renewable-capacity-by-state" | "power-cost-tracker";
 
 export type Dataset = {
   slug: DatasetSlug;
@@ -31,6 +32,15 @@ export const DATASETS: Dataset[] = [
     asOf: ISTS_SOURCE.read,
     source: "CTUIL",
     sourceUrl: ISTS_SOURCE.url,
+  },
+  {
+    slug: "state-grid-plants",
+    title: "State-grid (intra-state) plants: Haryana, UP, Karnataka",
+    blurb: "Solar parks and plants on the state grid, kept apart from ISTS: developer, location, MW, who buys the power and where each stands, every row tied to a regulator order.",
+    rows: STATE_GRID_PLANTS.length + STATE_GRID_SCHEMES.length + KARNATAKA_INSTS.rows.length,
+    asOf: STATE_GRID_READ,
+    source: "HERC, UPERC orders; KREDL",
+    sourceUrl: `${BASE}/data/#state-grid`,
   },
   {
     slug: "business-tariffs-2026-27",
@@ -73,6 +83,21 @@ export function sheetFor(slug: DatasetSlug): Sheet {
         header: ["State", "Developer (as published)", "Technology", "Installed capacity (as published)", "Connectivity MW", "Grid substation", "CTUIL application ID", "Expected effective date"],
         rows: ISTS_PLANTS.map((p) => [p.state, p.developer, p.type, p.installed, p.mw, p.substation, p.appId, p.date]),
       };
+    case "state-grid-plants": {
+      const src = (id: string) => sourceById(id);
+      return {
+        name: "State-grid plants",
+        title: "State-grid (intra-state) renewable plants: Haryana, Uttar Pradesh, Karnataka",
+        note: `Separate from the CTUIL ISTS list. Each row is read from the primary document named in its row (state regulator orders, KREDL). Read ${STATE_GRID_READ}. Status is as the order records it on its date; check the order before relying on a row. Programme rows and Karnataka rows are totals, not single plants.`,
+        header: ["State", "Developer / programme", "Group (if named in the order)", "Location", "Technology", "MW", "How the power is sold", "Where it stands", "Source", "Source date", "Source URL"],
+        rows: [
+          ...STATE_GRID_PLANTS.map((p) => [p.state, p.developer, p.group ?? "", p.location, p.type, p.mw, p.route, p.status, src(p.source).title, src(p.source).date, src(p.source).url]),
+          ...STATE_GRID_SCHEMES.map((x) => [x.state, x.name, "", "", "", x.mw, "Programme total", x.detail, src(x.source).title, src(x.source).date, src(x.source).url]),
+          ...KARNATAKA_INSTS.rows.map((r) => ["Karnataka", `State grid (InSTS): ${r.type}`, "", "", r.type, r.balance, "State total, not yet commissioned",
+            `Allotted ${r.allotted} MW, commissioned ${r.commissioned} MW (${KARNATAKA_INSTS.asOf})`, src(KARNATAKA_INSTS.source).title, src(KARNATAKA_INSTS.source).date, src(KARNATAKA_INSTS.source).url]),
+        ],
+      };
+    }
     case "business-tariffs-2026-27":
       return {
         name: "Tariffs 2026-27",

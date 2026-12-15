@@ -4,6 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { DataAccessForm } from "@/components/data/data-access-form";
 import { DownloadButton } from "@/components/data/download-button";
 import { StateExplorer } from "@/components/data/state-explorer";
+import { StateGridExplorer } from "@/components/data/state-grid-explorer";
 import { PublicShell } from "@/components/layout/public-shell";
 import { Newsletter } from "@/components/marketing/newsletter";
 import { whatsappLink } from "@/lib/contact";
@@ -77,6 +78,9 @@ export default function DataPage() {
             <a href="#explorer" className="inline-flex items-center rounded-md bg-background px-5 py-2.5 text-sm font-medium text-ink hover:bg-background/90">
               Explore by state
             </a>
+            <a href="#state-grid" className="inline-flex items-center rounded-md border border-background/40 px-5 py-2.5 text-sm font-medium text-background hover:bg-background/10">
+              State-grid plants
+            </a>
             <DownloadButton slug="ists-developer-pipeline" label="the full list (Excel)" tone="dark" />
           </div>
         </div>
@@ -86,9 +90,11 @@ export default function DataPage() {
       <section id="explorer" className="scroll-mt-16 border-b border-ink/10">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-3xl">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">The pipeline, state by state</h2>
+            <p className="text-sm font-medium text-primary">List 1 of 2 · inter-state grid (ISTS)</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">ISTS plants, state by state</h2>
             <p className="mt-3 text-muted-foreground">
-              Pick a state to see who is building there, how much, and when each plant expects to connect. Rajasthan and Gujarat
+              These plants connect to the inter-state grid run by CTUIL, so their power can be sold to a buyer in any state. Plants on a
+              state&rsquo;s own grid are in the second list below. Pick a state to see who is building there, how much, and when each plant expects to connect. Rajasthan and Gujarat
               carry most of it; a business in Haryana or Delhi buying green power at scale will usually be buying from one of them.
             </p>
           </div>
@@ -100,6 +106,30 @@ export default function DataPage() {
             full ({t.plants} rows after removing exact duplicates) on {fmt(ISTS_SOURCE.read)}. Developer names are as CTUIL publishes them; one
             group can appear under several project companies. CTUIL does not publish whether a plant already has a buyer, so this list shows
             who is building, not who is selling. We ask developers directly, and only name a plant as available with their written consent.
+          </p>
+        </div>
+      </section>
+
+      {/* State grid */}
+      <section id="state-grid" className="scroll-mt-16 border-b border-ink/10">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <div className="max-w-3xl">
+            <p className="text-sm font-medium text-primary">List 2 of 2 · state grid (intra-state)</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Plants on the state&rsquo;s own grid</h2>
+            <p className="mt-3 text-muted-foreground">
+              Solar parks connected to the state transmission company (HVPNL in Haryana, UPPTCL in UP) never appear in CTUIL&rsquo;s list.
+              Most of Haryana&rsquo;s open access and captive parks are here, in Sirsa, Bhiwani, Hisar and Rewari. No state publishes one
+              list of them, so we read every regulator order that names a plant.
+            </p>
+          </div>
+          <div className="mt-10">
+            <StateGridExplorer />
+          </div>
+          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            Sources: HERC orders from 1 Jan 2025 to 14 Dec 2026, UPERC orders from Apr to Dec 2026, and KREDL&rsquo;s October 2026 progress
+            sheet, each linked on its row. A plant appears only if an order or agency sheet names it, so this list is a floor, not a census:
+            many state-grid plants never go before a regulator. Status is what the order recorded on its date. Single-farmer KUSUM plants
+            are counted, not named. Building on a state grid and not listed? Send us the order or approval and we will add it, with your consent.
           </p>
         </div>
       </section>

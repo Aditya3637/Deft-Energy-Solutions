@@ -30,6 +30,7 @@ Every figure on this site carries a source (usually the state regulator's tariff
 ## Data (summaries on the page; Excel files after an email check)
 
 - [ISTS developer pipeline by state](${BASE}/data/): renewable and storage plants waiting for an inter-state grid connection, by state, developer, technology and MW, compiled from CTUIL's published list (read in full 14 Dec 2026).
+- [State-grid (intra-state) plants](${BASE}/data/#state-grid): solar parks and plants on Haryana's and UP's own grids, kept separate from ISTS, each row read from a HERC or UPERC order (developer, location, MW, how the power is sold, status), plus KREDL's Karnataka state-grid totals.
 - [Renewable capacity by Indian state](${BASE}/green-power/supply-tracker/): MNRE installed solar (ground-mounted, rooftop), wind, bio, hydro by state, with as-on date.
 - Business electricity tariffs 2026-27 (Haryana, Maharashtra, UP) and the Power Cost Tracker: on the guides and ${BASE}/updates/ pages.
 
