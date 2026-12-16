@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { PublicShell } from "@/components/layout/public-shell";
 import { LeadForm } from "@/components/lead/lead-form";
 import { AnnotatedBill } from "@/components/marketing/annotated-bill";
@@ -14,7 +13,7 @@ import { fullDiagnose } from "@/lib/diagnosis";
 import { FAQ } from "@/lib/offers";
 import { WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 import { billfetch } from "@/lib/api/billfetch";
-import { AUDIENCES, Audience, type Who } from "@/components/site/kit";
+import { AUDIENCES, Audience, btn, type Who } from "@/components/site/kit";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -51,35 +50,31 @@ export default async function HomePage() {
   return (
     <PublicShell>
       {/* 1. Hero: the bill, read the way we read it */}
-      <section className="relative overflow-hidden border-b border-ink/10">
-        <div aria-hidden className="hero-grid absolute inset-0" />
+      <section className="blueprint relative overflow-hidden border-b border-ink/10 bg-ink text-white">
         <div className="relative mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-4 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
           <div>
+            <Audience who={["owners", "managers"]} dark className="mb-6" />
             <h1 className="text-[2.6rem] font-medium leading-[1.05] sm:text-6xl lg:text-[4.1rem]">
               See where your electricity bill leaks money, in rupees.
             </h1>
-            <p className="mt-6 max-w-[33rem] text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-[33rem] text-lg leading-relaxed text-white/75">
               An independent advisory for Indian businesses. We read your bill against your state&rsquo;s tariff order, fix
               what you overpay, and get you cheaper power when it pays. You pay only from what we save.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button size="lg" asChild className="h-12 px-6 text-base">
-                <a href="#check">Check my bill in 30 seconds</a>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="h-12 bg-white px-6 text-base">
-                <a href="#audit">Get the free full audit</a>
-              </Button>
+              <a href="#check" className={btn.light}>Check my bill in 30 seconds</a>
+              <a href="#audit" className={btn.ghostDark}>Get the free full audit</a>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">
+            <p className="mt-6 text-sm text-white/65">
               Generate solar or wind power?{" "}
-              <Link href="/green-power/sell/" className="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
+              <Link href="/green-power/sell/" className="font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
                 We find business buyers for it
               </Link>
             </p>
           </div>
-          <div className="hidden sm:block"><AnnotatedBill /></div>
+          <div className="hidden text-foreground sm:block [&_figcaption]:text-white/60"><AnnotatedBill /></div>
         </div>
-        <div className="relative border-t border-ink/10 bg-white/80 backdrop-blur">
+        <div className="relative border-t border-white/15 bg-white/[0.04]">
           <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
             {[
               [`${discoms} DISCOMs`, `across ${states} states, from your bill`],
@@ -87,9 +82,9 @@ export default async function HomePage() {
               ["Regulator's own orders", "behind every rate we quote"],
               ["₹0", "unless we save you money"],
             ].map(([a, b], i) => (
-              <div key={a} className={"py-6 pr-4 " + (i % 2 ? "pl-4 border-l border-ink/10 lg:pl-6" : i ? "lg:border-l lg:border-ink/10 lg:pl-6" : "")}>
+              <div key={a} className={"py-6 pr-4 " + (i % 2 ? "pl-4 border-l border-white/15 lg:pl-6" : i ? "lg:border-l lg:border-white/15 lg:pl-6" : "")}>
                 <dt className="font-display text-xl font-medium sm:text-2xl">{a}</dt>
-                <dd className="mt-1 text-sm text-muted-foreground">{b}</dd>
+                <dd className="mt-1 text-sm text-white/60">{b}</dd>
               </div>
             ))}
           </dl>
