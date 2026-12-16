@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Briefcase, Gauge, Wind } from "lucide-react";
+import { Briefcase, Gauge, Leaf, Wind } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * its neighbours.
  */
 
-export type Who = "owners" | "managers" | "developers";
+export type Who = "owners" | "managers" | "sustainability" | "developers";
 
 export const AUDIENCES: Record<Who, { label: string; short: string; icon: typeof Briefcase; dot: string; href: string; lead: string }> = {
   owners: {
@@ -27,6 +27,14 @@ export const AUDIENCES: Record<Who, { label: string; short: string; icon: typeof
     dot: "bg-meter",
     href: "/analyze/?sample=haryana",
     lead: "You want the line-by-line reading, the tariff clause and the data we need.",
+  },
+  sustainability: {
+    label: "For sustainability and ESG heads",
+    short: "Sustainability heads",
+    icon: Leaf,
+    dot: "bg-[hsl(84_55%_42%)]",
+    href: "/net-zero/",
+    lead: "You need Scope 2 emissions down, with renewable power you can prove to an auditor.",
   },
   developers: {
     label: "For developers and generators",

@@ -101,6 +101,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Green energy open access is allowed from 100 kW of connected load, and conventional open access usually needs 1 MW or more. Below that, fixing the bill, rooftop solar and automation are usually the bigger levers. Use the quick check on this page.",
   },
   {
+    q: "Can you help us reach net zero for Scope 2?",
+    a: "Yes. We baseline your Scope 2 emissions from your electricity bills, plan the route to your target with each option priced in rupees (rooftop solar, green open access, group captive, a DISCOM green tariff, and certificates for the remainder), buy the renewable power through a competitive quote, and keep the evidence your BRSR report and assurance provider ask for. We don't certify emissions ourselves.",
+  },
+  {
     q: "Which states do you work in?",
     a: "We work across India: bill audits for any DISCOM, and open access and solar deals in any state. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read the tariff order for any other state when your bill arrives.",
   },

@@ -8,6 +8,7 @@ import { CONTACT, WHATSAPP_BILL_TEXT, whatsappLink } from "@/lib/contact";
 const NAV = [
   { label: "Businesses", href: "/solutions" },
   { label: "PPA deals", href: "/ppa" },
+  { label: "Net zero", href: "/net-zero" },
   { label: "Generators", href: "/green-power/sell" },
   { label: "Data", href: "/data" },
   { label: "Guides", href: "/guides" },
@@ -17,7 +18,7 @@ const NAV = [
 
 const FOOTER: { h: string; links: [string, string][] }[] = [
   { h: "Businesses", links: [["Free bill audit", "/contact"], ["Solutions", "/solutions"], ["See a sample audit", "/analyze/?sample=haryana"], ["ROI calculator", "/roi-calculator"], ["How we charge", "/pricing"]] },
-  { h: "Power deals", links: [["How a PPA deal works", "/ppa"], ["Buy green power", "/green-power/buy"], ["For generators", "/green-power/sell"], ["Green power hub", "/green-power"]] },
+  { h: "Power deals", links: [["How a PPA deal works", "/ppa"], ["Net zero for Scope 2", "/net-zero"], ["Buy green power", "/green-power/buy"], ["For generators", "/green-power/sell"], ["Green power hub", "/green-power"]] },
   { h: "Data", links: [["Developer pipeline", "/data"], ["Capacity by state", "/green-power/supply-tracker"], ["Power Cost Tracker", "/updates"], ["Methodology", "/green-power/methodology"]] },
   { h: "Learn", links: [["About us", "/about"], ["Guides", "/guides"], ["FAQ", "/#faq"], ["Contact", "/contact"]] },
 ];

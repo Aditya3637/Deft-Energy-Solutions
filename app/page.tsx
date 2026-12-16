@@ -59,7 +59,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 max-w-[33rem] text-lg leading-relaxed text-white/75">
               An independent advisory for Indian businesses. We read your bill against your state&rsquo;s tariff order, fix
-              what you overpay, and get you cheaper power when it pays. You pay only from what we save.
+              what you overpay, and buy you cheaper renewable power for your net-zero goals when it pays. You pay only from what we save.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#check" className={btn.light}>Check my bill in 30 seconds</a>
@@ -108,10 +108,11 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
           <h2 id="paths" className="text-2xl font-medium sm:text-3xl">Which of these are you?</h2>
           <p className="mt-2 text-muted-foreground">Every section on this site is tagged with who it is for. Start with yours.</p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {([
               ["owners", "#sample", "See what an audit is worth", ["The money, in rupees", "How fees work", "Why we are independent"]],
               ["managers", "#leaks", "See how we read the bill", ["Where bills leak, with the tariff clause", "A full sample audit", "What data we need"]],
+              ["sustainability", "/net-zero/", "See the Scope 2 plan", ["A Scope 2 baseline from your bills", "Five renewable routes, priced", "Evidence for BRSR and your auditors"]],
               ["developers", "#generators", "Find business buyers", ["Who is building what, by state", "Send your plant details", "Check our plant lists"]],
             ] as [Who, string, string, string[]][]).map(([w, href, cta, pts]) => {
               const a = AUDIENCES[w];

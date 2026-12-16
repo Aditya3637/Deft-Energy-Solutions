@@ -287,6 +287,19 @@ export default function SolutionsPage() {
         </section>
       ))}
 
+      <section className="blueprint bg-ink text-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-8 px-4 py-14 sm:px-6">
+          <div className="max-w-2xl">
+            <Audience who={["sustainability", "owners"]} dark className="mb-4" />
+            <h2 className="text-3xl font-medium sm:text-4xl">Buying renewable power for a net-zero target?</h2>
+            <p className="mt-3 leading-relaxed text-white/70">
+              Steps 2 and 4 also cut your Scope 2 emissions. We plan the route to your target, buy the power and keep the evidence for your BRSR report.
+            </p>
+          </div>
+          <Link href="/net-zero/" className={btn.light}>See the Scope 2 plan</Link>
+        </div>
+      </section>
+
       <AuditChecksSection />
       <QualifierSection />
       <GccSection />

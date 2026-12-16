@@ -17,7 +17,7 @@ export const metadata = {
 const FACTS: [string, string][] = [
   [
     "What we do",
-    "We read business electricity bills against the state tariff order, fix what is being overcharged, and, where it pays, help the business buy cheaper power through open access, group captive or a PPA.",
+    "We read business electricity bills against the state tariff order, fix what is being overcharged, and, where it pays, help the business buy cheaper renewable power through open access, group captive or a PPA. For companies with a net-zero target, we plan the route to zero Scope 2 emissions and keep the evidence for their BRSR report.",
   ],
   [
     "Who we work for",
