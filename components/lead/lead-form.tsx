@@ -47,7 +47,13 @@ export function LeadForm({
   // ?src=<channel> on the page URL tags the lead (outreach, guide, tracker), so we can count leads per channel.
   const [src, setSrc] = React.useState<string | null>(null);
   React.useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get("src");
+    // Fall back to the src the visitor first landed with this visit (components/site/lead-ref.tsx).
+    let v = new URLSearchParams(window.location.search).get("src");
+    if (!v) {
+      try {
+        v = sessionStorage.getItem("deft_src");
+      } catch {}
+    }
     if (v) setSrc(v.replace(/[^a-z0-9-]/gi, "").slice(0, 60));
   }, []);
 

@@ -7,6 +7,7 @@ const plexSerif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "6
 const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand", display: "swap" });
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { LeadRef } from "@/components/site/lead-ref";
 import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = {
@@ -92,6 +93,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }} />
         {process.env.VERCEL ? <SiteAnalytics /> : null}
+        <LeadRef />
       </body>
     </html>
   );

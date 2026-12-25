@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -13,6 +14,17 @@ import { DataDownloads } from "@/components/marketing/data-downloads";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GUIDES, getGuide, type GuideBlock } from "@/lib/guides";
+import { GuideMidCheck } from "@/components/guides/mid-check";
+
+/** Guides about a state the 30-second check covers; they get it mid-article. */
+const CHECK_STATE: Record<string, string> = {
+  "haryana-night-concession": "Haryana",
+  haryana: "Haryana",
+  "haryana-contract-demand": "Haryana",
+  "uhbvn-dhbvn-tariff-2026-27": "Haryana",
+  "msedcl-tariff-2026-27": "Maharashtra",
+  "uppcl-tariff-2026-27": "Uttar Pradesh",
+};
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -87,6 +99,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const others = GUIDES.filter((o) => o.slug !== g.slug)
     .sort((a, b) => Number(b.topic === g.topic) - Number(a.topic === g.topic))
     .slice(0, 3);
+  // Lead box before the middle section (never before the first).
+  const midAt = Math.max(1, Math.floor(g.sections.length / 2));
 
   return (
     <PublicShell>
@@ -136,13 +150,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {g.image && <Figure name={g.image} priority dark className="duotone duotone-soft aspect-[21/9] rounded-md" sizes="(min-width: 768px) 768px, 100vw" />}
 
         <div className="mt-12 space-y-12">
-          {g.sections.map((s) => (
-            <section key={s.heading} className="space-y-4">
+          {g.sections.map((s, i) => (
+            <Fragment key={s.heading}>
+            {i === midAt && <GuideMidCheck slug={g.slug} state={CHECK_STATE[g.slug]} />}
+            <section className="space-y-4">
               <h2 className="border-b-2 border-ink pb-2 text-2xl font-medium sm:text-3xl">{s.heading}</h2>
               {s.blocks.map((b, i) => (
                 <Block key={i} b={b} />
               ))}
             </section>
+            </Fragment>
           ))}
         </div>
 

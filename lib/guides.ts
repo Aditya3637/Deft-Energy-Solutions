@@ -1243,6 +1243,184 @@ export const GUIDES: Guide[] = [
       }
     ]
   },
+  {
+    slug: "haryana-contract-demand",
+    metaTitle: "Contract demand in Haryana 2026-27: what ₹290/kVA costs and how to size it (DHBVN, UHBVN)",
+    metaDescription:
+      "Haryana HT bills charge ₹290 per kVA of contract demand every month, used or not. How to read your MDI, size contract demand safely, and why the overdrawal penalty matters.",
+    title: "Contract demand in Haryana: what it costs you, and how to size it without risking the penalty",
+    summary:
+      "Every HT bill on DHBVN and UHBVN charges ₹290 per kVA of contract demand a month, whether you use it or not. Here is how to check whether yours is too high, what a safe margin looks like, and why cutting it too far is expensive too.",
+    topic: "State guide",
+    checked: "2026-12-25",
+    sections: [
+      {
+        heading: "What you pay for, every month",
+        blocks: [
+          {
+            kind: "p",
+            text: "On Haryana's HT Supply tariff (industrial and commercial loads above 50 kW), the fixed charge is ₹290 per kVA of contract demand per month for FY 2026-27, at every supply voltage. It is billed on the contract demand itself, not on the demand you actually reach that month.",
+          },
+          {
+            kind: "table",
+            head: ["Contract demand you never use", "Fixed charge it costs a year"],
+            rows: [
+              ["50 kVA", "₹1.74 lakh"],
+              ["100 kVA", "₹3.48 lakh"],
+              ["250 kVA", "₹8.70 lakh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Offices and other non-domestic buildings above 50 kW that were merged into HT Supply without declaring a contract demand are charged the fixed charge on their full sanctioned load instead (DHBVN Sales Circular D-06/2026, notes to the tariff schedule).",
+          },
+        ],
+      },
+      {
+        heading: "Check whether yours is too high",
+        blocks: [
+          {
+            kind: "p",
+            text: "Your bill prints the maximum demand (MDI) reached in the month, in kVA. Line up the last 12 bills and find the highest MDI. If that peak sits well below your contract demand month after month, you are paying for capacity you never draw.",
+          },
+          {
+            kind: "list",
+            items: [
+              "Use 12 months, not one. Seasonal peaks (summer cooling, a busy quarter) set the number you actually need.",
+              "Add the load you are sure is coming: a new line, a new floor, EV chargers.",
+              "Keep headroom. Our working rule is about 15% above the highest MDI, rounded up. It is a rule of thumb, not a regulation; the right margin depends on how spiky your load is.",
+            ],
+          },
+          {
+            kind: "note",
+            text: "Worked example. Contract demand 1,000 kVA; the highest MDI in 12 months is 720 kVA. With 15% headroom, 830 kVA would do. The 170 kVA difference costs 170 × ₹290 × 12 = ₹5.92 lakh a year in fixed charges alone.",
+          },
+        ],
+      },
+      {
+        heading: "Why cutting too far is expensive too",
+        blocks: [
+          {
+            kind: "p",
+            text: "Going over your contract demand triggers an overdrawal (MDI) penalty. In HERC's FY 2026-27 tariff proceedings, industry objectors described Haryana's penalty as 25% of the whole month's energy and demand bill, even for a single, marginal excess, and said units keep 25–30% extra contract demand just to stay clear of it. HERC called the MDI penalty a regulatory tool and did not change it in that order.",
+          },
+          {
+            kind: "p",
+            text: "The same order notes that the DISCOMs have proposed a flexible load reduction scheme and a relaxation of MDI penalties. As of 25 December 2026 we have not found an order bringing either into force, so plan on today's rules.",
+          },
+          {
+            kind: "p",
+            text: "So the target is not the lowest possible contract demand. It is the level where the fixed charge you save clearly outweighs the risk of an occasional excess.",
+          },
+        ],
+      },
+      {
+        heading: "How to change it",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Apply to your DISCOM sub-division (DHBVN or UHBVN) for a reduction in contract demand.",
+              "Ask before applying how long the change takes and how soon you could raise it again. Those terms come from HERC's Supply Code and the DISCOM's sales instructions, and they decide how much margin you need.",
+              "Check the first bill after the change: the fixed charge should be on the new figure.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the fixed charge for HT supply in Haryana in 2026-27?", a: "₹290 per kVA of contract demand per month, at every HT voltage, for both DHBVN and UHBVN (HERC tariff order for FY 2026-27; DHBVN Sales Circular D-06/2026)." },
+      { q: "How much does unused contract demand cost in Haryana?", a: "Each kVA costs ₹290 a month, or ₹3,480 a year. 100 kVA you never use costs ₹3.48 lakh a year." },
+      { q: "How much headroom should contract demand have over maximum demand?", a: "There is no regulated figure. We start from about 15% above the highest maximum demand in the last 12 months, then adjust for how spiky the load is and any planned additions, because going over triggers the overdrawal penalty." },
+    ],
+    sources: [
+      { label: "HERC tariff order for FY 2026-27 (25 March 2026): fixed charges; objections on the MDI penalty, sections 2.4 and 2.4.14", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27, with notes", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
+    ],
+  },
+  {
+    slug: "power-factor-kvah-billing",
+    metaTitle: "kVAh billing and power factor 2026-27: what a low power factor costs in Haryana, Maharashtra and UP",
+    metaDescription:
+      "On a kVAh bill, every point of power factor below 1 adds billed units. Worked examples at FY 2026-27 rates for DHBVN/UHBVN, MSEDCL and UPPCL, and how to fix it.",
+    title: "kVAh billing: what a low power factor adds to your bill in Haryana, Maharashtra and UP",
+    summary:
+      "HT bills in Haryana, Maharashtra and Uttar Pradesh charge energy per kVAh, so a power factor of 0.94 instead of 0.99 quietly adds about 5% to the units you pay for. The arithmetic, worked at this year's rates, and what fixes it.",
+    topic: "Tariff",
+    checked: "2026-12-25",
+    sections: [
+      {
+        heading: "Why power factor changes the units you pay for",
+        blocks: [
+          {
+            kind: "p",
+            text: "A kWh meter counts the energy your machines actually use. A kVAh meter counts apparent energy, which is kWh divided by the power factor. At a power factor of 1 the two are equal; at 0.94 you are billed for about 6.4% more kVAh than the kWh you used, and at 0.99 about 1% more.",
+          },
+          {
+            kind: "table",
+            head: ["Who is billed in kVAh", "FY 2026-27 energy charge"],
+            rows: [
+              ["Haryana HT Supply, 11 kV (DHBVN, UHBVN)", "₹6.95 per kVAh"],
+              ["Maharashtra HT I(A) industry (MSEDCL)", "₹8.44 per kVAh"],
+              ["Maharashtra HT II commercial (MSEDCL)", "₹13.72 per kVAh"],
+              ["Uttar Pradesh HV-2 industry, up to 11 kV", "₹7.10 per kVAh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "Haryana also bills LT supply in kVAh where the meter supports it, and Maharashtra bills LT non-residential loads above 20 kW in kVAh. Check the unit printed next to the energy charge on your bill.",
+          },
+        ],
+      },
+      {
+        heading: "What it costs: one plant, four tariffs",
+        blocks: [
+          {
+            kind: "p",
+            text: "A plant uses 2,60,000 kWh a month. At a power factor of 0.94 it is billed 2,76,596 kVAh; at 0.99, 2,62,626 kVAh. The difference is 13,969 kVAh every month.",
+          },
+          {
+            kind: "table",
+            head: ["Tariff", "Extra a month", "Extra a year"],
+            rows: [
+              ["Haryana HT, 11 kV (₹6.95)", "₹97,088", "₹11.65 lakh"],
+              ["Uttar Pradesh HV-2, up to 11 kV (₹7.10)", "₹99,183", "₹11.90 lakh"],
+              ["Maharashtra HT I(A) (₹8.44)", "₹1,17,902", "₹14.15 lakh"],
+              ["Maharashtra HT II commercial (₹13.72)", "₹1,91,661", "₹23.00 lakh"],
+            ],
+          },
+          {
+            kind: "note",
+            text: "Energy charge only. Electricity duty, fuel surcharge and time-of-day adjustments are charged on the billed units too, so the real figure is a little higher.",
+          },
+        ],
+      },
+      {
+        heading: "How to find yours and fix it",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Read the average power factor off the bill, or divide kWh by kVAh if both are printed. Do it for 12 months: power factor often drops in the months the plant runs light.",
+              "The usual fix is capacitor banks or an automatic power factor correction (APFC) panel sized to the plant's reactive load. Over-correcting can push power factor leading, so have it sized from a load study rather than by rule of thumb.",
+              "Check it after the fix. A failed capacitor stage shows up as power factor slipping back, and on a kVAh bill that is money from the first month.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is kVAh billing?", a: "Energy is charged on apparent energy (kVAh), which equals real energy (kWh) divided by the power factor. A power factor below 1 means more billed units for the same work." },
+      { q: "How much does a power factor of 0.94 cost compared with 0.99?", a: "About 5% more billed units. For a plant using 2,60,000 kWh a month on Haryana's 11 kV HT tariff (₹6.95/kVAh), that is about ₹11.65 lakh a year in energy charges." },
+      { q: "Which states bill HT consumers in kVAh?", a: "Among the states we cover, Haryana (DHBVN, UHBVN), Maharashtra (MSEDCL) and Uttar Pradesh (UPPCL) all charge HT energy per kVAh in their FY 2026-27 tariff schedules." },
+    ],
+    sources: [
+      { label: "HERC tariff order for FY 2026-27 (25 March 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
+      { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
+      { label: "MERC order, Case No. 75 of 2025 (post-remand), 25 March 2026: FY 2026-27 tariffs", url: "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf" },
+      { label: "UPERC tariff order FY 2026-27: rate schedules HV-1, HV-2", url: "https://uppcl.org/site/writereaddata/siteContent/202607041714155157Tariff%20ORDER%202026-27.pdf" },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

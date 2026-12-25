@@ -68,8 +68,10 @@ function Field({ id, label, hint, value, onChange, placeholder }: { id: string; 
   );
 }
 
-export function QuickCheck() {
-  const [opt, setOpt] = useState(OPTIONS[0]?.id ?? "");
+/** state: open on that state's first tariff. stacked: one column, for narrow
+ *  places like the middle of a guide. */
+export function QuickCheck({ state, stacked = false }: { state?: string; stacked?: boolean } = {}) {
+  const [opt, setOpt] = useState((state && OPTIONS.find((o) => o.row.state === state)?.id) || (OPTIONS[0]?.id ?? ""));
   const [cd, setCd] = useState("");
   const [md, setMd] = useState("");
   const [pf, setPf] = useState("");
@@ -133,7 +135,7 @@ export function QuickCheck() {
     : "Hi Deft Power Solutions, I'd like a free audit of my electricity bill.";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className={stacked ? "grid gap-8" : "grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"}>
       <form className="grid gap-5 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()} aria-describedby="qc-note">
         <div className="sm:col-span-2">
           <label htmlFor="qc-tariff" className="block text-sm font-medium">Your tariff</label>
