@@ -11,7 +11,7 @@
  * the regulator's own order or the DISCOM's tariff circular.
  */
 export type TariffRow = {
-  state: "Haryana" | "Maharashtra" | "Uttar Pradesh";
+  state: "Haryana" | "Maharashtra" | "Uttar Pradesh" | "Tamil Nadu";
   discoms: string;
   segment: "Industrial" | "Commercial" | "Industrial and commercial" | "Institutional" | "EV charging" | "Agro-industry";
   category: string; // the regulator's own category code or name
@@ -53,7 +53,18 @@ const UP = {
   guide: "uppcl-tariff-2026-27",
 };
 
-function row(base: typeof HR | typeof MH | typeof UP, r: Omit<TariffRow, keyof typeof HR | "totalPerUnit"> & { totalPerUnit?: number | null }): TariffRow {
+const TN = {
+  state: "Tamil Nadu" as const,
+  discoms: "TNPDCL (formerly TANGEDCO)",
+  source: "TNERC Suo-motu Order No. 7 of 2026 (7 Dec 2026, effective 1 Jul 2026): HT table p. 19, HT schedules pp. 26–33, LT table pp. 17–18, LT schedules pp. 46–57",
+  sourceUrl: "https://www.tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf",
+  checked: "2026-12-26",
+  guide: "tnpdcl-tariff-2026-27",
+};
+
+const TN_HT_TOD = "Peak +25% on energy 06:00–10:00 and 18:00–22:00; night −5% 22:00–05:00 (order p. 24). Billed demand is the higher of recorded kVA and 90% of contracted demand (p. 24).";
+
+function row(base: typeof HR | typeof MH | typeof UP | typeof TN, r: Omit<TariffRow, keyof typeof HR | "totalPerUnit"> & { totalPerUnit?: number | null }): TariffRow {
   const total =
     r.totalPerUnit !== undefined
       ? r.totalPerUnit
@@ -127,6 +138,21 @@ export const TARIFFS: TariffRow[] = [
   row(UP, { segment: "EV charging", category: "LMV-11 Public EV charging, battery swapping and BaaS", supply: "HT", fixedCharge: "None printed in the schedule", energyCharge: 7.3, energyUnit: "kWh", wheelingCharge: null, notes: "" }),
   row(UP, { segment: "EV charging", category: "LMV-11 EV charging in multi-storey buildings (common use)", supply: "LT", fixedCharge: "None printed in the schedule", energyCharge: 6.2, energyUnit: "kWh", wheelingCharge: null, notes: "Separate connection required." }),
   row(UP, { segment: "EV charging", category: "LMV-11 EV charging in multi-storey buildings (common use)", supply: "HT", fixedCharge: "None printed in the schedule", energyCharge: 5.9, energyUnit: "kWh", wheelingCharge: null, notes: "" }),
+  // ── Tamil Nadu ─────────────────────────────────────────────────────────
+  row(TN, { segment: "Industrial", category: "HT I Industries, factories, IT services", supply: "HT and EHT (one rate at all voltages)", fixedCharge: "₹608/kVA a month", energyCharge: 7.5, energyUnit: "kWh", wheelingCharge: null, notes: `Includes IT services as defined in the TN ICT Policy 2008, data centres among them (order p. 27). ${TN_HT_TOD}` }),
+  row(TN, { segment: "Institutional", category: "HT II(A) Govt educational institutions and hospitals; free-service and rural NABH hospitals", supply: "HT", fixedCharge: "₹608/kVA a month", energyCharge: 7.75, energyUnit: "kWh", wheelingCharge: null, notes: "Also private or charitable hospitals giving totally free treatment, and NABH-accredited hospitals in village or town panchayat areas (order pp. 29–30). Same ToD and billed-demand rules as HT I." }),
+  row(TN, { segment: "Institutional", category: "HT II(B) Private educational institutions and hostels", supply: "HT", fixedCharge: "₹608/kVA a month", energyCharge: 8.25, energyUnit: "kWh", wheelingCharge: null, notes: "Includes private medical colleges physically and electrically segregated from the hospital (order p. 31). Same ToD and billed-demand rules as HT I." }),
+  row(TN, { segment: "Commercial", category: "HT III Miscellaneous (commercial, offices, private hospitals, hotels)", supply: "HT", fixedCharge: "₹608/kVA a month", energyCharge: 9.4, energyUnit: "kWh", wheelingCharge: null, notes: `Private hospitals are named in this category (order pp. 31–32). Lavish illumination at marriage halls and commercial establishments: +5% on energy (p. 32). ${TN_HT_TOD}` }),
+  row(TN, { segment: "EV charging", category: "HT V EV charging and battery swapping stations", supply: "HT", fixedCharge: "₹304/kVA a month", energyCharge: null, energyUnit: "kWh", wheelingCharge: null, notes: "Time-slot energy rates per kWh: ₹9.75 (06:00–09:00 and 18:00–22:00), ₹6.50 (09:00–16:00), ₹8.10 (16:00–18:00 and 22:00–06:00). No peak surcharge or night rebate on top (order pp. 19, 24, 33)." }),
+  row(TN, { segment: "Industrial", category: "LT III-B Industries and IT services", supply: "0–50 kW", fixedCharge: "₹84/kW of contracted demand a month", energyCharge: 8.25, energyUnit: "kWh", wheelingCharge: null, notes: "Peak +25% (06:00–10:00, 18:00–22:00) and night −5% (22:00–05:00) apply to LT III-B (order pp. 35–36)." }),
+  row(TN, { segment: "Industrial", category: "LT III-B Industries and IT services", supply: "Above 50 kW up to 112 kW", fixedCharge: "₹165/kW of contracted demand a month", energyCharge: 8.25, energyUnit: "kWh", wheelingCharge: null, notes: "Same ToD as above (order p. 52)." }),
+  row(TN, { segment: "Industrial", category: "LT III-B Industries and IT services", supply: "Above 112 kW", fixedCharge: "₹608/kW of contracted demand a month", energyCharge: 8.25, energyUnit: "kWh", wheelingCharge: null, notes: "Same ToD as above (order p. 52). Recorded demand above 150 kW three times in 12 months triggers a notice to convert to HT (Supply Code Reg. 5(2), printed p. 13)." }),
+  row(TN, { segment: "Commercial", category: "LT V Miscellaneous / general purpose (commercial)", supply: "0–50 kW", fixedCharge: "₹110/kW of contracted demand a month", energyCharge: 10.45, energyUnit: "kWh", wheelingCharge: null, notes: "₹10.45 on all units once use passes 50 units a month (100 bimonthly); ₹6.65 below that. Covers shops, offices, private hospitals and clinics, hotels, malls, banks (order pp. 57–58). Peak +25% and night −5% apply (p. 35)." }),
+  row(TN, { segment: "Commercial", category: "LT V Miscellaneous / general purpose (commercial)", supply: "Above 50 kW up to 112 kW", fixedCharge: "₹332/kW of contracted demand a month", energyCharge: 10.45, energyUnit: "kWh", wheelingCharge: null, notes: "As above (order p. 57)." }),
+  row(TN, { segment: "Commercial", category: "LT V Miscellaneous / general purpose (commercial)", supply: "Above 112 kW", fixedCharge: "₹608/kW of contracted demand a month", energyCharge: 10.45, energyUnit: "kWh", wheelingCharge: null, notes: "As above (order p. 57)." }),
+  row(TN, { segment: "Institutional", category: "LT II-B(1) Govt educational institutions, govt hospitals, free-service hospitals", supply: "0–50 / 50–112 / above 112 kW", fixedCharge: "₹110 / ₹359 / ₹608 per kW a month", energyCharge: 8.8, energyUnit: "kWh", wheelingCharge: null, notes: "Peak +25% and night −5% apply (order pp. 35, 46)." }),
+  row(TN, { segment: "Institutional", category: "LT II-B(2) Private educational institutions and hostels", supply: "0–50 / 50–112 / above 112 kW", fixedCharge: "₹110 / ₹359 / ₹608 per kW a month", energyCharge: 9.4, energyUnit: "kWh", wheelingCharge: null, notes: "Peak +25% and night −5% apply (order pp. 35, 47)." }),
+  row(TN, { segment: "EV charging", category: "LT VII EV charging stations", supply: "0–50 / 50–112 / above 112 kW", fixedCharge: "₹55 / ₹165 / ₹304 per kW a month", energyCharge: null, energyUnit: "kWh", wheelingCharge: null, notes: "Time-slot energy rates per kWh: ₹9.75 (06:00–09:00 and 18:00–22:00), ₹6.50 (09:00–16:00), ₹8.10 (16:00–18:00 and 22:00–06:00) (order pp. 18, 61)." }),
 ];
 
 /** The newest `checked` date across all rows. */

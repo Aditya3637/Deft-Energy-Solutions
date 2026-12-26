@@ -200,7 +200,7 @@ export default function PpaPage() {
             <div className="border-t border-ink/10 pt-6">
               <h3 className="text-xl font-medium">Where we work</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Business buyers across India. We already track every tariff row for Haryana, Maharashtra and Uttar Pradesh, and read
+                Business buyers across India. We already track every tariff row for Haryana, Tamil Nadu, Maharashtra and Uttar Pradesh, and read
                 the order for any other state when your bill arrives. Generators anywhere that can deliver to them.{" "}
                 <Link href="/green-power/supply-tracker/" className="text-primary hover:underline">See capacity by state</Link>.
               </p>

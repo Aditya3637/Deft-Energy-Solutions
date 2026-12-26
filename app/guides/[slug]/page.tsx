@@ -24,6 +24,7 @@ const CHECK_STATE: Record<string, string> = {
   "uhbvn-dhbvn-tariff-2026-27": "Haryana",
   "msedcl-tariff-2026-27": "Maharashtra",
   "uppcl-tariff-2026-27": "Uttar Pradesh",
+  "tnpdcl-tariff-2026-27": "Tamil Nadu",
 };
 
 export function generateStaticParams() {

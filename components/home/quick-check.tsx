@@ -12,7 +12,8 @@ import { whatsappLink } from "@/lib/contact";
  *  - contract demand set too high: only where the fixed charge is levied on the
  *    full contract demand (Haryana HT). Elsewhere billing demand has its own
  *    floor, so we say so instead of guessing a figure.
- *  - power factor on a kVAh bill: units billed above what a 0.99 PF would give.
+ *  - power factor on a kVAh bill: units billed above what a 0.99 PF would give;
+ *    on Tamil Nadu's kWh bill, the penalty below 0.90 instead.
  * Deliberately conservative; the full audit reads the bill itself.
  */
 
@@ -22,12 +23,14 @@ const OPTIONS: Option[] = TARIFFS.filter(
   (r) =>
     (r.state === "Haryana" && r.category.startsWith("HT Supply (above") && ["11 kV", "33 kV", "66/132 kV"].includes(r.supply)) ||
     (r.state === "Maharashtra" && ["HT I(A) Industry", "HT II Commercial"].includes(r.category) && r.supply.startsWith("11")) ||
-    (r.state === "Uttar Pradesh" && (r.category.startsWith("HV-2 Large and Heavy Power (75") || (r.category.startsWith("HV-1(a)") && r.supply === "11 kV"))),
+    (r.state === "Uttar Pradesh" && (r.category.startsWith("HV-2 Large and Heavy Power (75") || (r.category.startsWith("HV-1(a)") && r.supply === "11 kV"))) ||
+    (r.state === "Tamil Nadu" && (r.category.startsWith("HT I ") || r.category.startsWith("HT III "))),
 ).map((row, i) => ({ id: String(i), row, label: labelFor(row) }));
 
 function labelFor(r: TariffRow): string {
   if (r.state === "Haryana") return `Haryana: HT supply, ${r.supply}`;
   if (r.state === "Maharashtra") return r.segment === "Commercial" ? "Maharashtra: HT commercial (HT II)" : "Maharashtra: HT industry (HT I-A)";
+  if (r.state === "Tamil Nadu") return r.segment === "Commercial" ? "Tamil Nadu: HT III commercial (incl. private hospitals)" : "Tamil Nadu: HT I industry and IT";
   return r.segment === "Commercial" ? "Uttar Pradesh: HV-1(a) commercial, 11 kV" : "Uttar Pradesh: HV-2 industry, up to 11 kV";
 }
 
@@ -37,6 +40,21 @@ function kvaRate(r: TariffRow): number {
   return m ? Number(m[1].replace(/,/g, "")) : 0;
 }
 const chargedOnFullCd = (r: TariffRow) => /of contract demand/i.test(r.fixedCharge);
+/** Share of contract demand billed as a minimum: Haryana HT 100% (fixed charge on
+ *  the full contract demand), Tamil Nadu HT 90% (TNERC T.O. 7/2026 p. 24). null = not modelled. */
+function cdFloor(r: TariffRow): number | null {
+  if (chargedOnFullCd(r)) return 1;
+  if (r.state === "Tamil Nadu" && r.category.startsWith("HT")) return 0.9;
+  return null;
+}
+/** Tamil Nadu HT power factor charge, % of current consumption charges (TNERC T.O. 7/2026 p. 23):
+ *  for every 0.01 below 0.90, 1% if PF is 0.85 or more, 1.5% if 0.75 to below 0.85, 2% below 0.75. */
+function tnPfPct(P: number): number {
+  const steps = Math.floor((0.9 - P) * 100 + 1e-6);
+  if (steps <= 0) return 0;
+  const rate = P >= 0.85 - 1e-9 ? 1 : P >= 0.75 - 1e-9 ? 1.5 : 2;
+  return steps * rate;
+}
 
 function rupees(n: number) {
   if (n >= 1e7) return `₹${(Math.floor(n / 1e6) / 10).toLocaleString("en-IN", { maximumFractionDigits: 1 })} crore`;
@@ -99,11 +117,15 @@ export function QuickCheck({ state, stacked = false }: { state?: string; stacked
         lines.push({ title: "Demand went over your contract", inr: null, note: "That usually means a penalty on the excess. The audit checks how often and what it cost." });
       } else if (M < 0.85 * C) {
         const target = Math.ceil((M * 1.15) / 10) * 10;
-        if (chargedOnFullCd(row) && target < C) {
+        const f = cdFloor(row);
+        const saving = f !== null && target < C ? (Math.max(M, f * C) - Math.max(M, f * target)) * kvaRate(row) * 12 : 0;
+        if (f !== null && saving > 0) {
           lines.push({
-            title: `Contract demand: ${C.toLocaleString("en-IN")} kVA paid for, about ${target.toLocaleString("en-IN")} would do`,
-            inr: (C - target) * kvaRate(row) * 12,
-            note: `${row.state} charges ₹${kvaRate(row)}/kVA a month on the full contract demand. Target keeps 15% headroom over your highest demand.`,
+            title: `Contract demand: ${C.toLocaleString("en-IN")} kVA contracted, about ${target.toLocaleString("en-IN")} would do`,
+            inr: saving,
+            note: f === 1
+              ? `${row.state} charges ₹${kvaRate(row)}/kVA a month on the full contract demand. Target keeps 15% headroom over your highest demand.`
+              : `${row.state} bills at least ${Math.round(f * 100)}% of contract demand at ₹${kvaRate(row)}/kVA a month. Target keeps 15% headroom over your highest demand.`,
           });
         } else if (target < C) {
           lines.push({
@@ -123,6 +145,18 @@ export function QuickCheck({ state, stacked = false }: { state?: string; stacked
         inr: extra * row.energyCharge * 12,
         note: `You are billed on kVAh at ₹${row.energyCharge}/unit. Capacitor banks that hold 0.99 remove most of it.`,
       });
+    }
+
+    // Power factor penalty on a kWh bill (Tamil Nadu HT: floor 0.90)
+    if (K > 0 && P > 0 && P < 0.9 && row.state === "Tamil Nadu" && row.energyUnit === "kWh" && row.energyCharge) {
+      const pct = tnPfPct(P);
+      if (pct > 0) {
+        lines.push({
+          title: `Power factor ${P.toFixed(2)}: a ${pct}% penalty`,
+          inr: (K * row.energyCharge * pct) / 100 * 12,
+          note: `Tamil Nadu charges a penalty below 0.90. Counted here on the energy charge only (₹${row.energyCharge.toFixed(2)}/unit), so the real figure can be higher.`,
+        });
+      }
     }
 
     const total = lines.reduce((s, l) => s + (l.inr ?? 0), 0);

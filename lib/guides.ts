@@ -1245,6 +1245,207 @@ export const GUIDES: Guide[] = [
     ]
   },
   {
+    slug: "tnpdcl-tariff-2026-27",
+    image: "capacitors",
+    title: "TNPDCL tariff rate list 2026-27: HT and LT industrial and commercial electricity rates in Tamil Nadu",
+    metaTitle: "TNPDCL tariff 2026-27: HT industrial ₹7.50/kWh, commercial ₹9.40 + ₹608/kVA (Tamil Nadu)",
+    metaDescription:
+      "Tamil Nadu's FY 2026-27 TNPDCL tariff: HT I industry and IT ₹7.50/kWh, HT III commercial ₹9.40/kWh, both plus ₹608/kVA a month; LT III-B and LT V rates, 90% billed demand, 25% peak charge and the PF penalty, from TNERC Order No. 7 of 2026.",
+    summary:
+      "The rates TNPDCL (formerly TANGEDCO) charges businesses in FY 2026-27, from TNERC's order of 7 December 2026. They are unchanged from July 2025: HT industry and IT services pay ₹7.50 per kWh and HT commercial ₹9.40, each plus ₹608 per kVA a month.",
+    topic: "Tariff",
+    checked: "2026-12-26",
+    sections: [
+      {
+        heading: "The short answer",
+        blocks: [
+          {
+            kind: "p",
+            text: "Tamil Nadu has one tariff for all HT voltages. HT industry, including IT services, pays ₹7.50 per kWh. HT commercial users (offices, malls, hotels, private hospitals) pay ₹9.40: ₹1.90 more for every unit. Both pay a demand charge of ₹608 per kVA a month.",
+          },
+          {
+            kind: "p",
+            text: "Unlike Haryana, Maharashtra and UP, Tamil Nadu bills energy in kWh, not kVAh. A poor power factor costs you through a separate penalty instead (see below).",
+          },
+          {
+            kind: "note",
+            text: "Which order applies: TNERC's Suo-motu Order No. 7 of 2026, dated 7 December 2026 and effective from 1 July 2026. The inflation formula gave a 3.48% rise. The state government chose to absorb it for five subsidised categories and to defer it for everyone else, so TNERC kept all rates at the July 2025 level (order pp. 13–16). The rates stay until TNERC's next order.",
+          },
+        ],
+      },
+      {
+        heading: "HT supply, FY 2026-27",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Who it covers", "Demand charge", "Energy charge"],
+            rows: [
+              ["HT I", "Industries and factories; IT services, including data centres, KPO and contact centres", "₹608/kVA a month", "₹7.50/kWh"],
+              ["HT II(A)", "Government schools, colleges and hospitals; hospitals giving totally free treatment; NABH-accredited hospitals in village or town panchayat areas", "₹608/kVA a month", "₹7.75/kWh"],
+              ["HT II(B)", "Private schools, colleges and their hostels; segregated private medical colleges", "₹608/kVA a month", "₹8.25/kWh"],
+              ["HT III", "Commercial: offices, malls, hotels, banks, private hospitals, diagnostic centres, and anyone not in another HT category", "₹608/kVA a month", "₹9.40/kWh"],
+              ["HT IV", "Construction and temporary supply", "₹608/kVA a month", "₹13.25/kWh"],
+              ["HT V", "EV charging and battery swapping stations", "₹304/kVA a month", "₹6.50 to ₹9.75/kWh by time of day"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "The same rates apply at 11 kV, 33 kV and EHT: TNERC sets no voltage discount (order p. 21). Private hospitals are named in HT III, the commercial category, at ₹9.40 (pp. 31–32).",
+          },
+        ],
+      },
+      {
+        heading: "IT and ITeS units: industrial by default",
+        blocks: [
+          {
+            kind: "p",
+            text: "Tamil Nadu has no separate IT category. IT services, as defined in the state's ICT Policy 2008, are on the industrial tariff: HT I above the LT limit and LT III-B below it (order pp. 27–28 and 52–53). The definition covers systems integration, outsourced processing such as data centres and back offices, KPO and contact centres, software development and testing, and hardware support.",
+          },
+          {
+            kind: "p",
+            text: "An IT office that TNPDCL has put on HT III instead pays ₹1.90 per kWh more. On 2 lakh kWh a month, that is ₹3.8 lakh a month. Check the category printed on your bill.",
+          },
+        ],
+      },
+      {
+        heading: "LT supply, FY 2026-27",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Category", "Contracted demand", "Fixed charge", "Energy charge"],
+            rows: [
+              ["LT III-B Industries and IT services", "0–50 kW", "₹84/kW a month", "₹8.25/kWh"],
+              ["LT III-B", "Above 50 kW up to 112 kW", "₹165/kW a month", "₹8.25/kWh"],
+              ["LT III-B", "Above 112 kW", "₹608/kW a month", "₹8.25/kWh"],
+              ["LT V Commercial and general purpose", "0–50 kW", "₹110/kW a month", "₹10.45/kWh once use passes 50 units a month (₹6.65 below)"],
+              ["LT V", "Above 50 kW up to 112 kW", "₹332/kW a month", "₹10.45/kWh"],
+              ["LT V", "Above 112 kW", "₹608/kW a month", "₹10.45/kWh"],
+              ["LT II-B(2) Private schools and colleges", "0–50 / 50–112 / above 112 kW", "₹110 / ₹359 / ₹608 per kW a month", "₹9.40/kWh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "LT fixed charges are on contracted demand, per kW (order p. 36). An LT V shop, office or clinic pays ₹10.45 a unit, more than an HT commercial connection at ₹9.40. A large LT site should price out an HT connection.",
+          },
+        ],
+      },
+      {
+        heading: "Billed demand: 90% of contract, at least",
+        blocks: [
+          {
+            kind: "p",
+            text: "On HT, the demand charge each month is on the higher of two numbers: the kVA actually recorded that month, or 90% of your contracted demand (order p. 24). Demand is measured over 15-minute intervals.",
+          },
+          {
+            kind: "p",
+            text: "Going over is costly. The kVA above your sanctioned demand is charged at double the normal rate, ₹1,216 instead of ₹608 (TN Electricity Supply Code, Regulation 5(2), p. 12). On LT, the excess demand charge is a percentage of the whole bill for every kW over: from 1% up to 3% per kW, rising to 10% for an LT service that keeps going above 150 kW until it moves to HT (Supply Code pp. 12–13).",
+          },
+          {
+            kind: "note",
+            text: "Worked example. An HT I unit has 1,000 kVA contracted and its highest demand in a year is 700 kVA. It is billed on 900 kVA (90%): 900 × ₹608 = ₹5,47,200 a month. At 800 kVA contracted it would be billed on 720 kVA: ₹4,37,760, or ₹13.13 lakh a year less. But one month at 850 kVA would cost 800 × ₹608 + 50 × ₹1,216 = ₹5,47,200, wiping out that month's saving.",
+          },
+        ],
+      },
+      {
+        heading: "Peak hours cost 25% more; nights 5% less",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Slot", "Hours", "Change on the energy charge"],
+            rows: [
+              ["Morning peak", "06:00–10:00", "+25%"],
+              ["Evening peak", "18:00–22:00", "+25%"],
+              ["Night", "22:00–05:00", "−5%"],
+              ["Rest of the day", "05:00–06:00 and 10:00–18:00", "Normal rate"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "This applies to all HT consumers except lift irrigation, temporary supply and EV charging (order p. 24). It also applies to LT III-B industry, LT V commercial and LT II-B institutions (pp. 35–36). At HT I rates, a peak unit costs ₹9.375 and a night unit ₹7.125.",
+          },
+          {
+            kind: "p",
+            text: "LT consumers without a ToD meter are charged the 25% on a fifth of their total units. You can ask TNPDCL to fit a ToD meter, which it must do within 15 days, or buy one yourself (pp. 35–36).",
+          },
+        ],
+      },
+      {
+        heading: "Power factor: a penalty, no reward",
+        blocks: [
+          {
+            kind: "table",
+            head: ["Average power factor (HT)", "Compensation charge"],
+            rows: [
+              ["0.90 and above", "Nil"],
+              ["Below 0.90, down to 0.85", "1% of current consumption charges for every 0.01 below 0.90"],
+              ["Below 0.85, down to 0.75", "1.5% for every 0.01 below 0.90"],
+              ["Below 0.75", "2% for every 0.01 below 0.90"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "LT III-B and LT V three-phase services must hold 0.85: 1% for every 0.01 below that down to 0.75, and 1.5% below 0.75 (order pp. 23 and 35). Neither the tariff order nor the Supply Code pays an incentive for a high power factor. So the goal is to stay at 0.90 or above, every month.",
+          },
+        ],
+      },
+      {
+        heading: "Open access: wheeling and cross-subsidy surcharge",
+        blocks: [
+          {
+            kind: "table",
+            head: ["HT category", "Cross-subsidy surcharge"],
+            rows: [
+              ["HT I industry", "₹1.99/kWh"],
+              ["HT II(A)", "₹2.19/kWh"],
+              ["HT II(B)", "₹2.46/kWh"],
+              ["HT III commercial and HT V", "₹2.57/kWh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "The HT wheeling charge is ₹1.04 per kWh. TNERC kept the wheeling charge and cross-subsidy surcharge at their FY 2025-26 levels for FY 2026-27 (Order No. 7 of 2026, p. 20; Order No. 6 of 2025, pp. 19–20). Other open access charges and any additional surcharge come on top.",
+          },
+        ],
+      },
+      {
+        heading: "What to do, and how we help",
+        blocks: [
+          {
+            kind: "list",
+            items: [
+              "Check your category. IT services belong on HT I or LT III-B, not on the commercial HT III or LT V rate.",
+              "Compare 12 months of recorded demand with 90% of your contracted demand. If you are always billed on the 90% floor, you may be paying for capacity you never use.",
+              "Look at the power factor on every bill. Below 0.90 on HT, you pay a penalty every month.",
+              "Move flexible load out of 06:00–10:00 and 18:00–22:00. Each unit moved from peak to night saves 30% of its energy charge.",
+              "Electricity tax is charged on top of these rates, at the state government's rate (order p. 25).",
+            ],
+          },
+          {
+            kind: "p",
+            text: "Deft Power checks your TNPDCL bills line by line: category, billed demand, power factor and ToD. The audit is free. Send us 12 months of bills.",
+          },
+          {
+            kind: "note",
+            text: "Rates are from TNERC Suo-motu Order No. 7 of 2026 (7 December 2026): HT table p. 19, HT schedules pp. 26–33, LT schedules pp. 46–57, billing rules pp. 23–24 and 35–36. Check your latest TNPDCL bill before relying on a figure.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the HT industrial tariff in Tamil Nadu 2026-27 per unit?", a: "HT I (industries, factories and IT services) pays ₹7.50 per kWh plus a demand charge of ₹608 per kVA a month, at every HT voltage (TNERC Suo-motu Order No. 7 of 2026). Peak-hour units cost 25% more and night units 5% less." },
+      { q: "What is the HT commercial tariff in Tamil Nadu for 2026-27?", a: "HT III (offices, malls, hotels, private hospitals and other commercial users) pays ₹9.40 per kWh plus ₹608 per kVA a month." },
+      { q: "Did Tamil Nadu raise electricity tariffs from 1 July 2026?", a: "No. TNERC worked out a 3.48% inflation-linked rise, but the state government absorbed it for subsidised categories and deferred it for the rest, so all rates stay at the July 2025 level (Order No. 7 of 2026, pp. 13–16)." },
+      { q: "Is Tamil Nadu's HT tariff billed in kWh or kVAh?", a: "In kWh. A low power factor is charged through a separate compensation charge: 1% to 2% of current consumption charges for every 0.01 below 0.90." },
+      { q: "What is the minimum demand charge for HT consumers in Tamil Nadu?", a: "You are billed on the higher of your recorded maximum demand and 90% of your contracted demand. Demand above the sanctioned level is charged at double the normal rate." },
+      { q: "Do IT companies in Tamil Nadu get the industrial tariff?", a: "Yes, if they are IT services as defined in the state's ICT Policy 2008: HT I at ₹7.50 per kWh, or LT III-B at ₹8.25." },
+    ],
+    sources: [
+      { label: "TNERC Suo-motu Order No. 7 of 2026 (7 December 2026, effective 1 July 2026): tariff tables pp. 16–19, HT schedules pp. 21–33, LT schedules pp. 35–61", url: "https://www.tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf" },
+      { label: "TNERC Order No. 6 of 2025 (30 June 2025): wheeling charges p. 19, cross-subsidy surcharge p. 20", url: "https://www.tnerc.tn.gov.in/Orders/files/TO-Order%20No6300620252131.pdf" },
+      { label: "Tamil Nadu Electricity Supply Code, as amended up to 31 March 2024: excess demand charges, Regulation 5(2), pp. 12–13; power factor, p. 6", url: "https://www.tnerc.tn.gov.in/Regulation/files/Reg-120620240214Eng.pdf" },
+    ],
+  },
+  {
     slug: "haryana-contract-demand",
     metaTitle: "Contract demand penalty in Haryana 2026-27: ₹290/kVA fixed charge, MDI penalty, safe sizing (DHBVN, UHBVN)",
     metaDescription:
@@ -1409,17 +1610,40 @@ export const GUIDES: Guide[] = [
           },
         ],
       },
+      {
+        heading: "Tamil Nadu: kWh billing, but a penalty below 0.90",
+        blocks: [
+          {
+            kind: "p",
+            text: "Tamil Nadu (TNPDCL) bills HT energy in kWh, so power factor does not change the units billed. Instead, an HT connection whose average power factor falls below 0.90 pays a compensation charge on its current consumption charges, for every 0.01 below 0.90: 1% if the power factor is 0.85 or above, 1.5% from below 0.85 to 0.75, and 2% below 0.75 (TNERC Order No. 7 of 2026, p. 23). There is no reward for running above 0.90.",
+          },
+          {
+            kind: "table",
+            head: ["Same plant on HT I (₹7.50/kWh), 2,60,000 kWh a month", "Charge", "A year, on the energy charge alone"],
+            rows: [
+              ["Power factor 0.90 or above", "Nil", "Nil"],
+              ["Power factor 0.88 (2 × 1%)", "2%", "₹4.68 lakh"],
+              ["Power factor 0.84 (6 × 1.5%)", "9%", "₹21.06 lakh"],
+            ],
+          },
+          {
+            kind: "p",
+            text: "The order does not say whether \"current consumption charges\" includes the demand charge, so these figures use the energy charge only; the real charge can be higher.",
+          },
+        ],
+      },
     ],
     faq: [
       { q: "What is kVAh billing?", a: "Energy is charged on apparent energy (kVAh), which equals real energy (kWh) divided by the power factor. A power factor below 1 means more billed units for the same work." },
       { q: "How much does a power factor of 0.94 cost compared with 0.99?", a: "About 5% more billed units. For a plant using 2,60,000 kWh a month on Haryana's 11 kV HT tariff (₹6.95/kVAh), that is about ₹11.65 lakh a year in energy charges." },
-      { q: "Which states bill HT consumers in kVAh?", a: "Among the states we cover, Haryana (DHBVN, UHBVN), Maharashtra (MSEDCL) and Uttar Pradesh (UPPCL) all charge HT energy per kVAh in their FY 2026-27 tariff schedules." },
+      { q: "Which states bill HT consumers in kVAh?", a: "Among the states we cover, Haryana (DHBVN, UHBVN), Maharashtra (MSEDCL) and Uttar Pradesh (UPPCL) all charge HT energy per kVAh in their FY 2026-27 tariff schedules. Tamil Nadu (TNPDCL) bills in kWh but charges a penalty when power factor falls below 0.90." },
     ],
     sources: [
       { label: "HERC tariff order for FY 2026-27 (25 March 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
       { label: "DHBVN Sales Circular D-06/2026: schedule of tariff for FY 2026-27", url: "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf" },
       { label: "MERC order, Case No. 75 of 2025 (post-remand), 25 March 2026: FY 2026-27 tariffs", url: "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf" },
       { label: "UPERC tariff order FY 2026-27: rate schedules HV-1, HV-2", url: "https://uppcl.org/site/writereaddata/siteContent/202607041714155157Tariff%20ORDER%202026-27.pdf" },
+      { label: "TNERC Suo-motu Order No. 7 of 2026 (7 December 2026): HT power factor compensation, p. 23", url: "https://www.tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf" },
     ],
   },
 ];

@@ -45,7 +45,7 @@ export const DATASETS: Dataset[] = [
   {
     slug: "business-tariffs-2026-27",
     title: "Business electricity tariffs 2026-27",
-    blurb: "Industrial, commercial, institutional and EV-charging rates for Haryana, Maharashtra and Uttar Pradesh, by category and voltage, each row tied to a page of the tariff order.",
+    blurb: "Industrial, commercial, institutional and EV-charging rates for Haryana, Tamil Nadu, Maharashtra and Uttar Pradesh, by category and voltage, each row tied to a page of the tariff order.",
     rows: TARIFFS.length,
     asOf: TARIFFS_CHECKED,
     source: "HERC, MERC, UPERC tariff orders",
@@ -101,7 +101,7 @@ export function sheetFor(slug: DatasetSlug): Sheet {
     case "business-tariffs-2026-27":
       return {
         name: "Tariffs 2026-27",
-        title: "Business electricity tariffs FY 2026-27: Haryana, Maharashtra, Uttar Pradesh",
+        title: "Business electricity tariffs FY 2026-27: Haryana, Tamil Nadu, Maharashtra, Uttar Pradesh",
         note: `Every row is tied to a page of the state regulator's tariff order. Checked ${TARIFFS_CHECKED}. Taxes, duty and fuel adjustments are billed on top.`,
         header: ["State", "DISCOMs", "Segment", "Category", "Supply", "Fixed charge", "Energy charge (₹)", "Per", "Wheeling (₹)", "Total variable (₹/unit)", "Notes", "Source", "Source URL", "Checked", "Guide"],
         rows: TARIFFS.map((t) => [

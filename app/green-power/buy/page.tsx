@@ -10,7 +10,7 @@ export const metadata = {
   alternates: { canonical: "/green-power/buy/" },
   title: "Buy green power for your business: start with your bill",
   description:
-    "Check what your DISCOM tariff says you should pay (Haryana, Maharashtra, Uttar Pradesh, FY 2026-27), then send your bill for a free audit and an open access or group captive comparison.",
+    "Check what your DISCOM tariff says you should pay (Haryana, Tamil Nadu, Maharashtra, Uttar Pradesh, FY 2026-27), then send your bill for a free audit and an open access or group captive comparison.",
 };
 
 export default function BuyGreenPowerPage() {

@@ -22,7 +22,7 @@ export const metadata = {
   alternates: { canonical: "/data/" },
   title: "India power market data: who is building renewable plants, state by state",
   description:
-    "Renewable and storage plants waiting for an inter-state grid connection, by state and developer (CTUIL), installed capacity by state (MNRE), and business electricity tariffs for Haryana, Maharashtra and UP. Every figure sourced and dated.",
+    "Renewable and storage plants waiting for an inter-state grid connection, by state and developer (CTUIL), installed capacity by state (MNRE), and business electricity tariffs for Haryana, Tamil Nadu, Maharashtra and UP. Every figure sourced and dated.",
 };
 
 export default function DataPage() {

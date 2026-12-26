@@ -25,8 +25,8 @@ export function DataDownloads({ only }: { only?: "tracker" | "tariffs" }) {
       key: "tariffs" as const,
       name: "Business electricity tariffs 2026-27",
       slug: "business-tariffs-2026-27",
-      what: `${TARIFFS.length} rows for Haryana, Maharashtra and Uttar Pradesh: industrial, commercial, institutional and EV-charging categories by voltage, with fixed, energy and wheeling charges and the page of the order each comes from.`,
-      cite: `Deft Power Solutions, "Business electricity tariffs 2026-27 (Haryana, Maharashtra, Uttar Pradesh)", ${BASE}/data/ (checked ${fmt(TARIFFS_CHECKED)}).`,
+      what: `${TARIFFS.length} rows for Haryana, Tamil Nadu, Maharashtra and Uttar Pradesh: industrial, commercial, institutional and EV-charging categories by voltage, with fixed, energy and wheeling charges and the page of the order each comes from.`,
+      cite: `Deft Power Solutions, "Business electricity tariffs 2026-27 (Haryana, Tamil Nadu, Maharashtra, Uttar Pradesh)", ${BASE}/data/ (checked ${fmt(TARIFFS_CHECKED)}).`,
     },
   ].filter((s) => !only || s.key === only);
 
@@ -74,7 +74,7 @@ export function datasetJsonLd(kind: "tracker" | "tariffs") {
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Business electricity tariffs 2026-27: Haryana, Maharashtra and Uttar Pradesh",
+    name: "Business electricity tariffs 2026-27: Haryana, Tamil Nadu, Maharashtra and Uttar Pradesh",
     description:
       "FY 2026-27 industrial, commercial, institutional and EV-charging electricity tariffs for DHBVN/UHBVN (Haryana), MSEDCL (Maharashtra) and the UP DISCOMs, by category and supply voltage, from the state regulators' tariff orders.",
     url: `${BASE}/guides/`,

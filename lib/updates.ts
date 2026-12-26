@@ -7,7 +7,7 @@
 export type Update = {
   id: string;
   date: string; // ISO date the change was issued or took effect
-  state: "Haryana" | "Maharashtra" | "Uttar Pradesh" | "Karnataka" | "All India";
+  state: "Haryana" | "Maharashtra" | "Uttar Pradesh" | "Tamil Nadu" | "Karnataka" | "All India";
   kind: "Tariff" | "Open access" | "Policy" | "Incentive";
   title: string;
   whatChanged: string;
@@ -88,6 +88,19 @@ const UPDATES_RAW: Update[] = [
     source: { label: "Grant Thornton: Haryana GCC Policy 2026 (12 Jun 2026)", url: "https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/alerts/haryana-global-capability-centres-policy-2026.pdf" },
     checked: "2026-11-28",
     guideSlug: "it-ites-industrial-tariff",
+  },
+  {
+    id: "tnerc-tariff-fy27-unchanged",
+    date: "2026-12-07",
+    state: "Tamil Nadu",
+    kind: "Tariff",
+    title: "TNERC keeps Tamil Nadu business tariffs unchanged for 2026-27",
+    whatChanged: "TNERC's order of 7 Dec 2026 (effective 1 Jul 2026) worked out a 3.48% inflation-linked rise, but the state government absorbed it for subsidised categories and deferred it for the rest. HT industry and IT services stay at ₹7.50 per kWh and HT commercial at ₹9.40, each plus ₹608 per kVA a month.",
+    whoItAffects: "Every TNPDCL business consumer, HT and LT.",
+    whatToDo: "Budget at the July 2025 rates for this year. Check two things on your bill: that IT services are on HT I, not commercial HT III, and that power factor stays at 0.90 or above.",
+    source: { label: "TNERC Suo-motu Order No. 7 of 2026 (7 Dec 2026), pp. 13–19", url: "https://www.tnerc.tn.gov.in/Orders/files/TO-Suo-motu%20O071220261822.pdf" },
+    checked: "2026-12-26",
+    guideSlug: "tnpdcl-tariff-2026-27",
   },
   {
     id: "herc-additional-surcharge-109",

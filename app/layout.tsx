@@ -50,7 +50,7 @@ const ORG_JSONLD = {
     "Independent power deal advisor for Indian businesses and generators: bill audits, open access, group captive and renewable PPAs, consumption automation. Sells no power.",
   email: "founder@deftai.in",
   telephone: "+91-98373-73637",
-  areaServed: ["Haryana", "Delhi", "Uttar Pradesh", "Rajasthan", "Punjab", "Maharashtra"],
+  areaServed: ["Haryana", "Tamil Nadu", "Maharashtra", "Uttar Pradesh", "Delhi", "Rajasthan", "Punjab"],
   knowsAbout: [
     "Electricity tariffs for Indian businesses",
     "Green energy open access",
