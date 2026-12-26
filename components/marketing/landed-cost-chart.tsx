@@ -6,7 +6,7 @@ import { Reveal } from "@/components/marketing/reveal";
 // solar at an assumed ₹3.50/unit). Keep in step with lib/guides.ts.
 const BARS = [
   { label: "DISCOM energy charge (11 kV)", value: 6.95, tone: "muted" },
-  { label: "Solar, third-party, additional surcharge applies", value: 7.39, tone: "bad" },
+  { label: "Solar, third-party, additional surcharge applies", value: 7.11, tone: "bad" },
   { label: "Solar, third-party, no additional surcharge", value: 6.02, tone: "mid" },
   { label: "Same solar, as captive or group captive", value: 4.57, tone: "good" },
 ] as const;

@@ -20,7 +20,7 @@ const STRUCTURES = [
   {
     name: "Group captive",
     what: "You and other buyers own at least 26% of a plant and use at least 51% of its output each year.",
-    cost: "No cross-subsidy surcharge or additional surcharge. In Haryana at HT that is ₹1.45 + ₹1.37 a unit you don't pay.",
+    cost: "No cross-subsidy surcharge or additional surcharge. In Haryana at HT that is ₹1.45 + ₹1.09 a unit you don't pay.",
     fits: "Steady loads that can commit for the long term and put in equity.",
     guide: "group-captive-2026-rules",
   },

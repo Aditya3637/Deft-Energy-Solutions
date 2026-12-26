@@ -130,7 +130,7 @@ export const GUIDES: Guide[] = [
     summary:
       "DHBVN and UHBVN tariffs, open access charges, the night-time concession, rooftop limits and the levers that actually move a Haryana bill.",
     topic: "State guide",
-    checked: "2026-11-28",
+    checked: "2026-12-26",
     sections: [
       {
         heading: "Who supplies you",
@@ -198,7 +198,7 @@ export const GUIDES: Guide[] = [
               ["Wheeling, LT", "₹0.94 per kWh"],
               ["Cross-subsidy surcharge, HT supply", "₹1.45 per kWh"],
               ["Cross-subsidy surcharge, LT supply", "₹1.18 per kWh"],
-              ["Additional surcharge", "₹1.37 per kWh (HERC order of 30 April 2026); captive users exempt"],
+              ["Additional surcharge", "₹1.09 per kWh from 15 Dec 2026 (HERC order of 15 Dec 2026, Petitions 70 and 75 of 2026; was ₹1.37 from 30 Apr 2026); captive users exempt"],
               ["Intra-state transmission, short-term open access", "₹0.34 per kWh"],
               ["Distribution network cost, consumers at 66 kV and above", "₹0.45 per kWh"],
             ],
@@ -220,7 +220,7 @@ export const GUIDES: Guide[] = [
             kind: "table",
             head: ["Structure", "Power + charges (₹/unit)", "Saving vs ₹6.95"],
             rows: [
-              ["Third-party, additional surcharge applies", "3.50 + 0.73 + 1.45 + 1.37 + 0.34 = 7.39", "None (costs ₹0.44 more)"],
+              ["Third-party, additional surcharge applies", "3.50 + 0.73 + 1.45 + 1.09 + 0.34 = 7.11", "None (costs ₹0.16 more)"],
               ["Third-party, additional surcharge not applied", "3.50 + 0.73 + 1.45 + 0.34 = 6.02", "About ₹0.93"],
               ["Captive or group captive (no CSS, no additional surcharge)", "3.50 + 0.73 + 0.34 = 4.57", "About ₹2.38"],
             ],
@@ -251,7 +251,7 @@ export const GUIDES: Guide[] = [
       { label: "HERC tariff order for FY 2026-27 (25 March 2026)", url: "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf" },
       { label: "HERC Green Energy Open Access Regulations, 1st Amendment 2025 (gazette)", url: "https://herc.gov.in/WriteReadData/Pdf/R20250225.pdf" },
       { label: "HERC order of 15 October 2026 on green open access for consumers not on independent feeders", url: "http://www.herc.org.in/WriteReadData/Orders/O20261015.pdf" },
-      { label: "SolarQuarter: HERC sets ₹1.37/unit additional surcharge", url: "https://solarquarter.com/2026/05/05/herc-imposes-%E2%82%B91-37-unit-additional-surcharge-on-open-access-consumers-in-haryana/" },
+      { label: "HERC order of 15 Dec 2026 (Petitions 70 and 75 of 2026): additional surcharge ₹1.09/kWh", url: "http://www.herc.org.in/WriteReadData/Orders/O20261215.pdf" },
       { label: "SolarQuarter: HERC holds 500 kW net-metering ceiling, orders gross metering", url: "https://solarquarter.com/2026/09/22/herc-rejects-1412-kw-net-metering-relaxation-orders-gross-metering-for-svsu-solar-project-in-haryana/" },
       { label: "HERC draft 2nd amendment to rooftop solar regulations (2025)", url: "https://herc.gov.in/WriteReadData/Pdf/D20250709.pdf" },
       { label: "Ministry of Power: Green Energy Open Access Rules, 2022", url: "https://merc.gov.in/wp-content/uploads/2022/07/Electricity-Promoting-RE-through-Green-Energy-OA-_Rules_2022-1.pdf" },
@@ -549,7 +549,7 @@ export const GUIDES: Guide[] = [
     summary:
       "A plant counts as captive when its users own at least 26% of it and consume at least 51% of its output in the financial year. Captive users don't pay the cross-subsidy surcharge or additional surcharge. What the March 2026 amendment changed, and the Haryana catch on banking.",
     topic: "Policy",
-    checked: "2026-12-09",
+    checked: "2026-12-26",
     sections: [
       {
         heading: "The 26% and 51% rule in one paragraph",
@@ -568,7 +568,7 @@ export const GUIDES: Guide[] = [
             head: ["Charge (HT supply, FY 2026-27)", "Non-captive open access", "Captive user", "Source"],
             rows: [
               ["Cross-subsidy surcharge", "₹1.45/kWh", "Not payable", "HERC tariff order FY 2026-27, §7.2 and CSS table"],
-              ["Additional surcharge", "₹1.37/kWh", "Not payable", "HERC order of 30 Apr 2026 (Petitions 05 and 06 of 2026)"],
+              ["Additional surcharge", "₹1.09/kWh", "Not payable", "HERC order of 15 Dec 2026 (Petitions 70 and 75 of 2026)"],
               ["Together", "₹2.82/kWh", "₹0", ""],
             ],
           },
@@ -610,7 +610,7 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       { q: "What is the 26% equity and 51% consumption rule?", a: "A plant is captive only if its captive users own at least 26% of it and consume at least 51% of its output in the financial year (Rule 3, Electricity Rules, 2005)." },
-      { q: "Do group captive users pay the cross-subsidy surcharge?", a: "No, if the plant meets the captive tests. In Haryana that saves ₹1.45/kWh of cross-subsidy surcharge and ₹1.37/kWh of additional surcharge at HT supply in FY 2026-27." },
+      { q: "Do group captive users pay the cross-subsidy surcharge?", a: "No, if the plant meets the captive tests. In Haryana that saves ₹1.45/kWh of cross-subsidy surcharge and ₹1.09/kWh of additional surcharge (from 15 Dec 2026) at HT supply in FY 2026-27." },
       { q: "What happens if the 51% consumption test is missed?", a: "The plant loses captive status for that year and, per law-firm summaries of the 2026 rules, the surcharges become payable with carrying cost." },
       { q: "Can a group captive solar plant bank power in Haryana?", a: "Only if a single captive user holds at least 26% of the plant (HERC GEOA Regulations, Regulation 7)." },
       { q: "Does ownership through a subsidiary count?", a: "Under the 2026 amendment, as summarised by law firms, ownership can include the subsidiaries and holding company of the entity that set up the plant." },
@@ -634,7 +634,7 @@ export const GUIDES: Guide[] = [
     summary:
       "The rates both Haryana DISCOMs charge from 1 April 2026, taken from HERC's tariff order. HT supply is ₹6.95 per kVAh at 11 kV plus ₹290 per kVA a month. The energy and fixed charges are the same as in 2025-26.",
     topic: "Tariff",
-    checked: "2026-12-11",
+    checked: "2026-12-26",
     sections: [
       {
         heading: "The short answer",
@@ -742,7 +742,7 @@ export const GUIDES: Guide[] = [
               "Fuel and power purchase adjustment (FPPAS): the deferred FY 2024-25 amount is being recovered per unit, so a bill can still move even though the base tariff is frozen.",
               "Electricity duty and municipal tax, set by the state, not HERC.",
               "Winter night concession (November to March, opt-in, HT): extra units drawn 10 pm to 5:30 am on DHBVN cost ₹4.25/kVAh at 11/33 kV. See our night concession guide.",
-              "Open access buyers pay wheeling, cross-subsidy surcharge (₹1.45/kWh at HT) and additional surcharge (₹1.37/kWh) instead of the energy charge for the units they buy outside.",
+              "Open access buyers pay wheeling, cross-subsidy surcharge (₹1.45/kWh at HT) and additional surcharge (₹1.09/kWh from 15 Dec 2026) instead of the energy charge for the units they buy outside.",
             ],
           },
           {
@@ -754,6 +754,7 @@ export const GUIDES: Guide[] = [
     ],
     faq: [
       { q: "What is the HT electricity rate in Haryana for 2026-27?", a: "₹6.95 per kVAh at 11 kV, ₹6.85 at 33 kV and ₹6.75 at 66/132 kV, plus a fixed charge of ₹290 per kVA of contract demand a month (HERC tariff order, 25 March 2026)." },
+      { q: "What is the DHBVN HT tariff per kVAh in 2026-27?", a: "₹6.95 per kVAh at 11 kV, ₹6.85 at 33 kV, ₹6.75 at 66/132 kV, ₹6.70 at 220 kV and ₹6.55 at 400 kV, plus ₹290 per kVA of contract demand a month. UHBVN charges the same." },
       { q: "Are UHBVN and DHBVN rates different?", a: "No. HERC sets one tariff for both DISCOMs." },
       { q: "Did Haryana electricity rates go up in 2026-27?", a: "The energy and fixed charges are the same as in 2025-26. Fuel and power purchase adjustments can still change the bill." },
       { q: "Do commercial offices pay more than factories in Haryana?", a: "Not above 50 kW: non-domestic connections above 50 kW are merged into the HT supply tariff that industry pays." },
@@ -1245,10 +1246,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "haryana-contract-demand",
-    metaTitle: "Contract demand in Haryana 2026-27: what ₹290/kVA costs and how to size it (DHBVN, UHBVN)",
+    metaTitle: "Contract demand penalty in Haryana 2026-27: ₹290/kVA fixed charge, MDI penalty, safe sizing (DHBVN, UHBVN)",
     metaDescription:
       "Haryana HT bills charge ₹290 per kVA of contract demand every month, used or not. How to read your MDI, size contract demand safely, and why the overdrawal penalty matters.",
-    title: "Contract demand in Haryana: what it costs you, and how to size it without risking the penalty",
+    title: "Contract demand penalty in Haryana: what contract demand costs you, and how to size it safely",
     summary:
       "Every HT bill on DHBVN and UHBVN charges ₹290 per kVA of contract demand a month, whether you use it or not. Here is how to check whether yours is too high, what a safe margin looks like, and why cutting it too far is expensive too.",
     topic: "State guide",
