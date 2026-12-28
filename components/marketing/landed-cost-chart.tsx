@@ -47,7 +47,7 @@ export function LandedCostChart() {
         ))}
       </ul>
       <p className="mt-5 text-sm text-muted-foreground">
-        Same plant, same power price, a ₹2.82 a unit swing depending on how the deal is structured.{" "}
+        Same plant, same power price, a ₹2.54 a unit swing depending on how the deal is structured.{" "}
         <Link href="/guides/haryana" className="font-medium text-primary hover:underline">
           See the working, with sources
         </Link>

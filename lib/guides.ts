@@ -545,7 +545,7 @@ export const GUIDES: Guide[] = [
     title: "Group captive rules 2026: the 26% equity and 51% consumption test, and the surcharge exemption",
     metaTitle: "Group captive 26% equity, 51% consumption rule (2026): CSS exemption explained",
     metaDescription:
-      "Captive users must own 26% of the plant and use 51% of its output each year. Meet both and you pay no cross-subsidy or additional surcharge (₹2.82/kWh in Haryana at HT). What the March 2026 amendment changed.",
+      "Captive users must own 26% of the plant and use 51% of its output each year. Meet both and you pay no cross-subsidy or additional surcharge (₹2.54/kWh in Haryana at HT). What the March 2026 amendment changed.",
     summary:
       "A plant counts as captive when its users own at least 26% of it and consume at least 51% of its output in the financial year. Captive users don't pay the cross-subsidy surcharge or additional surcharge. What the March 2026 amendment changed, and the Haryana catch on banking.",
     topic: "Policy",
@@ -569,7 +569,7 @@ export const GUIDES: Guide[] = [
             rows: [
               ["Cross-subsidy surcharge", "₹1.45/kWh", "Not payable", "HERC tariff order FY 2026-27, §7.2 and CSS table"],
               ["Additional surcharge", "₹1.09/kWh", "Not payable", "HERC order of 15 Dec 2026 (Petitions 70 and 75 of 2026)"],
-              ["Together", "₹2.82/kWh", "₹0", ""],
+              ["Together", "₹2.54/kWh", "₹0", ""],
             ],
           },
           {
