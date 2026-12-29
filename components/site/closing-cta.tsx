@@ -19,7 +19,7 @@ export function ClosingCta({ who = ["owners", "managers"] }: { who?: Who | Who[]
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
             {dev
               ? "Technology, MW and where the plant connects is enough to start. Nothing is published without your consent."
-              : "The audit is free, the report comes back on WhatsApp within one working day, and you pay nothing unless we save you money."}
+              : "The first bill check is free, the report comes back on WhatsApp within one working day, and there is no obligation."}
           </p>
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">

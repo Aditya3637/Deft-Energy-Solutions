@@ -10,7 +10,7 @@ export function GET() {
   return new ImageResponse(
     <OgCard
       eyebrow="Your independent electricity manager"
-      title="We cut what your business pays for power. You pay us only from what we save."
+      title="We cut what your business pays for power. The first bill check is free."
       footer="Free bill audit · deftpowersolutions.com"
     />,
     OG_SIZE,

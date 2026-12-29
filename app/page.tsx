@@ -59,7 +59,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 max-w-[33rem] text-lg leading-relaxed text-white/75">
               An independent advisory for Indian businesses. We read your bill against your state&rsquo;s tariff order, fix
-              what you overpay, and buy you cheaper renewable power for your net-zero goals when it pays. You pay only from what we save.
+              what you overpay, and buy you cheaper renewable power for your net-zero goals when it pays. The first bill check is free.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#check" className={btn.light}>Check my bill in 30 seconds</a>
@@ -80,7 +80,7 @@ export default async function HomePage() {
               [`${discoms} DISCOMs`, `across ${states} states, from your bill`],
               ["58 checks", "on every bill, each with a rupee figure"],
               ["Regulator's own orders", "behind every rate we quote"],
-              ["₹0", "unless we save you money"],
+              ["₹0", "for the first bill check"],
             ].map(([a, b], i) => (
               <div key={a} className={"py-6 pr-4 " + (i % 2 ? "pl-4 border-l border-white/15 lg:pl-6" : i ? "lg:border-l lg:border-white/15 lg:pl-6" : "")}>
                 <dt className="font-display text-xl font-medium sm:text-2xl">{a}</dt>
@@ -207,7 +207,7 @@ export default async function HomePage() {
             <Audience who={["owners", "managers"]} dark className="mb-5" />
             <h2 className="text-4xl font-medium sm:text-5xl">Send us one bill. We&rsquo;ll show you the money.</h2>
             <p className="mt-5 text-lg leading-relaxed text-white/70">
-              The audit is free and the report comes back on WhatsApp within one working day. You pay nothing unless we save you money.
+              The first bill check is free and the report comes back on WhatsApp within one working day. No obligation.
             </p>
             <a
               href={whatsappLink(WHATSAPP_BILL_TEXT)}

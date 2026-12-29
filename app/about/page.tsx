@@ -11,7 +11,7 @@ export const metadata = {
   alternates: { canonical: "/about/" },
   title: "About Deft Power Solutions",
   description:
-    "An independent electricity cost advisory for Indian businesses. We own no plant and sell no power; we are paid from the savings we find.",
+    "An independent electricity cost advisory for Indian businesses. We own no plant and sell no power; we are paid by you, at a price agreed up front.",
 };
 
 const FACTS: [string, string][] = [
@@ -29,7 +29,7 @@ const FACTS: [string, string][] = [
   ],
   [
     "How we are paid",
-    "The bill audit is free. Fixes and power purchase are paid as a share of verified savings on your actual bills, agreed in writing against a baseline before we start.",
+    "The first bill check is free. A full assessment of every saving is a fixed fee, quoted up front. Fixes are delivered with partners and priced in the proposal, measured against a baseline agreed in writing.",
   ],
   [
     "Where our numbers come from",
@@ -50,7 +50,7 @@ export default function AboutPage() {
           <Audience who={["owners", "managers", "developers"]} dark className="mb-5" />
           <h1 className="max-w-3xl text-[2.5rem] font-medium leading-[1.05] sm:text-6xl">An independent electricity cost advisory for Indian businesses.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
-            We find what your bill is overcharging, in rupees, and we are paid only from what we save you.
+            We find what your bill is overcharging, in rupees, and we agree our price with you before any paid work starts.
           </p>
         </div>
       </section>

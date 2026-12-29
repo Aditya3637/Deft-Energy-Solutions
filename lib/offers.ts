@@ -66,16 +66,16 @@ export const PILLARS: Pillar[] = [
 /** How an engagement is priced. Every deal is scoped to the site; no price list. */
 export const ENGAGEMENT: { title: string; body: string }[] = [
   {
-    title: "Free audit first",
-    body: "One bill gets you a written audit with the overpayment in rupees. No obligation, no card.",
+    title: "Free bill check first",
+    body: "One bill gets you a written check with the overpayment in rupees. No obligation, no card.",
   },
   {
-    title: "A plan scoped to your site",
-    body: "We price the levers that fit your load, state and DISCOM, in order of payback, and agree a baseline with you in writing.",
+    title: "A fixed-fee assessment",
+    body: "For one fixed fee, quoted up front, we find every saving that fits your load, state and DISCOM, in order of payback, and agree a baseline with you in writing.",
   },
   {
-    title: "Fees from verified savings",
-    body: "Bill fixes and power purchase are paid as a share of the savings on your actual bills. Automation can be a fixed project price or shared savings, whichever you prefer.",
+    title: "Fixes with partners",
+    body: "We deliver the fixes with vetted installers, developers and licensed traders, each priced in the proposal as a fixed price or a share of verified savings, whichever you prefer.",
   },
   {
     title: "Nothing hidden",
@@ -85,11 +85,11 @@ export const ENGAGEMENT: { title: string; body: string }[] = [
 
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: "What does the free audit cost me?",
+    q: "What does the free bill check cost me?",
     a: "Nothing. Send one recent bill. We go through it and tell you, in rupees, what you are overpaying and how to fix it. There is no obligation to go further.",
   },
   {
-    q: "How do you measure the savings you take a fee on?",
+    q: "How do you measure the savings?",
     a: "Before we start, we agree a baseline with you: your last 12 months of bills, adjusted for production. After the fix, savings are what you pay below that baseline, read from your DISCOM bills. You see the working every month.",
   },
   {

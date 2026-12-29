@@ -8,37 +8,37 @@ import { ClosingCta } from "@/components/site/closing-cta";
 export const metadata = {
   alternates: { canonical: "/pricing/" },
   title: "How we charge",
-  description: "The audit is free. Every engagement is scoped to your site and paid from the savings on your actual bills.",
+  description: "The first bill check is free. A full assessment of every saving is a fixed fee, quoted up front. Fixes are delivered with partners and priced in the proposal.",
 };
 
 // How "savings" is defined, so the fee is never a matter of opinion.
 const TERMS = [
   {
-    title: "The audit is always free",
-    body: "Send one bill and get a written audit with the overpayment in rupees. There's no obligation and no card needed.",
+    title: "The first bill check is free",
+    body: "Send one bill and get a written check with the overpayment in rupees. There's no obligation and no card needed.",
   },
   {
-    title: "A baseline you sign off on",
-    body: "Before any work, we agree your baseline with you: the last 12 months of bills, adjusted for production or occupancy. The baseline is written into the agreement.",
+    title: "A fixed fee for the full assessment",
+    body: "To find every saving across your bills, load, tariff category and supply options, we quote one fixed fee up front, sized to your sites and load. You know the price before we start.",
   },
   {
     title: "Savings come from your bills, not our model",
-    body: "Each month, savings are what your DISCOM or supplier bills show you paid below the baseline, plus any refunds the DISCOM credits back. You get the working every month.",
+    body: "Before any fix, we agree a baseline with you in writing: the last 12 months of bills, adjusted for production or occupancy. Savings are what your bills show you paid below it, plus any DISCOM refunds.",
   },
   {
-    title: "No saving, no fee",
-    body: "If a fix doesn't reduce your bill, you owe nothing for it. You can stop at any time. Fees apply only to savings already realised.",
+    title: "Fixes, priced in the proposal",
+    body: "We deliver the fixes with vetted installers, developers and licensed traders. Each is priced in the proposal, as a fixed price or a share of verified savings, and any partner payment to us is shown before you sign.",
   },
 ];
 
-/** Baseline vs actual bills, illustrative shape only: the fee comes out of the shaded gap, so no gap means no fee. */
+/** Baseline vs actual bills, illustrative shape only: the shaded gap is the saving, read from actual bills. */
 function SavingsPicture() {
   const actual = [100, 99, 101, 94, 90, 88, 87, 88, 86, 87, 86, 85];
   const x = (i: number) => 30 + i * 27;
   const y = (v: number) => 20 + (110 - v) * 4.2;
   return (
     <figure className="rounded-md border border-white/15 bg-white/[0.05] p-5">
-      <svg viewBox="0 0 360 190" className="w-full" role="img" aria-label="Monthly bills fall below the agreed baseline after the fixes; the gap is the saving the fee is taken from">
+      <svg viewBox="0 0 360 190" className="w-full" role="img" aria-label="Monthly bills fall below the agreed baseline after the fixes; the gap is the saving">
         <path d={`M${x(3) - 10},${y(100)} ` + actual.slice(3).map((v, k) => `L${x(k + 3) + 9},${y(v)}`).join(" ") + ` L${x(11) + 9},${y(100)} Z`} fill="hsl(152 45% 52% / 0.25)" />
         <line x1="20" x2="350" y1={y(100)} y2={y(100)} stroke="white" strokeWidth="1.5" strokeDasharray="5 4" />
         <text x="350" y={y(100) - 6} textAnchor="end" fill="white" className="text-[12px]">Baseline you sign off</text>
@@ -50,7 +50,7 @@ function SavingsPicture() {
         <text x={x(1) + 9} y="185" textAnchor="middle" fill="hsl(0 0% 100% / 0.6)" className="text-[11px]">Before</text>
         <text x={x(7) + 9} y="185" textAnchor="middle" fill="hsl(0 0% 100% / 0.6)" className="text-[11px]">After the fixes, month by month</text>
       </svg>
-      <figcaption className="mt-3 text-sm text-white/70">Our fee is a share of the green gap, worked out from your actual bills each month. If there is no gap, there is no fee.</figcaption>
+      <figcaption className="mt-3 text-sm text-white/70">The green gap is the saving, read from your actual bills each month against a baseline you agreed in writing.</figcaption>
     </figure>
   );
 }
@@ -60,17 +60,17 @@ export default function PricingPage() {
     <PublicShell>
       <PageHero
         who="owners"
-        title="You pay only from what we save you."
-        intro="There is no price list, because no two sites are alike. The audit is free, and every engagement after it is scoped to your load, tariff and DISCOM, with fees tied to what you actually save."
+        title="A free first look, then a fixed-fee assessment."
+        intro="There is no price list, because no two sites are alike. The first bill check is free. A full assessment of every saving is a fixed fee, quoted up front for your load, tariff and DISCOM. Fixes are delivered with partners and priced in the proposal."
         actions={<>
-          <Link href="/contact/" className={btn.light}>Get a free bill audit</Link>
+          <Link href="/contact/" className={btn.light}>Get a free bill check</Link>
           <Link href="/analyze/?sample=haryana" className={btn.ghostDark}>See a sample audit</Link>
         </>}
         visual={<SavingsPicture />}
       />
 
       <Band id="measured" tone="white">
-        <BandHead who={["owners", "managers"]} title="How savings are measured." intro="So the fee is never a matter of opinion." />
+        <BandHead who={["owners", "managers"]} title="How savings are measured." intro="So the saving is never a matter of opinion." />
         <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-ink/15 bg-ink/15 sm:grid-cols-2">
           {TERMS.map((t, i) => (
             <li key={t.title} className="bg-white p-7">
@@ -93,7 +93,7 @@ export default function PricingPage() {
             </li>
           ))}
         </ol>
-        <h3 className="mt-20 text-3xl font-medium">Three kinds of work, all paid the same way</h3>
+        <h3 className="mt-20 text-3xl font-medium">Three kinds of work</h3>
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {PILLARS.map((p) => (
             <div key={p.id} className="rounded-md bg-ink p-6 text-white">

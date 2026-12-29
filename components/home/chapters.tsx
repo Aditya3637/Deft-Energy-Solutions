@@ -15,7 +15,7 @@ const STEPS = [
   { icon: MessageCircle, when: "Today", title: "Send one bill", body: "A photo or PDF on WhatsApp. Any state, any DISCOM." },
   { icon: FileSearch, when: "Within a working day", title: "We read it against your tariff order", body: "58 checks: demand, power factor, time of day, category, surcharges." },
   { icon: Receipt, when: "Free, no obligation", title: "You get the audit in rupees", body: "Each overcharge, its figure and the clause behind it." },
-  { icon: Handshake, when: "Only if you want", title: "We fix it with you", body: "You pay a share of the verified saving. No saving, no fee." },
+  { icon: Handshake, when: "Only if you want", title: "We fix it with you", body: "A fixed-fee assessment finds every saving; we then deliver the fixes with partners, priced in the proposal." },
 ];
 
 /* ── How it works + how we are paid: one band (was three) ────────────── */
@@ -82,12 +82,12 @@ export function HowAndFees() {
 const EARN = [
   { who: "A power trader", how: "earns a margin on every unit it sells you" },
   { who: "A solar developer", how: "earns on the plant it builds for you" },
-  { who: "We", how: "earn a share of the saving on your actual bills, and nothing else", us: true },
+  { who: "We", how: "are paid by you, at a price agreed up front, and show any partner payment", us: true },
 ];
 
 /* ── Promises / fees ───────────────────────────────────────────────────── */
 const PROMISES = [
-  { icon: Handshake, title: "No saving, no fee", body: "We agree your baseline in writing before we start. Our fee is a share of savings on your actual bills." },
+  { icon: Handshake, title: "Price agreed up front", body: "The first check is free. The full assessment is a fixed fee, and savings are measured against a baseline agreed in writing." },
   { icon: Scale, title: "Independent", body: "We own no plant and sell no units. Any payment from a supplier is disclosed before you sign." },
   { icon: BookOpenCheck, title: "Every number has a source", body: "Tariffs, surcharges and rules come from the regulator's own orders, cited in the report." },
   { icon: ShieldCheck, title: "Your bills stay yours", body: "Used only for your audit, never shared or sold, deleted on request, under India's DPDP Act. We'll sign your NDA first." },

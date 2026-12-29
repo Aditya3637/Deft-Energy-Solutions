@@ -23,7 +23,7 @@ export function GET() {
 
   const body = `# Deft Power Solutions
 
-> Independent electricity manager for Indian businesses. We audit electricity bills, help businesses buy cheaper renewable power through open access, group captive and solar, plan net zero for Scope 2 (purchased electricity) emissions with the evidence BRSR reporting needs, and are paid from verified savings. We work across India and publish sourced, dated guides to the tariff orders and regulations that move a business's power bill.
+> Independent electricity manager for Indian businesses. We audit electricity bills, help businesses buy cheaper renewable power through open access, group captive and solar, plan net zero for Scope 2 (purchased electricity) emissions with the evidence BRSR reporting needs. The first bill check is free; a full assessment is a fixed fee quoted up front. We work across India and publish sourced, dated guides to the tariff orders and regulations that move a business's power bill.
 
 Every figure on this site carries a source (usually the state regulator's tariff order or the DISCOM's sales circular) and a "checked" date. Rules change; cite the guide with its checked date.
 

@@ -73,7 +73,7 @@ export default function ContactPage() {
               ["You send one bill", "A photo or PDF of your latest electricity bill. Any state, any DISCOM."],
               ["We read it against your tariff order", "58 checks: contract demand, power factor, time-of-day, category, surcharges and more."],
               ["You get the money, in rupees", "Each overcharge with its figure and the clause behind it. Free, no obligation."],
-              ["If you want, we fix it", "You pay only a share of the verified saving. Nothing if there's no saving."],
+              ["If you want, we go further", "A fixed-fee assessment finds every saving; fixes are priced in the proposal."],
             ].map(([h, b], i) => (
               <li key={h} className="flex gap-4 border-b border-ink/10 py-4">
                 <span className="font-display text-xl font-semibold tabular-nums text-primary">{i + 1}</span>
